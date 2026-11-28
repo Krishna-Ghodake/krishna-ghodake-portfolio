@@ -191,17 +191,21 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-black/15">
                 <div className="flex items-center gap-3 pt-2">
-                  <img
-                    src="/krishna_avatar.jpg"
-                    alt="Krishna Deepak Ghodake"
-                    className="w-11 h-11 rounded-full object-cover border border-black/20"
-                  />
+                  {/* Monogram badge — no personal photo */}
+                  <div className="relative flex-shrink-0">
+                    <div className="w-11 h-11 rounded-full bg-[#060405] border border-[#CE0304]/60 flex items-center justify-center shadow-[0_0_12px_rgba(206,3,4,0.35)]">
+                      <span className="font-display text-sm font-black text-[#F6F5F0] tracking-tight select-none">KG</span>
+                    </div>
+                    <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#F6F5F0] flex items-center justify-center">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping absolute opacity-70" />
+                    </span>
+                  </div>
                   <div>
                     <div className="font-display text-sm font-bold text-[#090A0B]">
                       Krishna Deepak Ghodake
                     </div>
                     <div className="font-mono-code text-[11px] text-[#657074]">
-                      B.Sc. CS (9.00 SGPA) • Full-Stack Developer
+                      B.Sc. CS · 9.00 SGPA · Full-Stack Developer
                     </div>
                   </div>
                 </div>
@@ -295,13 +299,16 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
                     </div>
 
                     <div className="flex items-center gap-3.5">
+                      {/* Identity block: initials + live stats — no personal photo */}
                       <div className="relative flex-shrink-0">
-                        <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#CE0304] to-[#F6F5F0] opacity-55 blur-sm" />
-                        <img
-                          src="/krishna_avatar.jpg"
-                          alt="Krishna Ghodake"
-                          className="relative w-14 h-14 rounded-full object-cover border-2 border-[#F6F5F0]/40"
-                        />
+                        <div className="absolute -inset-1.5 rounded-xl bg-gradient-to-tr from-[#CE0304] to-[#F6F5F0] opacity-40 blur-sm" />
+                        <div className="relative w-14 h-14 rounded-xl bg-[#0C0B0F] border border-[#CE0304]/60 flex flex-col items-center justify-center gap-0.5">
+                          <span className="font-display text-base font-black text-[#F6F5F0] leading-none">KG</span>
+                          <span className="font-mono-code text-[8px] text-[#CE0304] font-bold tracking-widest uppercase">Dev</span>
+                        </div>
+                        <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border border-[#0C0B0F] flex items-center justify-center">
+                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping absolute opacity-60" />
+                        </span>
                       </div>
                       <div>
                         <div className="font-mono-code text-[11px] font-bold text-[#F6F5F0]">

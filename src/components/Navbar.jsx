@@ -112,12 +112,12 @@ export default function Navbar({
     },
     {
       title: 'Open GitHub Profile',
-      subtitle: 'github.com/Krishna-Ghodake',
+      subtitle: 'Krishna Ghodake',
       href: PORTFOLIO_DATA.personal.socials.github
     },
     {
       title: 'Open LinkedIn Profile',
-      subtitle: 'linkedin.com/in/krishna-ghodake-550406318',
+      subtitle: 'Krishna Ghodake',
       href: PORTFOLIO_DATA.personal.socials.linkedin
     }
   ].filter(
@@ -249,7 +249,7 @@ export default function Navbar({
               target="_blank"
               rel="noopener noreferrer"
               className="w-8 h-8 rounded-full bg-white/5 border border-white/15 hover:border-[#CE0304] flex items-center justify-center text-[#F6F5F0] hover:text-[#CE0304] transition-colors"
-              title="GitHub Profile"
+              title="Krishna Ghodake on GitHub"
             >
               <Github className="w-4 h-4" />
             </motion.a>
@@ -260,7 +260,7 @@ export default function Navbar({
               target="_blank"
               rel="noopener noreferrer"
               className="w-8 h-8 rounded-full bg-white/5 border border-white/15 hover:border-[#CE0304] flex items-center justify-center text-[#F6F5F0] hover:text-[#CE0304] transition-colors"
-              title="LinkedIn Profile"
+              title="Krishna Ghodake on LinkedIn"
             >
               <Linkedin className="w-4 h-4" />
             </motion.a>

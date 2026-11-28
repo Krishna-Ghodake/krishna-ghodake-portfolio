@@ -162,7 +162,7 @@ export default function Contact({ onNavigate }) {
                 >
                   <span className="flex items-center gap-1.5">
                     <Github className="w-3.5 h-3.5" />
-                    GitHub
+                    Krishna Ghodake
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
@@ -174,7 +174,7 @@ export default function Contact({ onNavigate }) {
                 >
                   <span className="flex items-center gap-1.5">
                     <Linkedin className="w-3.5 h-3.5 text-[#CE0304]" />
-                    LinkedIn
+                    Krishna Ghodake
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
@@ -322,10 +322,10 @@ export default function Contact({ onNavigate }) {
             <div className="md:col-span-4 flex flex-col items-start md:items-end justify-between gap-4 font-mono-code text-xs">
               <div className="flex flex-wrap gap-2">
                 <a href={PORTFOLIO_DATA.personal.socials.github} target="_blank" rel="noreferrer" className="btn-architectural-dark py-2 px-3 text-xs">
-                  GitHub ↗
+                  Krishna Ghodake ↗
                 </a>
                 <a href={PORTFOLIO_DATA.personal.socials.linkedin} target="_blank" rel="noreferrer" className="btn-architectural-dark py-2 px-3 text-xs">
-                  LinkedIn ↗
+                  Krishna Ghodake ↗
                 </a>
                 <button onClick={scrollToTop} className="btn-crimson py-2 px-3 text-xs">
                   <span>Top</span>
