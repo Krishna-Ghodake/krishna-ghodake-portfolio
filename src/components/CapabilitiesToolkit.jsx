@@ -1,588 +1,414 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { 
-  Wrench, 
-  Layers, 
-  Cpu, 
-  Sparkles, 
-  FileText, 
-  ArrowRight, 
-  X, 
-  ExternalLink, 
-  Github, 
-  Maximize2, 
-  Minimize2, 
-  Code2, 
-  Terminal, 
-  Workflow, 
-  CheckCircle2, 
-  Zap, 
-  Database, 
-  Cloud, 
-  Palette, 
-  PenTool, 
-  Search, 
-  Rocket, 
-  Newspaper,
-  BookOpen,
-  MousePointerClick
+import {
+  Wrench,
+  Layers,
+  Cpu,
+  ArrowUpRight,
+  X,
+  Code2,
+  Terminal,
+  CheckCircle2,
+  Zap,
+  Database,
+  Search,
+  Rocket,
+  Sparkles
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function CapabilitiesToolkit() {
+export default function CapabilitiesToolkit({ onModalStateChange, onNavigate }) {
   const [selectedCap, setSelectedCap] = useState(null);
-  const [activeStackCluster, setActiveStackCluster] = useState(null);
-  
-  // Default newspaper state: FALSE = rolled initial state, TRUE = unrolled full edition
-  const [isNewspaperUnrolled, setIsNewspaperUnrolled] = useState(false);
+  const [activeClusterId, setActiveClusterId] = useState('frontend');
+  const [selectedTech, setSelectedTech] = useState('React 19');
+  const [activePhase, setActivePhase] = useState('01');
+  const [activeDeliverableIdx, setActiveDeliverableIdx] = useState(0);
 
-  // 3D Parallax Tilt Effect state for newspaper
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
-  const [isHoveringNewspaper, setIsHoveringNewspaper] = useState(false);
-  const newspaperRef = useRef(null);
+  const handleOpenModal = (cap) => {
+    setSelectedCap(cap);
+    setActiveDeliverableIdx(0);
+    onModalStateChange?.(true);
+  };
 
-  // Handle ESC key to close modal
+  const handleCloseModal = () => {
+    setSelectedCap(null);
+    onModalStateChange?.(false);
+  };
+
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setSelectedCap(null);
+      if (e.key === 'Escape' && selectedCap) {
+        handleCloseModal();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [selectedCap]);
 
-  const handleMouseMove = (e) => {
-    if (!newspaperRef.current) return;
-    const rect = newspaperRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rX = ((y - centerY) / centerY) * -6; // max 6 deg tilt
-    const rY = ((x - centerX) / centerX) * 6;  // max 6 deg tilt
-
-    setRotateX(rX);
-    setRotateY(rY);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHoveringNewspaper(false);
-    setRotateX(0);
-    setRotateY(0);
-  };
-
-  const handleOpenModal = (cap) => {
-    setSelectedCap(cap);
-  };
-
-  // Safe fallback data
   const capabilities = PORTFOLIO_DATA.capabilities || [];
   const toolkit = PORTFOLIO_DATA.toolkit || {};
 
-  // 05 Toolkits (Consolidated Clusters)
   const toolkits05 = [
     {
       number: '01',
       id: 'frontend',
-      title: 'Frontend & UI',
+      title: 'Frontend & Mobile',
       icon: Code2,
-      techs: toolkit.frontend || ["React 19", "Next.js 16", "TypeScript", "Tailwind CSS v4", "Framer Motion", "Three.js / WebGL"]
+      summary: 'Type-safe React 19 / Next.js SPAs, Expo SDK 57 & Android mobile apps.',
+      usedIn: 'AutoCA, Cosmoverse, Aurelia Skyline Dining, Cybersisterhood',
+      techs: toolkit.frontend || []
     },
     {
       number: '02',
       id: 'backend',
       title: 'Backend & APIs',
       icon: Terminal,
-      techs: toolkit.backend || ["Node.js", "Express", "Python", "REST APIs", "GraphQL", "WebSockets"]
+      summary: 'Node.js, Express REST APIs, Socket.io WebSockets & Deno Edge Functions.',
+      usedIn: 'AutoCA (Deno Edge), Real-Time Chat App (Socket.io), Znole APIs',
+      techs: toolkit.backend || []
     },
     {
       number: '03',
       id: 'database',
-      title: 'Databases & Storage',
+      title: 'Databases & Security',
       icon: Database,
-      techs: toolkit.database || ["MongoDB", "PostgreSQL", "Prisma ORM", "Redis", "Firebase"]
+      summary: '3NF PostgreSQL with RLS/JWT multi-tenancy, MySQL, SQLite & Firestore.',
+      usedIn: 'AutoCA (3NF Postgres RLS), ICAC–2024 JMS (MySQL), Real-Time Chat (SQLite)',
+      techs: toolkit.databases || []
     },
     {
       number: '04',
-      id: 'design',
-      title: 'Design & Prototyping',
-      icon: Palette,
-      techs: toolkit.design || ["Figma", "UI/UX Design", "Wireframing", "Design Systems", "Prototyping"]
+      id: 'ai',
+      title: 'AI, Data & BI',
+      icon: Cpu,
+      summary: 'Gemini 2.5 Flash OCR, Google AI Studio, Python ML (NumPy/Pandas/KNN) & Power BI.',
+      usedIn: 'AutoCA (~2.5s GST OCR), Corizo NHANES ML Capstone, HCL GUVI Speech AI',
+      techs: toolkit.ai || []
     },
     {
       number: '05',
       id: 'tools',
       title: 'DevOps & Tooling',
       icon: Wrench,
-      techs: [...(toolkit.tools || ["VS Code", "Git", "GitHub", "Postman", "Docker", "Vite"]), ...(toolkit.cloud || ["Vercel Edge", "Netlify Cloud", "AWS Services"])]
+      summary: 'CI/CD cloud deployments via Vercel, Netlify, EAS CLI, Docker & Postman.',
+      usedIn: '5+ Production Deployments (Vercel/Netlify), AutoCA EAS Android APK',
+      techs: toolkit.tools || []
     }
   ];
 
-  // Creative Workflow Process Steps: IDEA -> DESIGN -> BUILD -> TEST -> SHIP
   const processSteps = [
-    { num: '01', title: 'DISCOVER', label: 'IDEA', icon: Search, desc: 'Analyze requirements, map user flows & research deeply.', color: '#00D4FF' },
-    { num: '02', title: 'DESIGN', label: 'DESIGN', icon: PenTool, desc: 'Figma wireframes, design tokens & UI prototypes.', color: '#ff2a85' },
-    { num: '03', title: 'ENGINEER', label: 'BUILD', icon: Cpu, desc: 'Clean, type-safe full-stack code & component architecture.', color: '#facc15' },
-    { num: '04', title: 'VERIFY', label: 'TEST', icon: Zap, desc: 'Performance profiling, responsive QA & API validation.', color: '#10b981' },
-    { num: '05', title: 'DEPLOY', label: 'SHIP', icon: Rocket, desc: 'Continuous integration, cloud deployment & optimization.', color: '#a855f7' }
+    { num: '01', title: 'SPEC', icon: Search, output: 'API contracts, data constraints & latency targets' },
+    { num: '02', title: 'SCHEMA', icon: Layers, output: '3NF normalized SQL tables, RLS policies & JWT scopes' },
+    { num: '03', title: 'BUILD', icon: Cpu, output: 'Modular React, Node.js, Expo & Gemini AI pipelines' },
+    { num: '04', title: 'TEST', icon: Zap, output: 'Offline sync probes, WebSocket ack checks & profiling' },
+    { num: '05', title: 'DEPLOY', icon: Rocket, output: 'Vercel / Netlify CI/CD, Deno Edge & EAS APK releases' }
   ];
 
+  const activeCluster = toolkits05.find((t) => t.id === activeClusterId) || toolkits05[0];
+  const currentPhase = processSteps.find((p) => p.num === activePhase) || processSteps[0];
+
+  const handleSelectCluster = (cluster) => {
+    setActiveClusterId(cluster.id);
+    if (cluster.techs?.length > 0) {
+      setSelectedTech(cluster.techs[0]);
+    }
+  };
+
   return (
-    <section 
-      id="workbench" 
-      className="py-24 bg-[#faf8f3] text-[#07090e] relative border-t-2 border-b-2 border-black overflow-hidden selection:bg-[#00D4FF] selection:text-black"
-    >
-      {/* Hand-Drawn Blueprint Sketch Artwork Background Overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-20 select-none z-0">
-        <svg className="w-full h-full" viewBox="0 0 1200 900" fill="none">
-          <line x1="60" y1="0" x2="60" y2="900" stroke="#07090e" strokeWidth="1" strokeDasharray="6 6" />
-          <line x1="1140" y1="0" x2="1140" y2="900" stroke="#07090e" strokeWidth="1" strokeDasharray="6 6" strokeOpacity="0.4" />
-          <line x1="0" y1="120" x2="1200" y2="120" stroke="#07090e" strokeWidth="1" strokeDasharray="4 4" />
-          <line x1="0" y1="780" x2="1200" y2="780" stroke="#07090e" strokeWidth="1" strokeDasharray="4 4" />
-          
-          <text x="75" y="140" fill="#07090e" fontSize="11" fontFamily="monospace" fontWeight="bold">DIM: 1200px × AUTO // SCALE 1:1</text>
-          <text x="960" y="800" fill="#07090e" fontSize="11" fontFamily="monospace" fontWeight="bold">WORKBENCH_SYS_2026</text>
+    <section id="workbench" className="py-20 sm:py-24 studio-light-bg text-[#090A0B] relative border-b border-black/15 overflow-hidden">
+      <div className="container mx-auto px-5 sm:px-10 max-w-7xl space-y-12 relative z-10">
 
-          <g transform="translate(1030, 140) scale(0.65)" stroke="#07090e" strokeWidth="1.5" strokeDasharray="3 3">
-            <circle cx="50" cy="50" r="40" />
-            <circle cx="50" cy="50" r="18" />
-            <path d="M 50 0 L 50 100 M 0 50 L 100 50 M 15 15 L 85 85 M 15 85 L 85 15" />
-          </g>
+        {/* THREE-COLOR CAPABILITIES BLOCK (BLACK + BEACH WHITE + RED) */}
+        <div className="rounded-3xl bg-[#070709] text-[#F6F5F0] p-6 sm:p-10 md:p-12 shadow-[0_28px_70px_rgba(0,0,0,0.4)] border border-black/15 space-y-8 relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full smoky-orb-crimson opacity-55 pointer-events-none" />
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-[#CE0304]" />
 
-          <g transform="translate(80, 680) scale(0.7)" stroke="#07090e" strokeWidth="1.5" opacity="0.7">
-            <rect x="0" y="0" width="220" height="120" rx="8" strokeDasharray="4 4" />
-            <circle cx="15" cy="15" r="4" fill="#07090e" />
-            <circle cx="30" cy="15" r="4" fill="#07090e" />
-            <circle cx="45" cy="15" r="4" fill="#07090e" />
-            <line x1="0" y1="30" x2="220" y2="30" />
-            <line x1="15" y1="50" x2="120" y2="50" strokeDasharray="2 2" />
-            <line x1="15" y1="70" x2="180" y2="70" strokeDasharray="2 2" />
-            <rect x="15" y="85" width="50" height="20" rx="4" />
-          </g>
-        </svg>
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-8 max-w-7xl space-y-12 relative z-10">
-        
-        {/* SECTION HEADER BADGE & TITLE */}
-        <div className="space-y-3 text-left border-b-2 border-black/15 pb-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono-code text-xs font-black uppercase text-black bg-[#facc15] px-4 py-1.5 rounded-full border-2 border-black shadow-[3px_3px_0px_#000]">
-              05 TOOLKITS &amp; CAPABILITIES
+          <div className="text-center max-w-2xl mx-auto space-y-3 relative z-10">
+            <span className="inline-block font-mono-code text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#F6F5F0] text-[#060405]">
+              003 // CAPABILITIES
             </span>
-          </div>
-
-          <div className="space-y-1 max-w-4xl pt-1">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-[#07090e] tracking-tight uppercase leading-tight">
-              WORKBENCH
+            <h2 className="font-condensed text-4xl sm:text-6xl text-[#F6F5F0] leading-[0.95]">
+              BUILT TO <span className="text-[#CE0304]">ENGINEER</span>
             </h2>
-            <p className="font-serif-body text-base sm:text-lg text-slate-800 font-semibold leading-relaxed">
-              A creative workspace where I experiment, design, develop, and build production digital products.
+            <p className="text-xs sm:text-sm text-slate-300 font-medium">
+              Web, mobile, APIs, databases, and applied AI.
             </p>
           </div>
-        </div>
-        {/* MAIN INTERACTIVE NEWSPAPER WORKBENCH SECTION */}
-        <div 
-          ref={newspaperRef}
-          onMouseMove={handleMouseMove}
-          onMouseEnter={() => setIsHoveringNewspaper(true)}
-          onMouseLeave={handleMouseLeave}
-          className="space-y-6 relative"
-        >
-          {/* Newspaper Header Bar */}
-          <div className="flex items-center justify-between border-b-2 border-black/20 pb-3">
-            <div className="flex items-center gap-3">
-              <span className="font-mono-code text-xs font-black uppercase text-black bg-[#bae6fd] px-3.5 py-1.5 rounded-full border border-black shadow-sm flex items-center gap-1.5">
-                <Newspaper className="w-4 h-4 text-black" />
-                <span>THE WORKBENCH GAZETTE</span>
-              </span>
-            </div>
 
-            {/* Fold / Unroll State Badge */}
-            <div className="font-mono-code text-[11px] font-black uppercase text-black bg-[#facc15] px-3.5 py-1.5 rounded-full border-2 border-black shadow-[3px_3px_0px_#000] flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-black" />
-              <span>{isNewspaperUnrolled ? "UNROLLED EDITION" : "3D ROLLED MAGAZINE"}</span>
-            </div>
-          </div>
-
-          {/* PHYSICAL 3D UNROLLING NEWSPAPER / MAGAZINE CONTAINER */}
-          <AnimatePresence mode="wait">
-            {isNewspaperUnrolled ? (
-              <motion.div
-                key="unrolled-newspaper"
-                initial={{ rotateX: -45, scaleY: 0.2, opacity: 0, transformOrigin: "top center" }}
-                animate={{ rotateX: 0, scaleY: 1, opacity: 1, transformOrigin: "top center" }}
-                exit={{ rotateX: -45, scaleY: 0.2, opacity: 0, transformOrigin: "top center" }}
-                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                style={{ 
-                  transformStyle: "preserve-3d",
-                  rotateX: isHoveringNewspaper ? rotateX : 0,
-                  rotateY: isHoveringNewspaper ? rotateY : 0,
-                }}
-                className="bg-[#f6f2e8] text-black border-4 border-black rounded-3xl p-6 sm:p-10 shadow-[14px_14px_0px_#07090e] relative space-y-8 overflow-hidden min-h-[600px] text-left transition-shadow duration-300"
+          <div className="divide-y divide-white/15 border-t border-b border-white/15 relative z-10">
+            {capabilities.map((cap) => (
+              <button
+                key={cap.id}
+                type="button"
+                onClick={() => handleOpenModal(cap)}
+                className="w-full py-4 sm:py-5 px-2 sm:px-4 flex items-center justify-between gap-4 text-left cursor-pointer group hover:bg-white/[0.04] transition-colors rounded-lg"
               >
-                {/* Folded Paper Corner Overlay */}
-                <div className="absolute top-0 right-0 w-16 h-16 pointer-events-none z-20">
-                  <div className="w-0 h-0 border-t-[45px] border-t-[#e2dac8] border-l-[45px] border-l-transparent shadow-md transform rotate-90" />
-                </div>
-
-                {/* Newsprint Grain Texture */}
-                <div 
-                  className="absolute inset-0 pointer-events-none opacity-20 z-0 select-none"
-                  style={{
-                    backgroundImage: "radial-gradient(circle at 50% 50%, rgba(0,0,0,0.06) 0%, transparent 80%)"
-                  }}
-                />
-
-                {/* Newspaper Masthead Banner */}
-                <div className="border-b-4 border-black pb-5 relative z-10 space-y-3">
-                  <div className="flex flex-col sm:flex-row items-center justify-between font-mono-code text-[11px] font-black text-slate-800 uppercase tracking-widest border-b-2 border-black/30 pb-2 gap-2">
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
-                      THE WORKBENCH GAZETTE — EST. 2026
-                    </span>
-                    <span>VOL. 2026 // ISSUE 05</span>
-                    <button
-                      onClick={() => setIsNewspaperUnrolled(false)}
-                      className="px-3 py-1 rounded-full bg-black text-white hover:bg-[#00D4FF] hover:text-black transition-colors font-mono-code text-[10px] font-bold border border-black cursor-pointer shadow-xs flex items-center gap-1"
-                    >
-                      <span>ROLL UP MAGAZINE</span>
-                      <X className="w-3 h-3" />
-                    </button>
-                  </div>
-
-                  <div className="text-center pt-2 space-y-1">
-                    <h3 className="font-display text-4xl sm:text-5xl md:text-6xl text-black uppercase tracking-tight leading-none drop-shadow-xs">
-                      THE WORKBENCH GAZETTE
-                    </h3>
-                    <div className="font-serif-body text-sm sm:text-base font-extrabold italic text-slate-800 pt-1">
-                      "Where ideas are sketched, designed, engineered, tested, and turned into digital products."
+                <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
+                  <span className="font-mono-code text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded bg-[#CE0304] text-white flex-shrink-0">
+                    {cap.number}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-condensed text-2xl sm:text-3xl md:text-4xl text-[#F6F5F0] tracking-wide group-hover:text-[#CE0304] group-hover:translate-x-1 transition-all">
+                      {cap.title}
                     </div>
-                  </div>
-                </div>
-
-                {/* TOOLKITS EDITORIAL NEWSPAPER COLUMNS */}
-                <div className="space-y-4 relative z-10">
-                  <div className="flex items-center justify-between border-b-2 border-black pb-2">
-                    <h4 className="font-display text-base font-extrabold text-[#00D4FF] bg-black px-4 py-1.5 rounded-lg border border-black shadow-sm uppercase tracking-widest">
-                      TOOLKITS
-                    </h4>
-                    <span className="font-handwritten text-sm font-bold text-slate-700">
-                      Curated Technologies ✦
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {toolkits05.map((cluster) => {
-                      const IconComp = cluster.icon;
-                      const isHovered = activeStackCluster === cluster.id;
-
-                      return (
-                        <motion.div
-                          key={cluster.id}
-                          onMouseEnter={() => setActiveStackCluster(cluster.id)}
-                          onMouseLeave={() => setActiveStackCluster(null)}
-                          whileHover={{ scale: 1.02, y: -3 }}
-                          className={`p-5 rounded-2xl border-2 transition-all cursor-pointer space-y-3 relative bg-white shadow-[4px_4px_0px_#000] ${
-                            isHovered ? 'border-black ring-2 ring-[#00D4FF]' : 'border-black'
-                          }`}
-                        >
-                          {/* Column Title Header */}
-                          <div className="flex items-center justify-between border-b-2 border-black pb-2.5">
-                            <div className="flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-xl bg-black text-white flex items-center justify-center border border-black">
-                                <IconComp className="w-4 h-4 text-[#00D4FF]" />
-                              </div>
-                              <div>
-                                <span className="font-mono-code text-[10px] font-black text-slate-600 block leading-tight">
-                                  TOOLKIT {cluster.number}
-                                </span>
-                                <h5 className="font-mono-code text-xs font-black text-black uppercase tracking-wider leading-tight">
-                                  {cluster.title}
-                                </h5>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Tech Badges List */}
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {cluster.techs.map((tech, tIdx) => (
-                              <span
-                                key={tIdx}
-                                className="font-mono-code text-[11px] font-extrabold px-2.5 py-1 rounded-md bg-slate-100 text-black border border-black shadow-xs hover:bg-[#00D4FF] hover:text-black transition-colors"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* CAPABILITIES SECTION INSIDE NEWSPAPER */}
-                <div className="space-y-4 relative z-10 pt-4 border-t-2 border-black/30">
-                  <div className="flex items-center justify-between border-b-2 border-black pb-2">
-                    <h4 className="font-display text-base font-extrabold text-[#facc15] bg-black px-4 py-1.5 rounded-lg border border-black shadow-sm uppercase tracking-widest">
-                      CAPABILITIES
-                    </h4>
-                    <span className="font-handwritten text-sm font-bold text-slate-700">
-                      Click any capability to inspect deliverables ✦
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {capabilities.map((cap) => (
-                      <motion.div
-                        key={cap.id}
-                        whileHover={{ x: 3, scale: 1.01 }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleOpenModal(cap);
-                        }}
-                        style={{ backgroundColor: cap.bgColor }}
-                        className="rounded-2xl border-2 border-black p-4 shadow-[4px_4px_0px_#07090e] cursor-pointer transition-all flex items-center justify-between gap-3 group relative"
-                      >
-                        <div className="flex items-center gap-3 text-left">
-                          <div className="w-9 h-9 rounded-xl bg-black text-white font-mono-code font-bold text-xs flex items-center justify-center flex-shrink-0 border border-black shadow-sm group-hover:bg-[#00D4FF] group-hover:text-black transition-colors">
-                            {cap.number}
-                          </div>
-                          <div>
-                            <h5 className="font-display text-base text-black uppercase tracking-tight leading-snug group-hover:text-black transition-colors">
-                              {cap.title}
-                            </h5>
-                            <p className="font-serif-body text-[11px] text-slate-800 line-clamp-1 font-semibold pt-0.5">
-                              {cap.tagline}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="w-8 h-8 rounded-full bg-black text-white group-hover:bg-[#00D4FF] group-hover:text-black flex items-center justify-center flex-shrink-0 transition-colors border border-black shadow-sm">
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Vintage Newspaper Press Verification Stamp */}
-                <div className="border-t-4 border-black pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-code text-xs font-bold text-slate-800 relative z-10">
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-slate-900" />
-                    <span>VERIFIED PRODUCTION WORKBENCH // KRISHNA GHODAKE</span>
-                  </div>
-
-                  <button
-                    onClick={() => setIsNewspaperUnrolled(false)}
-                    className="px-4 py-1.5 bg-[#facc15] text-black hover:bg-black hover:text-white transition-colors border-2 border-black rounded-full text-[11px] font-extrabold uppercase shadow-xs cursor-pointer"
-                  >
-                    ✦ ROLL UP MAGAZINE 🗞️
-                  </button>
-                </div>
-
-              </motion.div>
-            ) : (
-              /* REALISTIC 3D CYLINDRICAL ROLLED MAGAZINE (ENHANCED 3D ROLLED STATE) */
-              <motion.div
-                key="rolled-newspaper"
-                initial={{ rotateX: 35, opacity: 0, scale: 0.9 }}
-                animate={{ rotateX: 0, opacity: 1, scale: 1 }}
-                exit={{ rotateX: -45, scaleY: 0.2, opacity: 0, transformOrigin: "top center" }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                onClick={() => setIsNewspaperUnrolled(true)}
-                whileHover={{ scale: 1.03, y: -6 }}
-                className="bg-gradient-to-b from-[#e5dac6] via-[#fdfbf6] to-[#cfbf9f] border-4 border-black rounded-[60px] p-6 sm:p-9 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.45),10px_10px_0px_#07090e] cursor-pointer flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden text-left group min-h-[150px]"
-                title="Click to physically unroll The Workbench Gazette magazine!"
-              >
-                {/* 3D Cylindrical Surface Highlights & Shading Layers */}
-                <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white/90 via-white/40 to-transparent pointer-events-none z-10" />
-                <div className="absolute inset-x-0 bottom-0 h-9 bg-gradient-to-t from-black/50 via-black/25 to-transparent pointer-events-none z-10" />
-                
-                {/* 3D Horizontal Cylinder Crease Lines */}
-                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-10 border-y border-black/10 pointer-events-none z-10" />
-
-                {/* Left End-Cap 3D Spiral Paper Roll Ellipse */}
-                <div className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-14 h-28 rounded-full border-4 border-black bg-[#e2d3bb] items-center justify-center pointer-events-none shadow-[inset_0_0_12px_rgba(0,0,0,0.4)] z-20">
-                  <svg className="w-12 h-20 text-black" viewBox="0 0 40 70" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                    {/* Spiral Coiled Layers of Rolled Paper */}
-                    <ellipse cx="20" cy="35" rx="16" ry="30" stroke="#000" strokeWidth="3" fill="#dfcfb5" />
-                    <ellipse cx="20" cy="35" rx="11" ry="21" stroke="#000" strokeWidth="2" fill="#c9b79c" />
-                    <ellipse cx="20" cy="35" rx="6" ry="12" stroke="#000" strokeWidth="2" fill="#07090e" />
-                    <path d="M 20 5 C 32 15, 32 55, 20 65" strokeDasharray="3 2" />
-                  </svg>
-                </div>
-
-                {/* Right End-Cap 3D Spiral Paper Roll Ellipse */}
-                <div className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-14 h-28 rounded-full border-4 border-black bg-[#e2d3bb] items-center justify-center pointer-events-none shadow-[inset_0_0_12px_rgba(0,0,0,0.4)] z-20">
-                  <svg className="w-12 h-20 text-black" viewBox="0 0 40 70" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                    {/* Spiral Coiled Layers of Rolled Paper */}
-                    <ellipse cx="20" cy="35" rx="16" ry="30" stroke="#000" strokeWidth="3" fill="#dfcfb5" />
-                    <ellipse cx="20" cy="35" rx="11" ry="21" stroke="#000" strokeWidth="2" fill="#c9b79c" />
-                    <ellipse cx="20" cy="35" rx="6" ry="12" stroke="#000" strokeWidth="2" fill="#07090e" />
-                    <path d="M 20 5 C 32 15, 32 55, 20 65" strokeDasharray="3 2" />
-                  </svg>
-                </div>
-
-                {/* Newspaper Header Info */}
-                <div className="flex flex-col sm:flex-row items-center gap-6 relative z-30 sm:ml-16">
-                  <div className="w-16 h-16 rounded-2xl bg-black text-[#00D4FF] flex items-center justify-center border-2 border-black shadow-lg flex-shrink-0 group-hover:rotate-12 transition-transform">
-                    <Newspaper className="w-8 h-8" />
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono-code text-[11px] font-black uppercase text-black bg-[#facc15] px-3.5 py-0.5 rounded-full border border-black shadow-xs flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-black" />
-                        3D ROLLED EDITION
-                      </span>
-                      <span className="font-mono-code text-[10px] bg-black text-white px-2.5 py-0.5 rounded-full font-bold border border-black">
-                        VOL. 2026
-                      </span>
-                    </div>
-
-                    <h4 className="font-display text-2xl sm:text-3xl text-black uppercase tracking-tight leading-tight">
-                      THE WORKBENCH GAZETTE
-                    </h4>
-
-                    <p className="font-serif-body text-xs sm:text-sm text-slate-800 font-extrabold italic">
-                      "3D Rolled Magazine • Toolkits &amp; Engineering Stack"
+                    <p className="text-xs text-slate-400 line-clamp-1 pt-0.5 hidden sm:block">
+                      {cap.tagline}
                     </p>
                   </div>
                 </div>
 
-                {/* Unroll Action Button */}
-                <div className="px-5 py-3 rounded-2xl bg-black text-white font-mono-code text-xs font-black flex items-center gap-2 group-hover:bg-[#00D4FF] group-hover:text-black transition-all border-2 border-black flex-shrink-0 shadow-[4px_4px_0px_#000] relative z-30 sm:mr-16 cursor-pointer">
-                  <span>UNROLL GAZETTE</span>
-                  <ArrowRight className="w-4 h-4" />
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F6F5F0] text-[#060405] group-hover:bg-[#CE0304] group-hover:text-white flex items-center justify-center flex-shrink-0 transition-all shadow-md">
+                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </button>
+            ))}
+          </div>
+        </div>
 
-          {/* STICKY NOTES: WORKBENCH TOOLKITS & CAPABILITIES */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            
-            {/* Yellow Sticky Note */}
-            <motion.div 
-              whileHover={{ rotate: -1, scale: 1.02 }}
-              className="bg-[#fef08a] border-2 border-black rounded-2xl p-6 shadow-[6px_6px_0px_#000000] relative space-y-3 text-left"
-            >
-              <div className="tape-strip" />
-              <span className="font-mono-code text-xs font-black text-black bg-white px-3 py-1 rounded-full border border-black inline-block uppercase">
-                05 TOOLKITS
-              </span>
-              <h4 className="font-display text-2xl text-black uppercase tracking-tight">
-                DEVELOPMENT STACK &amp; INFRASTRUCTURE
-              </h4>
-              <p className="font-serif-body text-sm text-slate-800 font-semibold leading-relaxed">
-                Full-stack web applications, component architecture, databases, cloud serverless APIs, and modern developer tooling.
-              </p>
-            </motion.div>
+        {/* INTERACTIVE 5-LAYER STACK MATRIX (THREE-COLOR ARCHITECTURAL MIXER) */}
+        <div className="bg-[#060405] text-[#F6F5F0] rounded-2xl border border-black p-6 sm:p-8 space-y-6 text-left shadow-xl relative overflow-hidden">
+          <div className="absolute -top-20 -right-16 w-64 h-64 rounded-full smoky-orb-crimson pointer-events-none" />
+          <div className="absolute -bottom-24 -left-16 w-72 h-72 rounded-full smoky-orb-cyan pointer-events-none" />
 
-            {/* Blue Sticky Note */}
-            <motion.div 
-              whileHover={{ rotate: 1, scale: 1.02 }}
-              className="bg-[#bae6fd] border-2 border-black rounded-2xl p-6 shadow-[6px_6px_0px_#000000] relative space-y-3 text-left"
-            >
-              <div className="tape-strip" />
-              <span className="font-mono-code text-xs font-black text-black bg-white px-3 py-1 rounded-full border border-black inline-block uppercase">
-                CAPABILITIES
-              </span>
-              <h4 className="font-display text-2xl text-black uppercase tracking-tight">
-                DIGITAL PRODUCTS &amp; CREATIVE CODE
-              </h4>
-              <p className="font-serif-body text-sm text-slate-800 font-semibold leading-relaxed">
-                Interactive web experiences, 3D WebGL canvases, design systems, API integrations, and user interface engineering.
-              </p>
-            </motion.div>
-
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+            <div className="index-tick text-[#F6F5F0]">INTERACTIVE STACK MATRIX</div>
+            <span className="font-mono-code text-[11px] font-semibold px-3 py-1 rounded bg-[#F6F5F0] text-[#060405]">
+              Five-layer system architecture
+            </span>
           </div>
 
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-5 bg-[#F6F5F0] text-[#060405] rounded-xl p-3 space-y-2 border border-black/15">
+              {toolkits05.map((cluster) => {
+                const IconComp = cluster.icon;
+                const isSelected = cluster.id === activeClusterId;
+                return (
+                  <button
+                    key={cluster.id}
+                    onClick={() => handleSelectCluster(cluster)}
+                    className={`w-full p-3.5 rounded-lg border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                      isSelected
+                        ? 'bg-[#CE0304] border-[#CE0304] text-white shadow-[0_10px_24px_rgba(206,3,4,0.35)]'
+                        : 'bg-white border-black/10 text-[#060405] hover:border-[#CE0304]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded flex items-center justify-center border bg-[#060405] text-[#F6F5F0] border-[#060405]">
+                        <IconComp className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className={`font-mono-code text-[10px] font-bold ${isSelected ? 'text-white/85' : 'text-[#CE0304]'}`}>
+                          LAYER {cluster.number}
+                        </div>
+                        <div className="font-display text-sm font-bold">{cluster.title}</div>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-7 bg-[#0B0B0E]/95 backdrop-blur-md border border-white/15 rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-code text-xs font-bold text-[#F6F5F0] uppercase">
+                    LAYER {activeCluster.number} // <span className="text-[#CE0304]">{activeCluster.title}</span>
+                  </span>
+                  <span className="font-mono-code text-[10px] font-bold text-[#060405] bg-[#F6F5F0] px-2.5 py-0.5 rounded">
+                    {activeCluster.techs.length} MODULES
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {activeCluster.summary}
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {activeCluster.techs.map((tech) => {
+                    const isTechActive = selectedTech === tech;
+                    return (
+                      <button
+                        key={tech}
+                        type="button"
+                        onClick={() => setSelectedTech(tech)}
+                        className={`font-mono-code text-xs font-medium px-3 py-1.5 rounded border cursor-pointer transition-all ${
+                          isTechActive
+                            ? 'bg-[#F6F5F0] text-[#060405] border-[#F6F5F0] font-bold shadow-[0_0_16px_rgba(246,245,240,0.3)]'
+                            : 'bg-black text-slate-200 border-white/15 hover:border-[#CE0304]'
+                        }`}
+                      >
+                        {tech}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Live Production Proof Strip for Selected Layer & Tech */}
+                <div className="mt-3 p-3 rounded bg-black border border-white/15 flex flex-wrap items-center justify-between gap-2 font-mono-code text-[11px]">
+                  <span className="text-slate-300">
+                    <span className="text-[#CE0304] font-bold">{selectedTech}:</span> Shipped in {activeCluster.usedIn}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate?.('projects')}
+                    className="text-[#F6F5F0] hover:text-[#CE0304] font-semibold cursor-pointer bg-transparent border-none transition-colors"
+                  >
+                    View Projects →
+                  </button>
+                </div>
+              </div>
+
+              {/* Interactive 5-Step Lifecycle */}
+              <div className="pt-4 border-t border-white/10 space-y-3">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  {processSteps.map((step) => {
+                    const StepIcon = step.icon;
+                    const isPhaseActive = activePhase === step.num;
+                    return (
+                      <button
+                        key={step.num}
+                        type="button"
+                        onClick={() => setActivePhase(step.num)}
+                        className={`p-2.5 rounded-lg border text-left cursor-pointer transition-all space-y-1 ${
+                          isPhaseActive
+                            ? 'bg-[#CE0304] border-[#CE0304] text-white shadow-[0_0_16px_rgba(206,3,4,0.45)]'
+                            : 'bg-black/70 border-white/10 text-slate-300 hover:border-[#F6F5F0]/40'
+                        }`}
+                      >
+                        <div className={`flex items-center justify-between font-mono-code text-[10px] font-bold ${isPhaseActive ? 'text-white' : 'text-[#CE0304]'}`}>
+                          <span>{step.num}</span>
+                          <StepIcon className="w-3 h-3" />
+                        </div>
+                        <div className="font-mono-code text-[11px] font-bold">{step.title}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="font-mono-code text-[11px] text-[#060405] bg-[#F6F5F0] px-3 py-2 rounded font-semibold">
+                  <span className="text-[#CE0304] font-bold">{currentPhase.num}. {currentPhase.title} OUTPUT:</span>{' '}
+                  {currentPhase.output}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
 
-
-
-      {/* INTERACTIVE STICKY NOTE MODAL */}
+      {/* SCROLL-LOCKED CAPABILITY SPEC MODAL */}
       <AnimatePresence>
         {selectedCap && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-6 select-none"
-            onClick={() => setSelectedCap(null)}
+          <div
+            className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden cursor-pointer"
+            onClick={handleCloseModal}
           >
             <motion.div
-              initial={{ scale: 0.85, rotate: -4, y: 30 }}
-              animate={{ scale: 1, rotate: 0, y: 0 }}
-              exit={{ scale: 0.85, rotate: 4, y: 30 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              initial={{ scale: 0.94, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.94, opacity: 0, y: 16 }}
               onClick={(e) => e.stopPropagation()}
-              style={{ backgroundColor: selectedCap.bgColor }}
-              className="w-full max-w-2xl rounded-3xl border-4 border-black p-6 sm:p-10 shadow-[16px_16px_0px_#07090e] relative text-left space-y-6 text-black"
+              className="bg-[#0B0C10] w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl border border-white/20 px-6 sm:px-8 pb-6 sm:pb-8 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] relative text-left space-y-5 text-slate-100 cursor-default"
             >
-              <div className="tape-strip" />
-
-              <button
-                onClick={() => setSelectedCap(null)}
-                className="w-10 h-10 rounded-full bg-black text-white hover:bg-red-600 flex items-center justify-center absolute top-6 right-6 transition-colors border-2 border-black shadow-md cursor-pointer"
-                title="Close (ESC)"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="space-y-2 border-b-2 border-black pb-4 pr-12">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono-code text-xs font-black bg-black text-white px-3 py-1 rounded-full uppercase">
-                    CAPABILITY {selectedCap.number}
+              <div className="sticky top-0 z-30 bg-[#0B0C10]/95 backdrop-blur-xl -mx-6 sm:-mx-8 px-6 sm:px-8 pt-4 sm:pt-5 pb-3 border-b border-white/10 space-y-2">
+                <div className="h-[2px] -mx-6 sm:-mx-8 -mt-4 sm:-mt-5 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono-code text-xs font-bold text-white bg-[#CE0304] px-3 py-1 rounded uppercase shadow-[0_0_16px_rgba(206,3,4,0.45)]">
+                    CAPABILITY {selectedCap.number} • {selectedCap.category}
                   </span>
-                  <span className="font-mono-code text-xs font-bold text-slate-800">
-                    STATUS: ACTIVE
-                  </span>
+                  <button
+                    onClick={handleCloseModal}
+                    className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-[#CE0304] flex items-center justify-center cursor-pointer flex-shrink-0 transition-colors"
+                    aria-label="Close modal"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
                 </div>
+              </div>
 
-                <h3 className="font-display text-3xl sm:text-4xl text-black uppercase tracking-tight">
+              <div className="space-y-3 border-b border-white/10 pb-4">
+                <h3 className="font-condensed text-3xl sm:text-4xl text-white">
                   {selectedCap.title}
                 </h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{selectedCap.tagline}</p>
 
-                <p className="font-serif-body text-base sm:text-lg font-bold italic text-slate-900">
-                  "{selectedCap.tagline}"
-                </p>
+                {selectedCap.hashtags?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {selectedCap.hashtags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono-code text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F6F5F0] text-[#060405]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <div className="space-y-3">
-                <h4 className="font-mono-code text-xs font-black uppercase text-slate-700 tracking-wider">
-                  Deliverables &amp; Technical Capabilities:
-                </h4>
+              {selectedCap.technicalExecution && (
+                <div className="p-4 rounded-xl bg-[#050507] border border-white/15 space-y-1.5">
+                  <span className="font-mono-code text-[11px] font-bold text-[#CE0304] uppercase flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>TECHNICAL EXECUTION</span>
+                  </span>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    {selectedCap.technicalExecution}
+                  </p>
+                </div>
+              )}
+
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-mono-code text-xs font-bold uppercase text-slate-300">
+                    Engineering Deliverables
+                  </h4>
+                  <span className="font-mono-code text-[10px] text-[#F6F5F0]">
+                    {(selectedCap.deliverables || []).length} VERIFIED MODULES
+                  </span>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {selectedCap.details?.map((detail, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-xl bg-white/80 border-2 border-black font-serif-body text-xs font-bold text-slate-900 flex items-center gap-2.5 shadow-xs"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                      <span>{detail}</span>
-                    </div>
-                  ))}
+                  {(selectedCap.deliverables || []).map((detail, idx) => {
+                    const isPicked = activeDeliverableIdx === idx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveDeliverableIdx(idx)}
+                        className={`p-3 rounded-xl border text-xs flex items-center gap-2.5 text-left cursor-pointer transition-all ${
+                          isPicked
+                            ? 'bg-[#F6F5F0] border-[#F6F5F0] text-[#060405] font-semibold shadow-md'
+                            : 'bg-white/[0.03] border-white/10 text-slate-200 hover:border-[#CE0304]'
+                        }`}
+                      >
+                        <CheckCircle2 className={`w-4 h-4 flex-shrink-0 ${isPicked ? 'text-[#CE0304]' : 'text-[#F6F5F0]'}`} />
+                        <span>{detail}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="border-t-2 border-black pt-4 flex flex-col sm:flex-row items-center justify-end gap-3 font-mono-code text-xs font-extrabold text-slate-800">
-                <button
-                  onClick={() => setSelectedCap(null)}
-                  className="px-5 py-2 rounded-xl bg-black text-white hover:bg-[#00D4FF] hover:text-black transition-all border-2 border-black shadow-xs uppercase cursor-pointer"
-                >
-                  GOT IT →
-                </button>
-              </div>
+              {selectedCap.caseStudy && (
+                <div className="p-4 rounded-xl bg-[#050507] border border-[#CE0304]/45 flex flex-wrap items-center justify-between gap-3 font-mono-code text-xs text-slate-200">
+                  <div>
+                    <span className="text-[#CE0304] font-bold">PRODUCTION PROOF: </span>
+                    <span>{selectedCap.caseStudy}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleCloseModal();
+                      onNavigate?.('projects');
+                    }}
+                    className="btn-crimson py-1.5 px-3 text-[11px]"
+                  >
+                    <span>Explore Systems</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
             </motion.div>
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </section>

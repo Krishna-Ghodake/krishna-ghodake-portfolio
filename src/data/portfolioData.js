@@ -2,250 +2,341 @@ export const PORTFOLIO_DATA = {
   personal: {
     nameFirst: "KRISHNA",
     nameLast: "GHODAKE",
-    monogramK: "#FFFFFF",
-    monogramG: "#00D4FF",
-    role: "Full-Stack Developer & UI/UX Designer",
-    tagline: "Building at the intersection of code, design, and imagination, creating digital experiences that are made to be explored, not just viewed",
-    location: "Nashik, Maharashtra, India",
+    fullName: "Krishna Deepak Ghodake",
+    role: "Full-Stack Developer & Software Engineer",
+    tagline: "Engineering production-grade full-stack web & mobile applications, real-time APIs, normalized PostgreSQL schemas, and applied AI workflows.",
+    location: "Nashik, India",
     timezone: "GMT+5:30 (IST)",
-    availability: "Open for Freelance & Roles",
+    availability: "Available for Software Engineering Roles & Freelance",
     email: "krishna.d.ghodake@gmail.com",
+    phone: "+91 9975348960",
     avatar: "/krishna_avatar.jpg",
     socials: {
       github: "https://github.com/Krishna-Ghodake",
       linkedin: "https://www.linkedin.com/in/krishna-ghodake-550406318/",
-      instagram: "https://www.instagram.com/krishna_ghodke_018/",
       email: "krishna.d.ghodake@gmail.com",
       resume: "/Krishna_Ghodake_Resume.pdf"
     }
   },
 
-  dockChips: [
-    "React 19",
-    "Next.js 16",
-    "UI/UX Design",
-    "TypeScript",
-    "Python",
-    "Figma Pro",
-    "Firebase",
-    "TailwindCSS"
+  skillBadges: [
+    { label: "React 19 & Next.js", bg: "#060405", text: "#F6F5F0", rotate: "-2deg", usedIn: ["Cosmoverse", "Aurelia Skyline Dining", "Znole Freelance"] },
+    { label: "Node.js & Express", bg: "#CE0304", text: "#F6F5F0", rotate: "1.5deg", usedIn: ["Real-Time Chat App", "Znole Commercial APIs"] },
+    { label: "PostgreSQL (3NF + RLS)", bg: "#F6F5F0", text: "#060405", rotate: "-1.5deg", usedIn: ["AutoCA (Multi-Tenant Ledger)"] },
+    { label: "React Native & Expo SDK 57", bg: "#141418", text: "#F6F5F0", rotate: "2deg", usedIn: ["AutoCA (Android / iOS)"] },
+    { label: "Python & Data Science", bg: "#CE0304", text: "#FFFFFF", rotate: "-1deg", usedIn: ["ICAC–2024 JMS Paper", "Corizo NHANES ML"] },
+    { label: "Socket.io WebSockets", bg: "#ECEAE3", text: "#060405", rotate: "1.5deg", usedIn: ["Real-Time Chat App"] },
+    { label: "Gemini 2.5 Flash AI", bg: "#F6F5F0", text: "#CE0304", rotate: "-2deg", usedIn: ["AutoCA (~2.5s GST OCR)"] },
+    { label: "Docker, Git & CI/CD", bg: "#060405", text: "#CE0304", rotate: "1deg", usedIn: ["Vercel & Netlify Production"] }
   ],
 
   storyChapters: [
     {
       chapterNumber: "01",
-      id: "personal",
-      title: "The Developer Behind the Design",
-      subtitle: "CHAPTER 01 / Personal Story",
-      badge: "📍 Nashik, India",
-      content: "I come from Nashik, India, where my journey began with a simple curiosity about computers and technology. I was always fascinated by how technology works behind the screen and how a few lines of code could bring an idea to life. That curiosity pushed me to start exploring programming, web development, and design. Soon, I realized I didn't just want to use technology—I wanted to build with it. Every project became an opportunity to experiment, learn something new, and turn imagination into something real.",
-      quote: "Today, that same curiosity continues to drive me to create, innovate, and build meaningful digital experiences."
+      id: "profile",
+      title: "Systems-First Full-Stack Engineer",
+      subtitle: "MODULE 01 / Engineering Profile",
+      badge: "Nashik, India",
+      content: "I am a B.Sc. Computer Science undergraduate (9.00 SGPA) and Full-Stack Developer focused on building reliable end-to-end software—from React/Next.js and React Native clients to Node.js, Express, Socket.io, Supabase Edge Functions, and normalized PostgreSQL/MySQL databases. Every product I ship pairs disciplined backend engineering with sharp technical polish.",
+      quote: "Uniting scalable full-stack architecture with applied AI systems built for real-world production."
     },
     {
       chapterNumber: "02",
       id: "academics",
-      title: "Education & Continuous Learning",
-      subtitle: "CHAPTER 02 / Academics",
-      badge: "🎓 2024 – 2027",
+      title: "Computer Science Foundations",
+      subtitle: "MODULE 02 / Academics",
+      badge: "2024 – 2027",
       degree: "B.Sc. Computer Science",
-      college: "Ashoka Center for Business & Computer Studies @ SPPU",
-      sgpa: "9.00 SGPA (1st & 2nd Year)",
-      status: "Third Year (2024 – 2027)",
-      keyAreas: ["Programming Languages", "Data Structures", "DBMS", "Web Technology", "Software Engineering", "Data Science", "Core Java"],
-      learningBeyond: ["Freelance Projects", "Self-Learning", "UI/UX & Figma", "Full-Stack Web Dev", "Certifications", "Personal Projects"]
+      college: "Ashoka Center for Business & Computer Studies (ACBCS), SPPU",
+      sgpa: "9.00 SGPA (1st & 2nd Year Cumulative)",
+      status: "B.Sc. Computer Science (2024 – 2027) • Full-Stack Developer",
+      keyAreas: [
+        "Data Structures & Algorithms",
+        "OOP (C, C++, Java, Python)",
+        "DBMS (MySQL)",
+        "Web Technologies",
+        "Software Engineering",
+        "Data Science & File Handling"
+      ],
+      learningBeyond: [
+        "Full-Stack Web & Android/Expo Apps",
+        "RESTful & WebSocket APIs",
+        "3NF Database & RLS Multi-Tenancy",
+        "Applied AI & Statistical Modeling",
+        "Peer-Reviewed Research (ICAC–2024)",
+        "CI/CD & Cloud Deployment"
+      ]
     },
     {
       chapterNumber: "03",
       id: "experience",
-      title: "Career Experience & Freelancing",
-      subtitle: "CHAPTER 03 / Work & Projects",
-      badge: "💼 2025 – Present",
+      title: "Production Freelance & Internships",
+      subtitle: "MODULE 03 / Experience",
+      badge: "2024 – Present",
       experiences: [
         {
-          title: "1. Data Science Intern — Corizo Edutech",
-          duration: "3 Months Duration",
-          description: "Focused on learning and applying core concepts such as Python, NumPy, Pandas, Statistics, Probability, Data Visualization, Linear Regression, Logistic Regression, and K-Nearest Neighbors.",
-          details: "Worked on the NHANES Body Measurements Analysis Capstone Project in Google Colab, performing statistical analysis, calculating BMI & body ratios, standardizing data, and generating visual correlations with Matplotlib and Seaborn."
+          title: "1. Freelance Full-Stack Developer — Znole & Commercial Clients",
+          duration: "2026 – Present · Remote",
+          description: "Engineered responsive full-stack web applications using React, Next.js, TypeScript, and Node.js; delivered 5+ live production deployments via Vercel & Netlify with CI/CD pipelines and sub-second load times.",
+          bullets: [
+            "React, Next.js, TypeScript & Node.js",
+            "RESTful APIs & Backend Services",
+            "5+ Live Production Deployments",
+            "Vercel & Netlify CI/CD Pipelines"
+          ]
         },
         {
-          title: "2. Freelance Web Developer & UI/UX Designer — Znole",
-          duration: "2026 — Present",
-          description: "Partnering with clients to design and develop modern, responsive, and interactive digital experiences. Combining full-stack web development with Figma UI/UX prototyping to transform business requirements into performant websites.",
-          bullets: ["Modern Responsive Layouts", "Figma Interactive Prototypes", "Full-Stack Integration", "Modern Vercel/Netlify Workflows"]
+          title: "2. Data Science Intern — Corizo Edutech",
+          duration: "2024 · 3 Months · Remote",
+          description: "Applied Python, NumPy, Pandas, Linear Regression, KNN, and Statistical & Exploratory Data Analysis to build ML models; executed the NHANES health dataset capstone generating correlation heatmaps and health-risk distributions in Google Colab.",
+          details: "Verified Credentials: CRZ153975 (Training & Capstone) and CRZ058253 (Internship)."
         },
         {
-          title: "3. Personal & Independent Projects",
+          title: "3. Independent Engineering Systems",
           duration: "Ongoing",
-          description: "Constantly challenging myself beyond academics. Experimenting with modern AI-assisted tools (Google Stitch, Antigravity), learning by doing, and building production-grade web platforms."
+          description: "Architected AutoCA (React Native + Expo SDK 57 + Supabase PostgreSQL + Gemini 2.5 Flash), Real-Time Chat App (Socket.io + Express + SQLite), Cybersisterhood (Firestore + NLP), GearLink, Cosmoverse, and Aurelia Skyline Dining."
         }
       ]
     },
     {
       chapterNumber: "04",
-      id: "tech-matrix",
-      title: "Core Skills & Engineering Stack",
-      subtitle: "CHAPTER 04 / Tech Stack",
-      badge: "⚡ Technical Stack",
+      id: "stack",
+      title: "Technical Matrix & Engineering Stack",
+      subtitle: "MODULE 04 / Tech Matrix",
+      badge: "Full-Stack + AI",
       categories: [
-        { name: "Programming", items: "Python, Java, C, C++, JavaScript, SQL" },
-        { name: "Frontend", items: "HTML5, CSS3, JavaScript, React.js, Vite, Responsive Design" },
-        { name: "Backend", items: "Node.js, Express.js, Django, REST APIs" },
-        { name: "Database", items: "MySQL, PostgreSQL, MongoDB, Supabase" },
-        { name: "UI/UX Design", items: "Figma, Wireframing, Prototyping, Design Systems, User Flows, Canva" },
-        { name: "Motion & Interaction", items: "Framer Motion, GSAP, CSS Animations, Micro-interactions" },
-        { name: "Full-Stack", items: "MERN Stack, React, Node.js, Express, MongoDB" },
-        { name: "Deployment & Tools", items: "Vercel, Netlify, GitHub Pages, VS Code, Postman, Git/GitHub" },
-        { name: "AI & Modern Dev", items: "AI-Assisted Dev, Google Stitch, Antigravity, AI UI Generation, Prompt Engineering" },
-        { name: "Design & Creative", items: "Visual Design, Typography, Color Theory, Creative Coding" }
+        { name: "Languages", items: "JavaScript (ES6+), TypeScript, Python, SQL, Java, C, C++, HTML5, CSS3" },
+        { name: "Frontend & Mobile", items: "React 19, Next.js, Vite, Tailwind CSS, Redux Toolkit, React Native, Expo SDK 57, Android Development" },
+        { name: "Backend & APIs", items: "Node.js, Express.js, RESTful APIs, Socket.io, Supabase Edge Functions (Deno)" },
+        { name: "Databases", items: "PostgreSQL (3NF + RLS), MySQL, SQLite, MongoDB, Firebase Firestore, Supabase" },
+        { name: "AI, Data & BI", items: "Google Gemini 2.5 Flash, Google AI Studio, NumPy, Pandas, Linear Regression, KNN, Exploratory & Statistical Data Analysis, Power BI" },
+        { name: "DevOps & Tooling", items: "Git, GitHub, Postman, Docker, VS Code, Vercel, Netlify, EAS CLI, Linux/Bash" }
       ]
     },
     {
       chapterNumber: "05",
-      id: "future",
-      title: "Building Products That People Remember",
-      subtitle: "CHAPTER 05 / Future Vision",
-      badge: "🚀 2026+",
-      quote: "I don't just want to build websites. I want to build products that people remember and use.",
-      content: "I don't want to simply follow the future of technology—I want to help build it. My vision is to grow at the intersection of technology, design, and creativity, building intelligent products and immersive digital experiences that turn ambitious ideas into reality."
+      id: "applied-systems",
+      title: "Applied AI & Full-Stack Architecture",
+      subtitle: "MODULE 05 / Engineering Discipline",
+      badge: "Production Ready",
+      quote: "Building resilient full-stack systems powered by practical machine learning and LLM intelligence.",
+      content: "Engineering reliable production software by pairing clean backend infrastructure (3NF relational databases, WebSockets, edge compute) with applied AI extraction, automated GST workflows, and end-to-end cloud deployments."
     }
   ],
 
   projects: [
     {
-      id: "cosmoverse",
+      id: "autoca",
       projectNumber: "01",
-      title: "Cosmoverse",
-      category: "Web Application",
-      subtitle: "Immersive 3D celestial canvas, orbital mechanics simulator, and space telemetry dashboard",
-      role: "Lead Developer & Creative Technologist",
+      title: "AutoCA",
+      category: "Full-Stack Mobile & AI",
+      subtitle: "Production cross-platform mobile app (Android/iOS) automating GST invoice scanning, tax entity extraction via Gemini 2.5 Flash, and Tally/SAP ERP synchronization for MSMEs.",
+      role: "Lead Full-Stack Mobile & AI Engineer",
+      isMobileApp: true,
       keyFeatures: [
-        "Custom 3D canvas engine",
-        "Black Hole & Rocket simulators",
-        "NEO Radar tracking",
-        "AI Space Assistant",
-        "Web Audio ambient engine"
+        "AI invoice scanning extracting GSTIN, CGST/SGST/IGST & 15+ tax fields in ~2.5s via Google Gemini 2.5 Flash",
+        "3NF PostgreSQL schema on Supabase with Row-Level Security (RLS) & JWT multi-tenancy",
+        "Tally Prime F9 XML & SAP Business One DTW/CSV export engines with double-entry balance enforcement (Debits = Credits)",
+        "Offline-first sync architecture (AsyncStorage + 3.5s network probe) with Deno Edge Functions",
+        "Indian FY analytics dashboard, shared CA audit vault & one-click audit ZIP export (PDF/CSV/receipts)"
       ],
-      tags: ["React 19", "JavaScript", "Vite", "HTML5 Canvas 3D", "Web Audio API", "Glassmorphism", "Oxlint"],
-      metric: "Achieved 60 FPS rendering across 10,000+ particles, reduced initial bundle size by 45% via React lazy-loading",
-      demo: "https://cosmo-verse.netlify.app/",
-      github: "https://github.com/Krishna-Ghodake/Cosme-Verse",
-      image: "/projects/cosmoverse-1.png",
+      tags: ["React Native", "Expo SDK 57", "TypeScript", "Supabase", "PostgreSQL", "Gemini 2.5 Flash", "Deno"],
+      metric: "15+ GST invoice fields extracted in ~2.5s with 3NF PostgreSQL RLS multi-tenancy, offline-first sync & Tally/SAP double-entry export",
+      apkUrl: "https://expo.dev/accounts/krishna_18/projects/autoca/builds/7778f5d5-e485-4df3-a14c-13ac1990e2ba",
+      easUrl: "https://expo.dev/accounts/krishna_18/projects/autoca",
+      linkedinUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7522153420560945152/",
+      demo: "https://expo.dev/accounts/krishna_18/projects/autoca/builds/7778f5d5-e485-4df3-a14c-13ac1990e2ba",
+      github: null,
+      image: "/work-assets/autoca-1.png",
+      screenLabels: [
+        "Generate CA Tax Package",
+        "Tax Package Preview",
+        "Tax Package History",
+        "Export Preferences",
+        "Tally Prime Integration",
+        "Syncing Data (65%)",
+        "Synced Data (620 Records)",
+        "Sync Status & Readiness",
+        "Automated Sync Schedule",
+        "Sync Issue Diagnostics",
+        "Sync Complete Summary",
+        "Audit Sharing Activity",
+        "Role-Based Shared Access"
+      ],
       screens: [
-        "/projects/cosmoverse-1.png",
-        "/projects/cosmoverse-2.png",
-        "/projects/cosmoverse-3.png"
-      ]
+        "/work-assets/autoca-1.png",
+        "/work-assets/autoca-2.png",
+        "/work-assets/autoca-3.png",
+        "/work-assets/autoca-4.png",
+        "/work-assets/autoca-5.png",
+        "/work-assets/autoca-6.jpg",
+        "/work-assets/autoca-7.jpg",
+        "/work-assets/autoca-8.jpg",
+        "/work-assets/autoca-9.png",
+        "/work-assets/autoca-10.png",
+        "/work-assets/autoca-11.png",
+        "/work-assets/autoca-12.jpg",
+        "/work-assets/autoca-13.jpg"
+      ],
+      architecture: {
+        summary: "Offline-first React Native client paired with Supabase Edge Functions (Deno), Gemini 2.5 Flash OCR/entity pipeline, and multi-tenant 3NF PostgreSQL.",
+        layers: [
+          { layer: "Mobile Client", stack: "React Native • Expo SDK 57 • TypeScript • AsyncStorage", detail: "Offline-first queue with 3.5s connectivity probe, camera capture, and FY analytics." },
+          { layer: "AI & Edge Compute", stack: "Supabase Edge Functions (Deno) • Gemini 2.5 Flash", detail: "Extracts GSTIN, CGST/SGST/IGST & 15+ tax entities in ~2.5s with schema validation." },
+          { layer: "Database & Auth", stack: "PostgreSQL (3NF) • Supabase RLS • JWT", detail: "Strict tenant isolation, double-entry ledger enforcement (Debits = Credits), and audit logs." },
+          { layer: "ERP & Audit Exports", stack: "Tally Prime F9 XML • SAP B1 DTW/CSV • ZIP Engine", detail: "Automated accounting XML/CSV generation and one-click CA tax package bundles." }
+        ]
+      }
+    },
+    {
+      id: "realtime-chat-app",
+      projectNumber: "02",
+      title: "Real-Time Chat App",
+      category: "Full-Stack WebSocket App",
+      subtitle: "Full-stack bidirectional messaging system powered by Socket.io WebSockets, Express REST APIs, and refresh-safe SQLite persistent chat history.",
+      role: "Full-Stack Developer",
+      previewType: "realtime-chat",
+      keyFeatures: [
+        "Bidirectional low-latency messaging via Socket.io WebSockets",
+        "Live typing indicators and real-time user online presence detection",
+        "Express.js REST API endpoints paired with SQLite relational persistence",
+        "Refresh-safe chat history hydration across active rooms and sessions",
+        "Synchronized React client state across WebSocket events and REST hydration"
+      ],
+      tags: ["React", "Node.js", "Express.js", "Socket.io", "SQLite", "REST APIs"],
+      metric: "Zero-refresh persistent message history combining Socket.io event streams with Express REST + SQLite storage",
+      demo: null,
+      github: "https://github.com/Krishna-Ghodake/realtime-chat-application",
+      image: null,
+      screens: [],
+      architecture: {
+        summary: "Event-driven WebSocket pipeline for instant messaging backed by Express REST endpoints and durable SQLite persistence.",
+        layers: [
+          { layer: "Frontend Client", stack: "React • Socket.io-client", detail: "Renders live message streams, optimistic UI updates, typing badges, and online roster." },
+          { layer: "Realtime Engine", stack: "Node.js • Socket.io Server", detail: "Handles bidirectional room events, typing broadcasts, and connection/disconnect presence." },
+          { layer: "REST Layer", stack: "Express.js REST APIs", detail: "Serves historical message threads and room state on page load or reconnect." },
+          { layer: "Storage Engine", stack: "SQLite Relational DB", detail: "Persists messages and timestamps locally for refresh-safe, zero-loss history." }
+        ]
+      }
     },
     {
       id: "cybersisterhood",
-      projectNumber: "02",
+      projectNumber: "03",
       title: "Cybersisterhood",
-      category: "Web Application",
-      subtitle: "A Cloud-Backed Digital Safety & AI-Powered Cybersecurity Ecosystem for Women",
-      role: "Full-Stack Developer & UI/UX Designer",
+      category: "Full-Stack Cloud Platform",
+      subtitle: "Cloud-backed digital safety & AI cybersecurity platform with Firebase Firestore real-time sync, GPS SOS routing, NLP chatbot, and i18n engine.",
+      role: "Full-Stack Developer",
       keyFeatures: [
-        "Real-Time Anonymous Community Feed (Firebase Firestore)",
-        "Live Network & Hardware Privacy Scanner",
-        "Emergency SOS Triage Suite (Web Audio API Siren & GPS Tracking)",
+        "Real-Time Anonymous Community Feed backed by Firebase Firestore",
+        "Live Network & Hardware Privacy Scanner using browser APIs",
+        "Emergency SOS Triage Suite (Web Audio API Siren & Geolocation GPS Tracking)",
         "i18n Multi-Language Engine (English, Marathi, Hindi)",
-        "Gamified 8-Level Learning Path",
-        "NLP AI Security Chatbot",
-        "One-Click Safe Mode Session Ejection"
+        "NLP AI Security Chatbot & One-Click Safe Mode Session Ejection"
       ],
-      tags: ["React.js", "Firebase", "Firestore Sync", "Web Audio API", "i18n Multi-Lang", "Geolocation API", "React Router v6", "Vite"],
-      metric: "Democratized digital safety for non-technical users, zero-latency Firestore live peer support, and production-grade glassmorphic interface",
+      tags: ["React.js", "Firebase", "Firestore Sync", "Web Audio API", "Geolocation API", "i18n", "Vite"],
+      metric: "Zero-latency Firestore real-time community sync, multi-language i18n routing, and browser-native SOS & privacy diagnostics",
       demo: "https://cybersisterhood.netlify.app/",
       github: "https://github.com/Krishna-Ghodake/cyber-sister",
-      image: "/projects/cybersisterhood-1.png",
-      screens: [
-        "/projects/cybersisterhood-1.png",
-        "/projects/cybersisterhood-2.png",
-        "/projects/cybersisterhood-3.png"
-      ]
-    },
-    {
-      id: "aurelia-dining",
-      projectNumber: "03",
-      title: "Aurelia Skyline Dining",
-      category: "Web Application",
-      subtitle: "A premium digital dining concept showcasing high altitude gastronomy, custom coffee roastery, and ambient sunset aesthetics.",
-      role: "UI/UX Designer & Frontend Developer",
-      keyFeatures: [
-        "Warm Golden Ambient Glassmorphism Layout",
-        "Gourmet Fusion Filterable Menu with Touch-Gesture Overlays",
-        "Custom Reservation Ticketing Engine with Gold-Foil Invitations",
-        "Interactive Vertical Milestone Timeline",
-        "Branch Locator Map (NYC, Chicago, Miami)"
-      ],
-      tags: ["React.js", "Vite", "Framer Motion", "Vanilla CSS", "Lucide Icons", "JavaScript (ES6+)"],
-      metric: "Optimized initial load JS bundle under 390 kB with hardware-accelerated cubic-bezier animations and 100% adaptive mobile responsiveness",
-      demo: "https://aurelia-skyline-dining.netlify.app/",
-      github: "https://github.com/Krishna-Ghodake/aurelia-skyline-dining",
-      image: "/projects/aurelia-1.jpg",
-      screens: [
-        "/projects/aurelia-1.jpg",
-        "/projects/aurelia-2.png",
-        "/projects/aurelia-3.png"
-      ]
+      image: "/work-assets/cybersisterhood-1.png",
+      screens: ["/work-assets/cybersisterhood-1.png"],
+      architecture: {
+        summary: "Serverless React + Firebase Firestore platform combining real-time NoSQL sync, NLP security triage, and Geolocation SOS utilities.",
+        layers: [
+          { layer: "Client Application", stack: "React.js • React Router v6 • i18n • Vite", detail: "Localized UI in English/Marathi/Hindi with instant Safe Mode session ejection." },
+          { layer: "Browser Hardware APIs", stack: "Geolocation API • Web Audio API", detail: "Live GPS coordinate capture for SOS routing and synthesized emergency siren." },
+          { layer: "AI Triage", stack: "NLP Security Chatbot", detail: "Guides users through phishing, cyberstalking, and POSH reporting workflows." },
+          { layer: "Cloud Backend", stack: "Firebase Firestore • Netlify", detail: "Real-time anonymous feed synchronization and static edge hosting." }
+        ]
+      }
     },
     {
       id: "gearlink",
       projectNumber: "04",
       title: "GearLink",
-      category: "Web Application",
-      subtitle: "Next-Gen EV & Fleet Rental System with IoT Digital Key Simulation & Real-time Financial Analytics",
-      role: "Full-Stack Developer & Lead UI/UX Designer",
+      category: "Full-Stack Web App",
+      subtitle: "EV & fleet rental platform featuring client-side CRUD state persistence, simulated IoT key-fob telematics, and an Admin KPI analytics dashboard.",
+      role: "Full-Stack Web Developer",
       keyFeatures: [
-        "Tesla & Lucid-Inspired Dark Theme Glassmorphism UI",
-        "Digital Smart Key IoT Virtual Key Fob Simulation",
-        "Smart Multi-Filter Search Engine (Fuel, Transmission, Seats)",
-        "Admin Financial KPI & Analytics Dashboard (Live Revenue, Utilization, Penalties)",
-        "Interactive Maintenance Bay",
-        "Gamified GearPoints VIP Loyalty Engine",
-        "Dynamic Fleet Lifecycle (Real-time CRUD Sync)"
+        "Client-side CRUD fleet & booking persistence powered by structured localStorage DB",
+        "Simulated IoT Digital Smart Key fob & vehicle telemetry controls",
+        "Multi-filter vehicle search engine (Fuel type, Transmission, Seating)",
+        "Admin Financial KPI & Analytics Dashboard tracking live revenue, utilization & penalties",
+        "Interactive Maintenance Bay & GearPoints VIP loyalty system"
       ],
-      tags: ["HTML5", "CSS3 Glassmorphism", "JavaScript (ES6+)", "localStorage DB", "Google Fonts", "IoT Key Simulation"],
-      metric: "Built 100% serverless zero-latency car rental prototype, eliminated booking friction via virtual telemetry key fobs, delivered luxury automotive brand UI",
+      tags: ["HTML5", "CSS3", "JavaScript (ES6+)", "localStorage DB", "IoT Key Simulation", "CRUD State"],
+      metric: "Zero-latency client-side CRUD fleet engine with virtual IoT key-fob telemetry and live Admin financial KPI reporting",
       demo: "https://gearlink18.netlify.app/",
       github: "https://github.com/Krishna-Ghodake/gearlink-car-rental-system",
-      image: "/projects/gearlink-1.png",
-      screens: [
-        "/projects/gearlink-1.png",
-        "/projects/gearlink-2.png",
-        "/projects/gearlink-3.png"
-      ]
+      image: "/work-assets/gearlink-1.png",
+      screens: ["/work-assets/gearlink-1.png"],
+      architecture: {
+        summary: "Modular ES6+ single-page fleet platform managing CRUD state persistence, dynamic filtering, IoT telemetry simulation, and admin KPI aggregation.",
+        layers: [
+          { layer: "Application Shell", stack: "HTML5 • CSS3 • Vanilla ES6+ Modules", detail: "Zero-framework DOM controller for multi-view booking and admin panels." },
+          { layer: "IoT Simulation Layer", stack: "Virtual Smart Key & Telemetry State", detail: "Simulates digital lock/unlock, battery status, and active trip tracking." },
+          { layer: "Analytics Engine", stack: "Live KPI Aggregator", detail: "Computes fleet utilization rates, rental revenue, and overdue penalties." },
+          { layer: "Persistence & Host", stack: "localStorage Schema • Netlify", detail: "Deterministic client-side CRUD persistence across fleet and booking lifecycles." }
+        ]
+      }
     },
     {
-      id: "student-growth-tracker",
+      id: "cosmoverse",
       projectNumber: "05",
-      title: "Student Growth Tracker",
-      category: "Figma Design",
-      subtitle: "Everything you need to learn, plan, track, and grow — all in one place.",
-      role: "UI/UX Designer & Product Designer",
+      title: "Cosmoverse",
+      category: "Interactive Web Engine",
+      subtitle: "60 FPS 3D orbital simulation across 10,000+ HTML5 canvas particles with code-splitting and real-time NEO radar API integration.",
+      role: "Frontend & Canvas Engineer",
       keyFeatures: [
-        "All-in-one student growth ecosystem bringing learning, goal setting, study planning & habit building together",
-        "Solved app-switching fragmentation across notes, calendar, and habit trackers",
-        "Personalized onboarding flow defining focus areas, career goals & study methods",
-        "Daily planner, study streaks, and scalable architecture for mentorship & community"
+        "Custom HTML5 3D canvas rendering engine running at 60 FPS across 10,000+ particles",
+        "Black Hole & Rocket physics simulators with real-time math calculations",
+        "Real-time Near-Earth Object (NEO) radar API integration",
+        "AI Space Assistant and procedural Web Audio API ambient engine",
+        "45% initial bundle reduction via React 19 lazy-loading and route code-splitting"
       ],
-      tags: ["Figma", "Auto Layout", "Components", "Design System", "Prototyping", "Mobile UX", "UI Design", "User Flows"],
-      metric: "Complete 11-screen high-fidelity mobile app design system and interactive prototype user flows",
-      demo: "https://github.com/Krishna-Ghodake",
-      github: "https://github.com/Krishna-Ghodake",
-      image: "/projects/studentgrowth-thumbnail.png",
-      screens: [
-        "/projects/studentgrowth-1.png",
-        "/projects/studentgrowth-2.png",
-        "/projects/studentgrowth-3.png",
-        "/projects/studentgrowth-4.png",
-        "/projects/studentgrowth-5.png",
-        "/projects/studentgrowth-6.png",
-        "/projects/studentgrowth-7.png",
-        "/projects/studentgrowth-8.png",
-        "/projects/studentgrowth-9.png",
-        "/projects/studentgrowth-10.png",
-        "/projects/studentgrowth-11.png"
-      ]
+      tags: ["React 19", "JavaScript", "Vite", "HTML5 Canvas 3D", "Web Audio API", "NEO Radar API"],
+      metric: "Sustained 60 FPS across 10,000+ canvas particles and reduced initial bundle size by 45% via React lazy-loading",
+      demo: "https://cosmo-verse.netlify.app/",
+      github: "https://github.com/Krishna-Ghodake/Cosme-Verse",
+      image: "/work-assets/cosmoverse-1.png",
+      screens: ["/work-assets/cosmoverse-1.png"],
+      architecture: {
+        summary: "High-throughput React 19 + HTML5 Canvas architecture combining requestAnimationFrame physics loops, Web Audio synthesis, and live NEO API feeds.",
+        layers: [
+          { layer: "Render Pipeline", stack: "HTML5 Canvas • requestAnimationFrame", detail: "Projected 3D particle transforms for 10,000+ stars and orbital bodies at 60 FPS." },
+          { layer: "Lazy App Shell", stack: "React 19 • Vite Code Splitting", detail: "45% smaller initial payload via dynamic module chunking." },
+          { layer: "External Telemetry", stack: "NEO Radar REST API • AI Assistant", detail: "Streams real-time near-Earth asteroid tracking data and interactive Q&A." },
+          { layer: "Audio Engine", stack: "Web Audio API", detail: "Zero-asset procedural soundscapes synchronized with simulation events." }
+        ]
+      }
+    },
+    {
+      id: "aurelia-dining",
+      projectNumber: "06",
+      title: "Aurelia Skyline Dining",
+      category: "Frontend Engineering",
+      subtitle: "Full-featured restaurant web app with filterable menu architecture, modal reservation ticketing engine, and sub-390 kB JS bundle.",
+      role: "Frontend Engineer",
+      keyFeatures: [
+        "Filterable multi-category menu engine with responsive state transitions",
+        "Modal reservation ticketing engine with dynamic booking confirmation",
+        "Interactive vertical milestone timeline and branch locator map (NYC, Chicago, Miami)",
+        "Optimized production Vite bundle under 390 kB with hardware-accelerated Framer Motion"
+      ],
+      tags: ["React.js", "Vite", "Framer Motion", "JavaScript (ES6+)", "CSS3", "Bundle Optimization"],
+      metric: "Optimized production JS bundle under 390 kB with hardware-accelerated animations and 100% responsive layout",
+      demo: "https://aurelia-skyline-dining.netlify.app/",
+      github: "https://github.com/Krishna-Ghodake/aurelia-skyline-dining",
+      image: "/work-assets/aurelia-1.jpg",
+      screens: ["/work-assets/aurelia-1.jpg"],
+      architecture: {
+        summary: "Lightweight Vite + React SPA engineered around modular menu state, a modal reservation engine, and a sub-390 kB production bundle.",
+        layers: [
+          { layer: "Component Layer", stack: "React.js • Framer Motion", detail: "GPU-composited transitions and stateful multi-course menu filtering." },
+          { layer: "Booking Engine", stack: "Client Reservation State Machine", detail: "Captures party size, date/time slots, and generates digital reservation passes." },
+          { layer: "Location Module", stack: "Multi-City Branch Matrix", detail: "Interactive switcher across NYC, Chicago, and Miami dining venues." },
+          { layer: "Build Pipeline", stack: "Vite Production Bundler • Netlify", detail: "Tree-shaken ES6+ bundle kept strictly under 390 kB." }
+        ]
+      }
     }
   ],
 
@@ -253,329 +344,286 @@ export const PORTFOLIO_DATA = {
     {
       id: "cap-01",
       number: "01",
-      category: "DESKTOP & SYSTEMS",
-      readTime: "5 MIN NOTE",
-      title: "3-Tier Desktop Software Engineering",
-      tagline: "Building high-performance, event-driven desktop software for business operations.",
-      bgColor: "#fef08a", // Soft Yellow
-      textColor: "#000000",
-      responsibilities: "I design and code custom desktop management software using Python, Tkinter GUI, and MySQL relational database systems.",
-      technicalExecution: "Enforce clean 3-tier architecture separating user interface, business logic rules, and transaction-safe database queries.",
+      category: "WEB & API ENGINEERING",
+      title: "Full-Stack Web & REST API Engineering",
+      tagline: "Building production React, Next.js, TypeScript, and Node.js applications with CI/CD.",
+      responsibilities: "I architect modular full-stack web apps using React 19, Next.js, TypeScript, Node.js, and Express.js with clean API contracts.",
+      technicalExecution: "Enforce type-safe client-server boundaries, structured error handling, code-splitting, and automated Vercel/Netlify CI/CD deployments.",
       deliverables: [
-        "Complete 3-tier desktop application package",
-        "Relational MySQL database schema & indexing",
-        "Role-based access control & password security",
-        "Automated PDF billing & sales report generation",
-        "Real-time inventory stock management & alerts"
+        "Production React 19 / Next.js & TypeScript codebase",
+        "RESTful API routes with validation & error reporting",
+        "Automated Vercel & Netlify CI/CD pipelines",
+        "Sub-second page loads & bundle optimization",
+        "Responsive, cross-browser frontend architecture"
       ],
-      caseStudy: "Jewellery Management System (JMS) presented online at ICAC–2024 International Conference.",
-      hashtags: ["#Python 3", "#Tkinter GUI", "#MySQL RDBMS", "#3-Tier Architecture"]
+      caseStudy: "5+ live production deployments across freelance and independent full-stack products.",
+      hashtags: ["#React 19", "#Next.js", "#Node.js", "#TypeScript"]
     },
     {
       id: "cap-02",
       number: "02",
-      category: "WEB ENGINEERING",
-      readTime: "7 MIN NOTE",
-      title: "Full-Stack Web Development & Web Apps",
-      tagline: "Engineering production-ready React & Next.js web applications with serverless backends.",
-      bgColor: "#bae6fd", // Soft Blue
-      textColor: "#000000",
-      responsibilities: "I build responsive, fast, and type-safe web applications using Next.js 16, React 19, TypeScript, and Tailwind CSS.",
-      technicalExecution: "Implement fast server-side rendering, clean component structures, and secure API routes optimized for all screen sizes.",
+      category: "MOBILE & AI SYSTEMS",
+      title: "Cross-Platform Mobile & Gemini AI Integration",
+      tagline: "Shipping offline-first React Native apps powered by LLM entity extraction and Edge Functions.",
+      responsibilities: "I engineer Android/iOS mobile applications in React Native (Expo SDK 57) connected to Deno Edge Functions and Google Gemini 2.5 Flash.",
+      technicalExecution: "Combine AsyncStorage offline-first queues, 3.5s connectivity probes, and structured AI extraction pipelines with deterministic schema validation.",
       deliverables: [
-        "Production-grade Next.js App Router codebase",
-        "Type-safe REST API routes & server actions",
-        "Responsive modern UI components",
-        "SEO Meta Tags, OpenGraph, and Sitemap setup",
-        "Vercel / Netlify cloud deployment"
+        "Cross-platform Expo SDK 57 Android/iOS builds (EAS)",
+        "AI OCR & structured tax/entity extraction (~2.5s)",
+        "Offline-first local queue & background cloud sync",
+        "Tally Prime XML & SAP B1 CSV accounting export",
+        "Audit-ready PDF/CSV/ZIP package generation"
       ],
-      caseStudy: "Nexus Interactive Portfolio built with Next.js Turbopack, Lenis smooth scrolling, and custom particle engines.",
-      hashtags: ["#Next.js 16", "#React 19", "#TypeScript", "#Tailwind CSS"]
+      caseStudy: "AutoCA: automated GST invoice extraction & ERP synchronization built for MSMEs.",
+      hashtags: ["#React Native", "#Expo SDK 57", "#Gemini 2.5", "#Deno Edge"]
     },
     {
       id: "cap-03",
       number: "03",
-      category: "PRODUCT STRATEGY & UX",
-      readTime: "10 MIN NOTE",
-      title: "UI/UX Research & Gamified Product Design",
-      tagline: "Transforming standard applications into engaging, user-centered product experiences.",
-      bgColor: "#fbcfe8", // Soft Pink
-      textColor: "#000000",
-      responsibilities: "I conduct user research, wireframing, and psychological reward loop design (XP, badges, streaks) to boost student and user engagement.",
-      technicalExecution: "Map user journeys in Figma, test interactive prototypes, and apply gamification mechanics that turn routine tasks into enjoyable habits.",
+      category: "DATABASES & SECURITY",
+      title: "Relational Schemas, RLS & Multi-Tenant Security",
+      tagline: "Designing normalized 3NF PostgreSQL, MySQL, and SQLite databases with row-level isolation.",
+      responsibilities: "I model normalized relational schemas (PostgreSQL, MySQL, SQLite) and NoSQL collections (MongoDB, Firestore) built for data integrity.",
+      technicalExecution: "Implement Supabase Row-Level Security (RLS), JWT multi-tenancy, RBAC permissions, and double-entry accounting constraints.",
       deliverables: [
-        "Comprehensive UX Research & Audit Breakdown",
-        "Gamification Strategy & Reward Architecture",
-        "High-Fidelity Interactive Figma Wireframes",
-        "Component Library & Accessibility Tokens",
-        "User Feedback & Usability Iteration Reports"
+        "3NF PostgreSQL & MySQL relational schema design",
+        "Supabase RLS policies & JWT tenant isolation",
+        "Double-entry & transaction-safe SQL queries",
+        "Hybrid SQLite / AsyncStorage local persistence",
+        "Role-based access control (RBAC) & audit trails"
       ],
-      caseStudy: "Rethinking College Apps: Gamification in College ERP Systems case study.",
-      hashtags: ["#Figma Systems", "#Gamification UX", "#Heuristic Audits", "#Behavioral UX"]
+      caseStudy: "AutoCA multi-tenant accounting vault & ICAC–2024 MySQL inventory system.",
+      hashtags: ["#PostgreSQL", "#Supabase RLS", "#MySQL", "#SQLite"]
     },
     {
       id: "cap-04",
       number: "04",
-      category: "PERFORMANCE & CANVAS",
-      readTime: "6 MIN NOTE",
-      title: "Frontend Performance & Animation Engineering",
-      tagline: "Optimizing web frame rates and crafting silky 60 FPS hardware-accelerated visuals.",
-      bgColor: "#bbf7d0", // Soft Mint Green
-      textColor: "#000000",
-      responsibilities: "I optimize rendering bottlenecks, reduce main-thread work, and build 60 FPS interactive animations using HTML5 Canvas & Framer Motion.",
-      technicalExecution: "Profile performance with Chrome DevTools, offload heavy calculations, and enforce hardware-accelerated requestAnimationFrame loops.",
+      category: "REAL-TIME SYSTEMS",
+      title: "WebSockets & Real-Time Event Streaming",
+      tagline: "Powering bidirectional live messaging, presence tracking, and synchronized cloud state.",
+      responsibilities: "I build bidirectional real-time communication systems using Socket.io WebSockets and Firebase Firestore listeners.",
+      technicalExecution: "Pair low-latency socket room events (typing indicators, live presence) with REST/SQLite backing for refresh-safe state consistency.",
       deliverables: [
-        "Main-thread performance audit & optimization",
-        "Canvas-accelerated particle & chart rendering",
-        "Lenis smooth scroll integration",
-        "Hardware-accelerated micro-animations",
-        "Lighthouse performance score optimization"
+        "Socket.io bidirectional event server & client hooks",
+        "Live typing indicators & online presence detection",
+        "Refresh-safe REST + SQLite history synchronization",
+        "Firestore real-time community & alert streams",
+        "Deterministic connection & retry handling"
       ],
-      caseStudy: "60 FPS interactive particle engines and fluid canvas backgrounds running smoothly on mobile and desktop.",
-      hashtags: ["#HTML5 Canvas", "#Framer Motion", "#Lenis Scroll", "#Chrome Profiling"]
+      caseStudy: "Real-Time Chat App (Socket.io + Express + SQLite) & Cybersisterhood live feed.",
+      hashtags: ["#Socket.io", "#WebSockets", "#Express.js", "#Firestore"]
     },
     {
       id: "cap-05",
       number: "05",
-      category: "DESIGN ENGINEERING",
-      readTime: "8 MIN NOTE",
-      title: "Enterprise Design Systems & UI Tokenization",
-      tagline: "Creating reusable React component libraries for consistent multi-page branding.",
-      bgColor: "#fef08a", // Soft Gold
-      textColor: "#000000",
-      responsibilities: "I organize visual design tokens (colors, typography, spacing) into unified React component libraries synced with Figma.",
-      technicalExecution: "Establish accessible color schemes, dark mode variables, and reusable UI components with strict accessibility guidelines.",
+      category: "DESKTOP & SYSTEMS",
+      title: "3-Tier Desktop Software Engineering",
+      tagline: "Engineering event-driven desktop business software backed by MySQL relational storage.",
+      responsibilities: "I design and code 3-tier desktop software using Python, Tkinter GUI, and MySQL Connector with strict separation of concerns.",
+      technicalExecution: "Separate presentation, business validation logic, and parameterized SQL CRUD operations with RBAC and automated invoice PDF generation.",
       deliverables: [
-        "Tokenized Figma UI Kit & React Library",
-        "Atomic component specs (Buttons, Cards, Modals)",
-        "Accessibility & WCAG Compliance Standards",
-        "Theme switching & dark mode integration",
-        "Developer usage documentation"
+        "3-tier Python desktop application architecture",
+        "Relational MySQL schema & stock tracking",
+        "Encrypted credentials & role-based permissions",
+        "Automated customer invoice & PDF reporting",
+        "Peer-reviewed system documentation"
       ],
-      caseStudy: "Refactored multi-page digital product interfaces into a unified tokenized design system.",
-      hashtags: ["#Design Tokens", "#Figma Tokens", "#Atomic CSS", "#Tailwind Config"]
+      caseStudy: "Jewellery Management System (JMS) published & presented at ICAC–2024.",
+      hashtags: ["#Python 3", "#Tkinter", "#MySQL", "#3-Tier Architecture"]
     },
     {
       id: "cap-06",
       number: "06",
-      category: "BACKEND & DATABASES",
-      readTime: "9 MIN NOTE",
-      title: "Cloud & REST API Backend Architecture",
-      tagline: "Designing secure, fast RESTful APIs and relational database structures.",
-      bgColor: "#bae6fd", // Soft Ice Blue
-      textColor: "#000000",
-      responsibilities: "I build server-side API endpoints, manage relational databases (MySQL/PostgreSQL), and set up secure authentication flows.",
-      technicalExecution: "Code structured Node.js / Python endpoints, optimize database queries, and secure API requests with CORS & input validation.",
+      category: "AI, DATA & PERFORMANCE",
+      title: "ML Pipelines, BI Analytics & Web Performance",
+      tagline: "Building Python ML models and Power BI analytics alongside 60 FPS canvas engines.",
+      responsibilities: "I develop Python ML workflows (NumPy, Pandas, Linear Regression, KNN), Power BI dashboards, and optimize frontend execution.",
+      technicalExecution: "Run exploratory & statistical data analysis while profiling main-thread FPS and Vite bundle sizes under 390 kB.",
       deliverables: [
-        "RESTful API route architecture & documentation",
-        "Relational database schema & indexing",
-        "Form submission & email dispatch API integration",
-        "Database query performance tuning",
-        "Cloud deployment on Vercel / Netlify"
+        "Python data cleaning & ML classification/regression",
+        "Statistical correlation & Power BI dashboards",
+        "45% bundle reduction via React lazy-loading",
+        "60 FPS HTML5 Canvas 3D particle simulation",
+        "Google AI Studio & multilingual AI speech workflows"
       ],
-      caseStudy: "Next.js Server API Routes for automated portfolio contact form dispatches directly to email.",
-      hashtags: ["#Node.js", "#Python", "#MySQL", "#REST APIs"]
+      caseStudy: "Corizo NHANES ML capstone & Cosmoverse 10,000+ particle 60 FPS canvas.",
+      hashtags: ["#Python ML", "#Pandas", "#Power BI", "#Vite Perf"]
     }
   ],
 
   labResearch: [
     {
-      id: "gamification-erp-casestudy",
-      number: "01",
-      category: "UX Research & Case Study",
-      type: "UX Research & Product Concept (Case Study)",
-      title: "Rethinking College Apps: Gamification in College ERP Systems",
-      subtitle: "Enhancing Student Engagement Through Game Mechanics",
-      role: "UX Research · UX/UI Design · Product Thinking",
-      date: "October 2024",
-      recognition: "Presented & Pitched · Student Research Project Scheme 2024-25",
-      pdfUrl: "/rethinking-college-apps-gamification-erp.pdf",
-      certificateImg: "/rethinking-college-apps-gamification-certificate.png",
-      summary: "Transforming traditional college ERP systems from administrative task managers into interactive, motivating platforms through XP points, streaks, badges, leaderboards, and quests.",
-      context: "The case study focuses on the existing college ERP ecosystem, where students primarily use the system for essential academic and administrative tasks. The team identified an opportunity to rethink the traditional ERP experience and explore how it could become more engaging, interactive, and motivating for students.",
-      problem: "Traditional ERP systems can feel like task managers rather than interactive platforms. Students often interact with them only when required to check attendance, submit assignments, access academic info, or complete mandatory tasks. Low student engagement beyond essential activities was the core issue identified.",
-      centralQuestion: "What if a college ERP could be more than a system students are required to use? What if it became a platform students actually wanted to interact with?",
-      featureModules: [
-        { name: "XP & Level System", desc: "Earn XP for attendance & submissions; level up to unlock avatar rewards; track lifetime vs term points." },
-        { name: "Badges & Achievements", desc: "Milestone badges for 100% attendance; 'Assignment Pro' & 'Top of Class' badges; social & collaboration recognition." },
-        { name: "Leaderboards & Social", desc: "Classroom & department rankings; weekly reset to keep competition fresh; opt-out privacy settings." },
-        { name: "Streaks & Quests", desc: "Daily login & task completion streaks; streak freeze recovery options; weekly academic quests & challenges." }
-      ],
-      researchMethods: [
-        { name: "Literature Review", desc: "Studied existing research on educational gamification to understand effects on student engagement and learning outcomes." },
-        { name: "Student Survey", desc: "Surveyed students to assess current ERP usage levels, pain points, and willingness to engage with gamified features." },
-        { name: "Competitive Analysis", desc: "Analyzed established gamified platforms like Duolingo and Khan Academy." }
-      ],
-      keyFindings: [
-        "Enhances Engagement: Studies show gamification significantly increases active student participation.",
-        "Improves Retention: Gamified educational environments boost information retention and conceptual understanding.",
-        "Drives Consistency: Streaks and milestone rewards promote continuous daily learning habits."
-      ],
-      tags: ["UX Research", "Gamification", "ERP Redesign", "UI/UX Case Study"]
-    },
-    {
       id: "jms-paper-2024",
-      number: "02",
+      number: "01",
       category: "Published Conference Paper",
-      type: "International Conference Paper (Published Paper)",
       title: "Jewellery Management System Using Python Tkinter and MySQL",
       subtitle: "ICAC–2024 Published Research Paper",
       authors: "Krishna Deepak Ghodake & Prof. Sapna Atish Bhusare",
-      role: "Author · Researcher · Developer · Presenter",
+      role: "Author · Researcher · Software Engineer · Presenter",
       date: "September 2024",
       recognition: "Presented at ICAC–2024 · Bharathiar University",
-      conferenceDetails: "International Conference on Advanced Computing (ICAC–2024) organized by Dept. of Computer Science, Bharathiar University (Coimbatore, Tamil Nadu, India) on 26–27 September 2024.",
       pdfUrl: "/jewellery-management-system-paper.pdf",
       certificatePdfUrl: "/icac-2024-certificate.pdf",
-      summary: "This paper presents the development of a Jewellery Management System (JMS) designed as a desktop application using Python Tkinter for GUI and MySQL for relational database management.",
-      context: "Desktop application designed to automate inventory management, customer orders, sales, and employee tracking for retail jewellery businesses.",
-      architecture: [
-        { layer: "Presentation Layer", desc: "User interface developed using Python Tkinter." },
-        { layer: "Logic Layer", desc: "Python-based application logic, input validations, and business workflows." },
-        { layer: "Data Layer", desc: "MySQL relational database handling data storage via MySQL Connector with SQL/CRUD operations." }
-      ],
+      summary: "This paper presents the architecture and implementation of a 3-tier Jewellery Management System (JMS) desktop application built with Python Tkinter and a MySQL relational database.",
+      context: "Desktop software engineered to automate real-time inventory tracking, customer purchase history, PDF invoice billing, and role-based employee access control.",
       featureModules: [
-        { name: "Inventory Management", desc: "Add, update, and delete items; search by gold/silver/diamond; real-time stock tracking and low-stock alerts." },
-        { name: "Customer Management", desc: "Register and update customer details; search customer records; maintain purchase history." },
-        { name: "Sales Processing & Billing", desc: "Process transactions accurately; generate customer invoices/bills; daily & monthly performance reports." },
-        { name: "Employee Security", desc: "Register employees with unique roles; track activity; password encryption & role-based access control." }
+        { name: "Inventory Management", desc: "CRUD item tracking by gold/silver/diamond with real-time stock updates and low-stock alerts." },
+        { name: "Customer Records", desc: "Register and query customer accounts alongside complete purchase history." },
+        { name: "Billing & Reporting", desc: "Process retail transactions, generate PDF invoices, and compile daily/monthly sales reports." },
+        { name: "Employee Security (RBAC)", desc: "Role-based access control, activity logging, and password encryption." }
       ],
-      techStack: ["Python", "Tkinter GUI", "MySQL Database", "MySQL Connector", "SQL / CRUD Operations", "3-Tier Architecture"],
-      tags: ["Research Paper", "Python Tkinter", "MySQL Database", "ICAC-2024 Conference"]
+      tags: ["Research Paper", "Python", "MySQL RDBMS", "ICAC-2024"]
     },
     {
       id: "cybersisterhood-casestudy",
-      number: "03",
-      category: "UX Research & Social Platform",
-      type: "UX Research & Social Impact Platform",
-      title: "Cybersisterhood — From Darkness to Dignity",
-      subtitle: "A Research-Driven Digital Platform for Women in Tech",
+      number: "02",
+      category: "Cloud & AI Safety Platform",
+      title: "Cybersisterhood — Cloud Safety & NLP Ecosystem",
+      subtitle: "From 'From Darkness to Dignity' Research to a Live Firebase + NLP Web Platform",
       authors: "Krishna Deepak Ghodake",
-      role: "Researcher & Developer · UX Research · Web Development · Product Thinking",
+      role: "Researcher & Full-Stack Developer",
       date: "2024 – 2025",
-      recognition: "Research Paper to Live Digital Ecosystem · Cybersisterhood",
+      recognition: "Research Paper to Live Cloud Ecosystem · Cybersisterhood",
       certificateImg: "/cybersisterhood-certificate.png",
       demoUrl: "https://cybersisterhood.netlify.app/",
       githubUrl: "https://github.com/Krishna-Ghodake/cyber-sister",
-      summary: "Cybersisterhood is a digital awareness and support platform created as part of research on the challenges faced by women in India's IT workforce, turning research findings into an accessible digital safety hub.",
-      context: "Originated from research paper: 'From Darkness to Dignity: Securing Women in Tech'. The study focused on workplace insecurity, cyber harassment, online stalking, identity theft, phishing, cybersecurity awareness gaps, and weak reporting mechanisms.",
+      summary: "Translated research on cybersecurity threats facing women in India's IT workforce into a live React + Firebase Firestore platform featuring an NLP security chatbot, GPS SOS routing, and multi-language i18n support.",
+      context: "Originated from 'From Darkness to Dignity: Securing Women in Tech', delivering real-time peer support, phishing/stalking defense, and emergency response accessibility.",
       featureModules: [
-        { name: "Cyber Safety Awareness", desc: "Educational content; digital safety habits; phishing & identity theft defense." },
-        { name: "Workplace Rights & Safety", desc: "POSH (Prevention of Sexual Harassment) Act protections; corporate compliance; maternity benefit & social security guidance." },
-        { name: "Cybersecurity Resources", desc: "Phishing mitigation steps; cyberstalking protection; personal data protection checklists." },
-        { name: "Reporting & Helpline Directory", desc: "Direct links to national government portals (cybercrime.gov.in); emergency helpline directory & support references." }
+        { name: "Firestore Community Sync", desc: "Real-time anonymous peer support feed backed by Firebase Firestore." },
+        { name: "SOS GPS & Web Audio", desc: "Geolocation API tracking paired with a Web Audio emergency siren and Safe Mode ejection." },
+        { name: "NLP Security Chatbot", desc: "Interactive natural-language guidance for phishing defense and cybercrime reporting." },
+        { name: "i18n Multi-Language Engine", desc: "Dynamic localization across English, Marathi, and Hindi." }
       ],
-      tags: ["UX Research", "Social Impact", "Digital Safety", "Women in Tech"]
+      tags: ["React.js", "Firebase Firestore", "NLP Chatbot", "Geolocation API"]
     },
     {
       id: "avr-iot-workshop-2025",
-      number: "04",
-      category: "Technical Workshop",
-      type: "Embedded Systems & IoT Workshop",
+      number: "03",
+      category: "Embedded Systems & IoT",
       title: "AVR × IoT — Connecting Code With Hardware",
-      subtitle: "Hands-on Embedded Systems & Electronics Workshop",
+      subtitle: "Hands-on Embedded Systems & Telemetry Protocols Workshop",
       role: "Hands-on Participant & Practical Developer",
       date: "August 2025",
-      duration: "12 Hours · Aug 2025",
       issuer: "Cognifront (COG-NATION)",
       recognition: "Certified Completion · 12-Hour Workshop by Cognifront",
       certificateImg: "/avr-iot-certificate.png",
-      summary: "A hands-on technical workshop focused on understanding AVR microcontrollers, electronic components, hardware systems, and IoT fundamentals through practical exploration and programming.",
-      context: "Exploring how software interacts with the physical world through hands-on microcontroller programming and circuit design.",
-      problem: "Software developers often face a gap between pure code/algorithms and real-world hardware interaction. This workshop bridged programming concepts directly with physical computing.",
-      centralQuestion: "How does software interact with hardware components to create responsive, real-world connected IoT systems?",
+      summary: "A 12-hour intensive technical workshop covering AVR microcontroller programming, sensor I/O interfacing, and IoT hardware–software telemetry protocols.",
+      context: "Bridging application-level software engineering with physical microcontroller hardware, I/O registers, and sensor telemetry.",
       featureModules: [
-        { name: "Electronic Components", desc: "Understanding different components, modules, sensors, and their functional roles in embedded circuits." },
-        { name: "AVR Systems", desc: "Learning how microcontrollers interact with electronic hardware and process I/O signals." },
-        { name: "IoT Fundamentals", desc: "Exploring connected devices, hardware–software communication protocols, and telemetry." },
-        { name: "Practical Implementation", desc: "Working with physical models and programmed systems to observe real-world hardware behavior." }
+        { name: "Electronic Components", desc: "Hardware modules, sensors, and circuit behavior in embedded builds." },
+        { name: "AVR Microcontroller I/O", desc: "Programming microcontroller pins, interrupts, and hardware-level signal processing." },
+        { name: "IoT Telemetry Protocols", desc: "Device-to-software communication pipelines and real-time sensor telemetry." },
+        { name: "Practical Hardware Lab", desc: "Testing physical models to verify deterministic hardware–software execution." }
       ],
       keyFindings: [
-        "Bridged the gap between programming concepts and physical computing.",
-        "Gained practical exposure to embedded systems, microcontroller I/O, and IoT applications.",
-        "Implemented real-world hardware-software communication models."
+        "Bridged software logic directly with AVR microcontroller I/O.",
+        "Implemented practical sensor interfacing and telemetry models.",
+        "Built foundational hardware intuition complementary to IoT web systems."
       ],
-      tags: ["Electronics", "AVR", "IoT", "Embedded Systems"]
+      tags: ["AVR", "IoT Telemetry", "Embedded Systems", "Hardware I/O"]
     }
   ],
 
   toolkit: {
     frontend: [
-      "React 19", "Next.js 16", "TypeScript", "JavaScript (ES6+)", "TailwindCSS", "Framer Motion", "Lenis Scroll", "HTML5 Canvas", "Redux Toolkit"
+      "React 19", "Next.js", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "Redux Toolkit", "Vite", "React Native", "Expo SDK 57", "Android Development"
     ],
     backend: [
-      "Node.js", "Express.js", "Python 3", "Django", "RESTful APIs", "Firebase Auth", "Netlify Functions", "Serverless"
+      "Node.js", "Express.js", "RESTful APIs", "Socket.io", "Supabase Edge Functions (Deno)", "Python 3", "OOP & File Handling", "Firebase Auth"
     ],
     databases: [
-      "PostgreSQL", "MongoDB", "MySQL RDBMS", "Supabase", "Redis Cache", "SQL Indexing"
+      "PostgreSQL (3NF)", "Supabase (RLS + JWT)", "MySQL RDBMS", "SQLite", "MongoDB", "Firebase Firestore"
+    ],
+    ai: [
+      "Google Gemini 2.5 Flash", "Google AI Studio", "NumPy", "Pandas", "Exploratory & Statistical Data Analysis", "Correlation Analysis", "Linear Regression & KNN", "Microsoft Power BI"
     ],
     tools: [
-      "VS Code", "Git", "GitHub", "Postman", "Docker", "Vite", "ESLint", "Chrome DevTools"
-    ],
-    cloud: [
-      "AWS Services", "Vercel Edge", "Netlify Cloud", "Cloudflare", "CI/CD Actions", "DNS / SSL"
-    ],
-    design: [
-      "Figma", "Framer", "Canva", "Adobe Photoshop", "Design Tokens", "Auto Layout"
+      "Git", "GitHub", "Postman", "Docker", "VS Code", "Vercel", "Netlify", "EAS CLI", "Google Analytics", "Linux / Bash"
     ]
   },
 
   certificates: [
     {
+      title: "Python for Data Science",
+      issuer: "IBM",
+      date: "Sep 2026",
+      id: "CREDLY-662b3717",
+      skills: ["Python", "Data Science", "Data Structures"],
+      url: "https://www.credly.com/badges/662b3717-35bd-4793-a3e9-458568c7f311/linked_in_profile"
+    },
+    {
+      title: "Python 101 for Data Science",
+      issuer: "Cognitive Class",
+      date: "Sep 2026",
+      id: "344027f11824425681ca98d5872f6643",
+      skills: ["Python", "NumPy", "OOP", "File Handling"],
+      url: "https://courses.cognitiveclass.ai/certificates/344027f11824425681ca98d5872f6643"
+    },
+    {
+      title: "Power BI for Beginners",
+      issuer: "Simplilearn",
+      date: "Aug 2026",
+      id: "10670118",
+      skills: ["Microsoft Power BI", "Data Analysis", "BI Dashboards"]
+    },
+    {
+      title: "Build & Deploy Apps with Google AI Studio & Multilingual AI Speech App",
+      issuer: "HCL GUVI",
+      date: "May 2026",
+      id: "870KI6Y867BIJvR013",
+      skills: ["Artificial Intelligence", "Android Dev", "Multilingual AI"],
+      url: "https://www.guvi.in/certificate?id=870KI6Y867BIJvR013"
+    },
+    {
+      title: "Legacy Responsive Web Design V8",
+      issuer: "freeCodeCamp",
+      date: "Mar 2026",
+      id: "fcc-93ca00d8-9596-4a4c-8df7-a228f6e8dbfb",
+      skills: ["HTML5", "CSS3", "Front-End Dev"],
+      url: "https://freecodecamp.org/certification/fcc-93ca00d8-9596-4a4c-8df7-a228f6e8dbfb/responsive-web-design"
+    },
+    {
       title: "Data Science Training & Capstone",
       issuer: "Corizo Edutech",
+      date: "2024",
       id: "CRZ153975",
+      skills: ["Python", "NumPy", "Pandas", "ML Capstone"],
       url: "https://credentials.corizo.in/credential/a641323c-9d2a-4e06-8caa-3179b23cdf15",
       image: "/corizo-training-certificate.png"
     },
     {
-      title: "Data Science Internship",
+      title: "Data Science Internship (3 Months)",
       issuer: "Corizo Edutech",
+      date: "2024",
       id: "CRZ058253",
+      skills: ["Exploratory Data Analysis", "Correlation", "KNN / Regression"],
       url: "https://credentials.corizo.in/credential/11dfcb59-9d88-4e87-9406-45ace6304138?view=recipient",
       image: "/corizo-internship-certificate.png"
     },
     {
-      title: "Skills for Legacy Responsive Web Design V8",
-      issuer: "freeCodeCamp",
-      id: "fcc-93ca00d8-9596-4a4c-8df7-a228f6e8dbfb",
-      url: "https://www.freecodecamp.org/certification/fcc-93ca00d8-9596-4a4c-8df7-a228f6e8dbfb/responsive-web-design"
+      title: "ICAC–2024 International Conference Paper Presentation",
+      issuer: "Bharathiar University · Dept. of Computer Science",
+      date: "Sep 2024",
+      id: "ICAC-2024-JMS",
+      skills: ["Python Tkinter", "MySQL RDBMS", "3-Tier Architecture"],
+      pdfUrl: "/icac-2024-certificate.pdf"
     },
     {
-      title: "Figma for UX Design",
-      issuer: "LinkedIn Learning / Figma",
-      id: "3ec49c5bc1f1a162944a3728bb4831670a2cee487eaa1dc8b72876612a9f8111",
-      url: "https://www.linkedin.com/learning/certificates/3ec49c5bc1f1a162944a3728bb4831670a2cee487eaa1dc8b72876612a9f8111"
+      title: "AVR × IoT Embedded Systems Workshop (12 Hours)",
+      issuer: "Cognifront (COG-NATION)",
+      date: "Aug 2025",
+      id: "COG-AVR-IOT-2025",
+      skills: ["AVR Microcontrollers", "IoT Telemetry", "Sensor I/O"],
+      image: "/avr-iot-certificate.png"
     },
     {
-      title: "Design User Experiences with Figma",
-      issuer: "LinkedIn Learning / Figma",
-      id: "679c3e02f0714350b84b878e605b42704a4446bbb9ded4e3ff49e9bb35833f57",
-      url: "https://www.linkedin.com/learning/certificates/679c3e02f0714350b84b878e605b42704a4446bbb9ded4e3ff49e9bb35833f57"
-    },
-    {
-      title: "Figma: Designing with Variables and Conditionals",
-      issuer: "LinkedIn Learning / Figma",
-      id: "4ff93161461bf0c4b475d8c68c5ec05ac6828861455fd4790c3ee34329942d48",
-      url: "https://www.linkedin.com/learning/certificates/4ff93161461bf0c4b475d8c68c5ec05ac6828861455fd4790c3ee34329942d48"
-    },
-    {
-      title: "Designing Microinteractions with Figma",
-      issuer: "LinkedIn Learning / Figma",
-      id: "0c8fc4011ba6c818e6e49924c107af85536c8d0c7130428e16e3abf97e0ac657",
-      url: "https://www.linkedin.com/learning/certificates/0c8fc4011ba6c818e6e49924c107af85536c8d0c7130428e16e3abf97e0ac657"
-    },
-    {
-      title: "UX Foundations: Prototyping",
-      issuer: "LinkedIn Learning / Figma",
-      id: "27687d707fe49fd069bc891d798b9d178437d1ed24ae58edae747e3972b78300",
-      url: "https://www.linkedin.com/learning/certificates/27687d707fe49fd069bc891d798b9d178437d1ed24ae58edae747e3972b78300"
-    },
-    {
-      title: "Figma: From Design to CSS Implementation",
-      issuer: "LinkedIn Learning / Figma",
-      id: "587223449eb7d3ab0d558df0cc98777d26309c315267f03c5155bf1e384106f4",
-      url: "https://www.linkedin.com/learning/certificates/587223449eb7d3ab0d558df0cc98777d26309c315267f03c5155bf1e384106f4"
+      title: "Cybersisterhood — From Darkness to Dignity Recognition",
+      issuer: "Cybersisterhood Research Initiative",
+      date: "2025",
+      id: "CYBERSISTERHOOD-2025",
+      skills: ["React.js", "Firebase Firestore", "NLP Security"],
+      image: "/cybersisterhood-certificate.png"
     }
   ]
 };

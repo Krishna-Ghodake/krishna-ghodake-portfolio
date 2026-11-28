@@ -29,30 +29,20 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 pointer-events-none z-50 flex items-center gap-1.5"
+      className="fixed top-0 left-0 pointer-events-none z-40 hidden md:flex items-center justify-center"
       animate={{
-        x: mousePosition.x - 12,
-        y: mousePosition.y - 12,
+        x: mousePosition.x - 9,
+        y: mousePosition.y - 9,
       }}
       transition={{
         type: 'spring',
-        stiffness: 700,
-        damping: 40,
-        mass: 0.1
+        stiffness: 900,
+        damping: 42,
+        mass: 0.08
       }}
     >
-      {/* Real Krishna Ghodake Avatar Portrait (Compact fixed size w-6 h-6, NO scaling up on hover) */}
-      <div className="w-6 h-6 rounded-full border border-black shadow-md overflow-hidden bg-black flex-shrink-0">
-        <img
-          src="/krishna_avatar.jpg"
-          alt="Krishna Ghodake"
-          className="w-full h-full object-cover object-center"
-        />
-      </div>
-
-      {/* Callout Badge (Compact text text-[10px], fixed size, no expansion) */}
-      <div className="bg-[#07090e]/90 text-[#00D4FF] px-2 py-0.5 rounded-full border border-white/20 shadow-md font-handwritten text-[10px] font-bold tracking-tight whitespace-nowrap">
-        Krishna CS
+      <div className="w-[18px] h-[18px] rounded-full border border-[#CE0304]/80 bg-[#CE0304]/10 flex items-center justify-center">
+        <div className="w-1.5 h-1.5 rounded-full bg-[#CE0304]" />
       </div>
     </motion.div>
   );

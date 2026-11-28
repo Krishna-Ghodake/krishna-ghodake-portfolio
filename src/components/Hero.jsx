@@ -1,410 +1,386 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { ArrowRight, Sparkles, Activity, PenTool } from 'lucide-react';
+import { ArrowUpRight, FileText, Cpu, Layers, Database, Sparkles } from 'lucide-react';
 
-export default function Hero({ preloaderComplete = true }) {
-  // Live IST Nashik Clock state
-  const [time, setTime] = useState(new Date());
+const FOCUS_MODES = {
+  fullstack: {
+    id: 'fullstack',
+    label: 'FULL-STACK',
+    badge: 'WEB + APIS',
+    headline: 'REACT 19 • NODE.JS • EXPRESS',
+    detail: 'Type-safe React/Next.js frontends backed by RESTful APIs, WebSockets & Vercel CI/CD.',
+    metric: '6+ DEPLOYED',
+    nodes: ['React 19', 'Next.js', 'Node.js', 'TypeScript']
+  },
+  mobile: {
+    id: 'mobile',
+    label: 'MOBILE + AI',
+    badge: 'AUTOCA',
+    headline: 'REACT NATIVE • GEMINI 2.5 FLASH',
+    detail: 'Offline-first Expo SDK 57 Android/iOS builds extracting 15+ GST entities in ~2.5s.',
+    metric: '~2.5s OCR',
+    nodes: ['Expo SDK 57', 'Gemini AI', 'Deno Edge', 'Tally XML']
+  },
+  data: {
+    id: 'data',
+    label: 'DB + ML',
+    badge: 'DATABASE + ML',
+    headline: '3NF POSTGRESQL • PYTHON ML',
+    detail: 'Multi-tenant RLS database schemas paired with NumPy, Pandas, KNN & statistical analysis.',
+    metric: '9.00 SGPA',
+    nodes: ['PostgreSQL', 'MySQL', 'Python ML', 'Power BI']
+  }
+};
 
+export default function Hero({ preloaderComplete = true, onNavigate }) {
+  const [activeMode, setActiveMode] = useState('fullstack');
+  const [activeSatellite, setActiveSatellite] = useState('React 19');
+  const canvasRef = useRef(null);
+  const stageRef = useRef(null);
+  const mouseRef = useRef({ x: -999, y: -999, active: false });
+
+  // 3D smooth spring tilt for interactive smoky centerpiece
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [10, -10]), { stiffness: 180, damping: 22 });
+  const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-10, 10]), { stiffness: 180, damping: 22 });
+
+  const currentMode = FOCUS_MODES[activeMode];
+
+  // Real-time interactive smoky particle constellation canvas
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date());
-    }, 1000);
-    return () => clearInterval(timer);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animId;
+
+    const resize = () => {
+      if (!stageRef.current) return;
+      canvas.width = stageRef.current.clientWidth;
+      canvas.height = stageRef.current.clientHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const particles = Array.from({ length: 42 }, (_, i) => ({
+      x: Math.random() * (canvas.width || 500),
+      y: Math.random() * (canvas.height || 460),
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      r: Math.random() * 2 + 1.2,
+      crimson: i % 3 === 0
+    }));
+
+    const render = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        if (mouseRef.current.active) {
+          const dx = mouseRef.current.x - p.x;
+          const dy = mouseRef.current.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 140 && dist > 1) {
+            p.x += (dx / dist) * 0.65;
+            p.y += (dy / dist) * 0.65;
+          }
+        }
+
+        // Draw connecting edges
+        for (let j = idx + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 95) {
+            ctx.beginPath();
+            ctx.strokeStyle = p.crimson
+              ? `rgba(206, 3, 4, ${(1 - d / 95) * 0.42})`
+              : `rgba(246, 245, 240, ${(1 - d / 95) * 0.2})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.crimson ? 'rgba(206, 3, 4, 0.9)' : 'rgba(246, 245, 240, 0.72)';
+        ctx.fill();
+      });
+
+      animId = requestAnimationFrame(render);
+    };
+    render();
+
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
   }, []);
 
-  // Format Nashik IST time
-  const istTimeStr = time.toLocaleTimeString('en-US', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: true
-  });
+  const handleStageMouseMove = (e) => {
+    if (!stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawX.set(nx);
+    rawY.set(ny);
+    mouseRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true };
+  };
 
-  // Calculate clock hand rotation angles
-  const seconds = time.getSeconds();
-  const minutes = time.getMinutes();
-  const hours = time.getHours() % 12;
-
-  const secondDeg = seconds * 6;
-  const minuteDeg = minutes * 6 + seconds * 0.1;
-  const hourDeg = hours * 30 + minutes * 0.5;
+  const handleStageMouseLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+    mouseRef.current.active = false;
+  };
 
   return (
-    <section id="hero" className="relative pt-28 sm:pt-32 pb-0 overflow-hidden min-h-[92vh] flex flex-col justify-between hero-sketchpad-bg">
-      
-      {/* Enhanced Creative Ambient Background Artwork & Technical Blueprint Accents */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
-        {/* Soft Glowing Ambient Light Blobs */}
-        <div className="absolute top-1/4 left-10 w-96 h-96 rounded-full bg-[#00D4FF]/12 blur-3xl" />
-        <div className="absolute top-1/3 right-12 w-96 h-96 rounded-full bg-[#facc15]/15 blur-3xl" />
+    <section id="hero" className="relative pt-24 sm:pt-28 pb-0 overflow-hidden studio-light-bg">
+      <div className="container mx-auto px-5 sm:px-10 max-w-7xl py-8 sm:py-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
 
-        <svg className="w-full h-full opacity-25" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <line x1="100" y1="0" x2="100" y2="800" stroke="#07090e" strokeWidth="1.5" strokeDasharray="6 6" />
-          <line x1="400" y1="0" x2="400" y2="800" stroke="#07090e" strokeWidth="1" />
-          <line x1="900" y1="0" x2="900" y2="800" stroke="#07090e" strokeWidth="1.5" strokeDasharray="4 4" />
-          
-          <line x1="0" y1="200" x2="1200" y2="200" stroke="#07090e" strokeWidth="1" />
-          <line x1="0" y1="650" x2="1200" y2="650" stroke="#07090e" strokeWidth="1.5" strokeDasharray="8 8" />
-
-          {/* Crosshair + SVG Marks */}
-          <path d="M 120 120 L 140 120 M 130 110 L 130 130" stroke="#00D4FF" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M 1020 140 L 1040 140 M 1030 130 L 1030 150" stroke="#facc15" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M 550 520 L 570 520 M 560 510 L 560 530" stroke="#ff2a85" strokeWidth="2.5" strokeLinecap="round" />
-
-          {/* Star Accent SVG Marks */}
-          <path d="M150 120 L160 140 L180 140 L165 152 L170 172 L150 160 L130 172 L135 152 L120 140 L140 140 Z" fill="#00D4FF" opacity="0.6" />
-          <path d="M920 100 L928 115 L945 115 L932 125 L936 140 L920 130 L904 140 L908 125 L895 115 L912 115 Z" fill="#facc15" opacity="0.8" />
-        </svg>
-      </div>
-
-      <div className="container mx-auto px-6 sm:px-12 flex-1 flex items-center py-4 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
-          
-          {/* LEFT COLUMN: Bold Headline & Dashed Quote Card */}
-          <div className="lg:col-span-7 space-y-6 pt-2">
-            
-            {/* Top Pill Tag */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#07090e] text-white border-2 border-black text-xs font-mono-code shadow-[3px_3px_0px_#00D4FF]"
-            >
-              <span className="w-5 h-5 rounded-full bg-[#00D4FF] text-black font-extrabold flex items-center justify-center text-[10px]">
-                01
-              </span>
-              <span className="font-extrabold tracking-wider uppercase">DISCOVERY STARTS HERE</span>
-            </motion.div>
-
-            {/* Main Display Headline Block */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="relative pt-2 space-y-3"
-            >
-              {/* Clean Greeting: Hello, I am (ON ONE LINE) */}
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="font-handwritten text-3xl sm:text-4xl font-bold text-[#00D4FF] rotate-[-2deg]">
-                  Hello,
-                </span>
-                <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#07090e] tracking-tight">
-                  I am
-                </span>
+          {/* LEFT ARCHITECTURAL EDITORIAL SPLIT */}
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-8 text-left border-b lg:border-b-0 lg:border-r border-black/15 pb-8 lg:pb-0 lg:pr-10">
+            <div className="space-y-5">
+              <div className="flex items-center justify-between border-b border-black/15 pb-3">
+                <span className="index-tick text-[#090A0B]">000 // SYSTEM ARCHITECT</span>
+                <span className="font-mono-code text-[11px] font-semibold text-[#CE0304]">2026</span>
               </div>
 
-              {/* Giant Display Headline: KRISHNA GHODAKE with Shattered 3D Kinetic Assembly & Smoky Blue Aura */}
-              <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[5.2rem] xl:text-[5.8rem] font-black leading-[0.94] tracking-tight uppercase relative group">
-                {/* Smoky Blue Energy Aura Glow (Behind Name) */}
-                <motion.div
-                  animate={{
-                    opacity: [0.35, 0.75, 0.35],
-                    scale: [0.96, 1.04, 0.96]
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                  className="absolute -inset-3 bg-[#00D4FF]/25 blur-2xl rounded-3xl pointer-events-none group-hover:bg-[#00D4FF]/55 group-hover:blur-3xl transition-all duration-500"
-                />
-
-                <motion.div
-                  whileHover={{ scale: 1.03, rotate: 1 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="inline-flex flex-wrap items-center gap-x-2 relative text-[#00D4FF] bg-[#00D4FF]/12 border-3 border-[#00D4FF] rounded-2xl px-3 sm:px-5 py-1.5 shadow-[6px_6px_0px_#07090e] cursor-pointer"
-                >
-                  {/* Word 1: KRISHNA (Letter by Letter Shattered Assembly) */}
-                  <span className="inline-flex">
-                    {"KRISHNA".split("").map((char, i) => (
-                      <motion.span
-                        key={`k-${i}`}
-                        initial={{
-                          opacity: 0,
-                          x: (i % 2 === 0 ? -120 : 120) * (Math.sin(i + 1) + 1),
-                          y: (i % 3 === 0 ? -90 : 90) * (Math.cos(i + 1) + 1),
-                          rotate: i * 28 - 35,
-                          scale: 0.3
-                        }}
-                        animate={preloaderComplete ? { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } : {}}
-                        transition={{
-                          type: "spring",
-                          stiffness: 210,
-                          damping: 15,
-                          delay: 0.15 + i * 0.045
-                        }}
-                        className="inline-block"
-                      >
-                        {char}
-                      </motion.span>
-                    ))}
-                  </span>
-
-                  {/* Word 2: GHODAKE (Letter by Letter Shattered Assembly) */}
-                  <span className="inline-flex">
-                    {"GHODAKE".split("").map((char, i) => (
-                      <motion.span
-                        key={`g-${i}`}
-                        initial={{
-                          opacity: 0,
-                          x: (i % 2 === 0 ? 130 : -130) * (Math.cos(i + 2) + 1),
-                          y: (i % 3 === 0 ? 100 : -100) * (Math.sin(i + 2) + 1),
-                          rotate: i * -24 + 40,
-                          scale: 0.3
-                        }}
-                        animate={preloaderComplete ? { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } : {}}
-                        transition={{
-                          type: "spring",
-                          stiffness: 210,
-                          damping: 15,
-                          delay: 0.45 + i * 0.045
-                        }}
-                        className="inline-block"
-                      >
-                        {char}
-                      </motion.span>
-                    ))}
-                  </span>
-                </motion.div>
-              </h1>
-            </motion.div>
-
-            {/* Dashed Engineering Blueprint Quote Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="relative bg-white/95 border-2 border-dashed border-[#07090e] rounded-2xl p-5 sm:p-6 shadow-[6px_6px_0px_#07090e] max-w-xl group"
-            >
-              {/* Tape Strips for Vintage Depth */}
-              <div className="absolute -top-3 left-6 w-16 h-5 bg-[#facc15]/60 border border-black/30 transform -rotate-3 rounded-xs pointer-events-none" />
-              <div className="absolute -bottom-3 right-8 w-16 h-5 bg-[#00D4FF]/60 border border-black/30 transform rotate-2 rounded-xs pointer-events-none" />
-
-              <p className="font-creative-cursive text-lg sm:text-xl text-[#07090e] leading-relaxed font-extrabold italic">
-                "{PORTFOLIO_DATA.personal.tagline}"
-              </p>
-            </motion.div>
-
-            {/* CTA Action Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap items-center gap-4 pt-2"
-            >
-              <motion.a
-                href="#work"
-                whileHover={{ y: -6, scale: 1.05, boxShadow: "8px 8px 0px #00D4FF" }}
-                whileTap={{ scale: 0.96 }}
-                className="btn-yellow-3d shadow-[4px_4px_0px_#000000]"
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={preloaderComplete ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.45 }}
+                className="font-condensed text-[3.6rem] sm:text-[5rem] xl:text-[5.8rem] leading-[0.88] text-[#090A0B]"
               >
-                <span>EXPLORE SELECTED WORK</span>
-                <ArrowRight className="w-4 h-4" />
-              </motion.a>
+                FULL-STACK{' '}
+                <span className="text-[#CE0304]">AI</span>
+                <br />
+                DEVELOPER.
+              </motion.h1>
 
-              <motion.a
-                href="#story"
-                whileHover={{ y: -4, scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                className="px-6 py-3 rounded-2xl bg-white text-[#07090e] font-mono-code text-xs font-black border-2 border-black shadow-[4px_4px_0px_#07090e] hover:bg-[#00D4FF] hover:text-black transition-all flex items-center gap-2 cursor-pointer text-decoration-none"
-              >
-                <span>READ MY STORY 📖</span>
-              </motion.a>
-            </motion.div>
-
-          </div>
-
-          {/* RIGHT COLUMN: Interactive Draggable Neo-Brutalist Module Workspace */}
-          <div className="lg:col-span-5 relative min-h-[480px] lg:min-h-[500px] w-full pt-0 sm:pt-2">
-
-            {/* Top Obsidian Dark Live Status Card (Shifted Further Right) */}
-            <motion.div
-              drag
-              dragSnapToOrigin={false}
-              dragElastic={0.15}
-              whileHover={{ scale: 1.04, rotate: 1, cursor: 'grab' }}
-              whileDrag={{ scale: 1.08, zIndex: 50, cursor: 'grabbing' }}
-              initial={{ opacity: 0, y: -20, rotate: 2 }}
-              animate={{ opacity: 1, y: 0, rotate: 2 }}
-              transition={{ delay: 0.3 }}
-              className="bg-[#07090e] text-white w-60 sm:w-68 border-2 border-black rounded-2xl p-4 sm:p-5 shadow-[6px_6px_0px_#00D4FF] absolute top-0 right-0 sm:-right-4 lg:-right-10 z-30 cursor-grab active:cursor-grabbing"
-            >
-              <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-                <span className="font-mono-code text-[11px] font-black uppercase text-[#00D4FF] tracking-wider flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-[#00D4FF] animate-pulse" />
-                  LIVE STATUS
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-              </div>
-              <p className="font-display text-xs sm:text-sm text-white pt-2 leading-snug font-bold">
-                Crafting responsive web apps &amp; interactive systems with React, Next.js &amp; Three.js ⚡
-              </p>
-            </motion.div>
-
-            {/* Middle Main Yellow Post-It Card (Shifted Further Right) */}
-            <motion.div
-              drag
-              dragSnapToOrigin={false}
-              dragElastic={0.15}
-              whileHover={{ scale: 1.05, rotate: -2, cursor: 'grab' }}
-              whileDrag={{ scale: 1.08, zIndex: 50, cursor: 'grabbing' }}
-              initial={{ opacity: 0, y: 10, rotate: -3 }}
-              animate={{ opacity: 1, y: 0, rotate: -3 }}
-              transition={{ delay: 0.4 }}
-              className="sticky-note bg-[#facc15] text-[#07090e] w-64 sm:w-72 min-h-[190px] sm:min-h-[210px] border-3 border-black rounded-2xl p-4 sm:p-5 shadow-[8px_8px_0px_#07090e] absolute top-16 sm:top-20 left-2 lg:-left-2 z-20 cursor-grab active:cursor-grabbing flex flex-col justify-between"
-            >
-              <div className="tape-strip" />
-              <div className="space-y-1.5 pt-1">
-                <span className="font-mono-code text-[10px] uppercase font-black tracking-wider text-black bg-white/60 px-2 py-0.5 rounded-md inline-block">
-                  EXPERIENCE
-                </span>
-                <h3 className="font-display text-base sm:text-lg text-[#07090e] uppercase font-black leading-tight">
-                  FULL-STACK DIGITAL EXPERIENCES &amp; UI/UX SYSTEMS
-                </h3>
-              </div>
-
-              {/* Pin Badge */}
-              <div className="flex items-center justify-between pt-2">
-                <span className="font-handwritten text-xs sm:text-sm font-bold text-black italic">
-                  Nashik, Maharashtra, India
-                </span>
-                <div className="w-5 h-5 rounded-full bg-black text-[#facc15] flex items-center justify-center font-black text-xs">
-                  ✦
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Creative Sketchbook Card (Shifted Further Right) */}
-            <motion.div
-              drag
-              dragSnapToOrigin={false}
-              dragElastic={0.15}
-              whileHover={{ scale: 1.05, rotate: -1, cursor: 'grab' }}
-              whileDrag={{ scale: 1.08, zIndex: 50, cursor: 'grabbing' }}
-              initial={{ opacity: 0, y: 30, rotate: 1 }}
-              animate={{ opacity: 1, y: 0, rotate: 1 }}
-              transition={{ delay: 0.5 }}
-              className="bg-[#fefce8] text-[#07090e] border-3 border-black rounded-2xl p-4 sm:p-5 shadow-[6px_6px_0px_#07090e] absolute top-[13.5rem] sm:top-[14.5rem] right-0 sm:-right-10 lg:-right-24 z-30 cursor-grab active:cursor-grabbing w-60 sm:w-68 relative overflow-hidden"
-            >
-              {/* Metal Spiral Binder Rings at top */}
-              <div className="flex items-center justify-between px-3 -mt-6 mb-3">
-                {[...Array(6)].map((_, i) => (
-                  <div key={i} className="w-3 h-4 rounded-sm bg-gradient-to-b from-slate-700 via-slate-900 to-slate-800 border border-black shadow-xs" />
-                ))}
-              </div>
-
-              {/* Header Label */}
-              <div className="flex items-center justify-between border-b border-blue-200/80 pb-2">
-                <span className="font-mono-code text-[10px] uppercase font-black tracking-wider text-slate-700 flex items-center gap-1">
-                  ✍️ CREATIVE SKETCHBOOK
-                </span>
-                <span className="font-mono-code text-[9px] bg-[#07090e] text-[#00D4FF] px-2 py-0.5 rounded-md font-bold">
-                  VERIFIED
-                </span>
-              </div>
-
-              {/* Ruled Notebook Paper Content Area */}
-              <div className="pt-2.5 space-y-2 relative min-h-[90px]">
-                {/* Horizontal Ruled Paper Lines */}
-                <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-30">
-                  <div className="border-b border-blue-300 w-full" />
-                  <div className="border-b border-blue-300 w-full" />
-                  <div className="border-b border-blue-300 w-full" />
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 pt-3 border-t border-black/15">
+                <div className="sm:col-span-5 sm:border-r border-black/15 sm:pr-4 flex flex-col justify-between">
+                  <span className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-[#657074]">
+                    CORE DOMAINS
+                  </span>
+                  <span className="font-condensed text-3xl text-[#CE0304] pt-2">
+                    06 APPS
+                  </span>
                 </div>
 
-                {/* Clean Handwritten Signature */}
-                <div className="relative z-10">
-                  <div className="font-handwritten text-2xl sm:text-3xl font-bold text-[#07090e] leading-none">
-                    Krishna Ghodake
-                  </div>
+                <div className="sm:col-span-7 space-y-1 font-mono-code text-xs font-medium text-[#090A0B]">
+                  <div>01. React 19, Next.js &amp; TypeScript</div>
+                  <div>02. Node.js, Express &amp; Socket.io</div>
+                  <div>03. 3NF PostgreSQL, MySQL &amp; RLS</div>
+                  <div>04. React Native &amp; Gemini 2.5 AI</div>
                 </div>
-
-                {/* Handwritten Creative Checklist */}
-                <div className="font-mono-code text-[10.5px] font-bold text-slate-800 space-y-1 pt-1.5 relative z-10">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[#00D4FF] font-black">✓</span>
-                    <span>Building Performant Web Apps</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[#facc15] font-black">✓</span>
-                    <span>Crafting Pixel-Perfect UI/UX</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-emerald-500 font-black">✓</span>
-                    <span>3D Canvases &amp; Interactions</span>
-                  </div>
-                </div>
-
-                {/* Mini Code Snippet Pill */}
-                <div className="pt-1 relative z-10">
-                  <div className="bg-[#07090e] text-[#00D4FF] font-mono-code text-[10px] font-black px-2.5 py-1 rounded-lg border border-black shadow-xs inline-block">
-                    const vision = "Performant + Memorable";
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Stamp Badge */}
-              <div className="mt-3 pt-2 border-t border-blue-200/80 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#facc15] text-black border border-black rounded-full font-mono-code text-[9px] font-black">
-                  ⚡ CREATIVE MINDSET
-                </span>
-                <span className="font-mono-code text-[9px] font-extrabold text-slate-600">
-                  NASHIK, INDIA
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Handwritten Cursive Drag Annotation Badge with Pointer Arrow (Positioned to the left of cards for 100% clean clearance) */}
-            <div className="absolute bottom-1 -left-12 lg:-left-28 z-40 flex items-center gap-1.5 pointer-events-none">
-              <svg className="w-8 h-8 text-[#00D4FF] transform rotate-45 -mr-1" viewBox="0 0 50 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M 46 16 Q 26 28 8 13 M 8 13 L 16 8 M 8 13 L 14 20" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div className="bg-[#07090e] px-3.5 py-1.5 rounded-full border border-[#00D4FF] shadow-xl rotate-[-3deg]">
-                <span className="font-handwritten text-sm sm:text-base font-bold text-[#00D4FF]">
-                  drag &amp; stretch me around
-                </span>
               </div>
             </div>
 
+            <div className="space-y-5 pt-2">
+              <p className="text-sm sm:text-base text-[#3d4447] leading-relaxed max-w-xl">
+                {PORTFOLIO_DATA.personal.tagline}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-black/15">
+                <div className="flex items-center gap-3 pt-2">
+                  <img
+                    src="/krishna_avatar.jpg"
+                    alt="Krishna Deepak Ghodake"
+                    className="w-11 h-11 rounded-full object-cover border border-black/20"
+                  />
+                  <div>
+                    <div className="font-display text-sm font-bold text-[#090A0B]">
+                      Krishna Deepak Ghodake
+                    </div>
+                    <div className="font-mono-code text-[11px] text-[#657074]">
+                      B.Sc. CS (9.00 SGPA) • Full-Stack Developer
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate?.('projects')}
+                    className="btn-crimson cursor-pointer border-none"
+                  >
+                    <span>Explore Works</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                  <a
+                    href={PORTFOLIO_DATA.personal.socials.resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-architectural-light"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Resume</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT UNIQUE INTERACTIVE SMOKY 3D CONSTELLATION & MAGNETIC STAGE */}
+          <div className="lg:col-span-6 flex flex-col">
+            <div
+              ref={stageRef}
+              onMouseMove={handleStageMouseMove}
+              onMouseLeave={handleStageMouseLeave}
+              className="relative rounded-2xl bg-[#060405] text-white border border-black overflow-hidden min-h-[460px] p-5 sm:p-7 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] select-none"
+            >
+              {/* Volumetric Smoky Aura Blobs */}
+              <div className="absolute -top-16 -left-16 w-72 h-72 rounded-full smoky-orb-crimson pointer-events-none" />
+              <div className="absolute -bottom-20 -right-12 w-80 h-80 rounded-full smoky-orb-cyan pointer-events-none" />
+
+              {/* Real-Time Interactive Particle Mesh Canvas */}
+              <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
+
+              {/* Top Interactive Mode Switcher Bar */}
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {Object.values(FOCUS_MODES).map((mode) => (
+                    <button
+                      key={mode.id}
+                      onClick={() => {
+                        setActiveMode(mode.id);
+                        setActiveSatellite(mode.nodes[0]);
+                      }}
+                      className={`font-mono-code text-[10px] font-bold px-3 py-1.5 rounded-full border cursor-pointer transition-all ${
+                        activeMode === mode.id
+                          ? 'bg-[#CE0304] text-white border-[#CE0304] shadow-[0_0_16px_rgba(206,3,4,0.6)]'
+                          : 'bg-white/5 text-slate-300 border-white/15 hover:text-white'
+                      }`}
+                    >
+                      {mode.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="font-mono-code text-[10px] text-[#F6F5F0] font-semibold">
+                  B.SC. CS • 9.00 SGPA
+                </span>
+              </div>
+
+              {/* Center 3D Tilt + Draggable Engineering Core Card */}
+              <div className="relative z-10 my-auto py-4 flex items-center justify-center [perspective:1000px]">
+                <motion.div
+                  drag
+                  dragSnapToOrigin={true}
+                  dragElastic={0.35}
+                  dragTransition={{ bounceStiffness: 350, bounceDamping: 22 }}
+                  style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+                  whileHover={{ scale: 1.02 }}
+                  whileDrag={{ scale: 1.05, cursor: 'grabbing' }}
+                  className="w-full max-w-md bg-[#0C0B0F]/90 backdrop-blur-xl border border-white/20 rounded-2xl p-5 sm:p-6 shadow-[0_25px_50px_rgba(0,0,0,0.75)] cursor-grab active:cursor-grabbing relative overflow-hidden"
+                >
+                  {/* Smoky Inner Rim Highlight (Red & Beach White) */}
+                  <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-[#CE0304]/30 via-transparent to-[#F6F5F0]/15 pointer-events-none" />
+
+                  <div className="relative z-10 space-y-4 text-left">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-code text-[10px] font-bold px-2.5 py-1 rounded bg-[#CE0304] text-white">
+                        {currentMode.badge}
+                      </span>
+                      <span className="font-condensed text-2xl text-[#F6F5F0]">
+                        {currentMode.metric}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-3.5">
+                      <div className="relative flex-shrink-0">
+                        <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#CE0304] to-[#F6F5F0] opacity-55 blur-sm" />
+                        <img
+                          src="/krishna_avatar.jpg"
+                          alt="Krishna Ghodake"
+                          className="relative w-14 h-14 rounded-full object-cover border-2 border-[#F6F5F0]/40"
+                        />
+                      </div>
+                      <div>
+                        <div className="font-mono-code text-[11px] font-bold text-[#F6F5F0]">
+                          {currentMode.headline}
+                        </div>
+                        <p className="text-xs text-slate-400 leading-relaxed pt-1">
+                          {currentMode.detail}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Core Production Modules */}
+                    <div className="pt-2 border-t border-white/10 space-y-2">
+                      <div className="flex items-center justify-between font-mono-code text-[10px] text-slate-400">
+                        <span>CORE STACK MODULES</span>
+                        <span className="text-[#CE0304] font-semibold">{activeSatellite}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {currentMode.nodes.map((node) => (
+                          <button
+                            key={node}
+                            type="button"
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={() => setActiveSatellite(node)}
+                            className={`font-mono-code text-[11px] font-semibold px-2.5 py-1 rounded border cursor-pointer transition-all ${
+                              activeSatellite === node
+                                ? 'bg-[#F6F5F0] text-[#060405] border-[#F6F5F0] shadow-[0_0_12px_rgba(246,245,240,0.4)]'
+                                : 'bg-white/5 text-slate-300 border-white/15 hover:border-[#CE0304]'
+                            }`}
+                          >
+                            {node}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Footer Engineering Status Strip */}
+              <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between font-mono-code text-[10px] text-slate-400">
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#CE0304]" />
+                  NASHIK, INDIA • PRODUCTION SYSTEMS 2026
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('stack')}
+                  className="flex items-center gap-1.5 text-[#F6F5F0] hover:text-[#CE0304] cursor-pointer border-none bg-transparent transition-colors"
+                >
+                  <span>INSPECT STACK</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </button>
+              </div>
+            </div>
           </div>
 
         </div>
       </div>
 
-      {/* Bottom Full-Width Solid Black Continuous Marquee Ticker Bar */}
-      <div className="relative w-full z-20 mt-10">
-        <div className="ticker-black-container shadow-2xl">
-          <div className="ticker-black-track">
-            {[...Array(6)].map((_, i) => (
-              <React.Fragment key={i}>
-                <span className="font-display text-xl sm:text-2xl text-white tracking-widest uppercase">
-                  FULL-STACK DEVELOPER
-                </span>
-                <span className="text-[#00D4FF] text-lg">✦</span>
-                <span className="font-display text-xl sm:text-2xl text-white tracking-widest uppercase">
-                  UI/UX DESIGNER
-                </span>
-                <span className="text-[#00D4FF] text-lg">✦</span>
-                <span className="font-display text-xl sm:text-2xl text-white tracking-widest uppercase">
-                  CREATIVE TECHNOLOGIST
-                </span>
-                <span className="text-[#00D4FF] text-lg">✦</span>
-                <span className="font-display text-xl sm:text-2xl text-white tracking-widest uppercase">
-                  NEXT.JS 16 &amp; REACT 19
-                </span>
-                <span className="text-[#00D4FF] text-lg">✦</span>
-                <span className="font-display text-xl sm:text-2xl text-white tracking-widest uppercase">
-                  3D CANVASES &amp; SHADERS
-                </span>
-                <span className="text-[#00D4FF] text-lg">✦</span>
-              </React.Fragment>
-            ))}
-          </div>
+      {/* FULL-BLEED KINETIC CROSSHAIR MARQUEE */}
+      <div className="marquee-editorial-wrap mt-6">
+        <div className="marquee-editorial-track font-condensed text-2xl sm:text-4xl tracking-wide">
+          {[...Array(4)].map((_, i) => (
+            <React.Fragment key={i}>
+              <span className="text-[#CE0304]">FULL-STACK</span>
+              <span className="text-white text-xl sm:text-2xl">×</span>
+              <span className="text-white">AI SYSTEMS</span>
+              <span className="text-[#CE0304] text-xl sm:text-2xl">×</span>
+              <span className="text-[#CE0304]">POSTGRESQL</span>
+              <span className="text-white text-xl sm:text-2xl">×</span>
+              <span className="text-white">REACT NATIVE</span>
+              <span className="text-[#CE0304] text-xl sm:text-2xl">×</span>
+              <span className="text-[#CE0304]">WEBSOCKETS</span>
+              <span className="text-white text-xl sm:text-2xl">×</span>
+            </React.Fragment>
+          ))}
         </div>
       </div>
-
     </section>
   );
 }

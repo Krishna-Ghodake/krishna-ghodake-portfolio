@@ -21,8 +21,14 @@ export default function FeaturedBadgeModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="art-card max-w-lg w-full p-8 text-center space-y-6 relative border-4 border-amber-400 shadow-2xl">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-hidden"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="eng-panel rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto overscroll-contain p-8 text-center space-y-6 relative border border-[#CE0304]/50 shadow-2xl"
+      >
         
         {/* Close Button */}
         <button
@@ -73,7 +79,7 @@ export default function FeaturedBadgeModal({ isOpen, onClose }) {
               </div>
 
               <div className="w-full pt-2 border-t border-white/10 flex items-center justify-center gap-1.5 font-code text-[10px] text-slate-300">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#CE0304]" />
                 <span>WallofPortfolios 2026</span>
               </div>
             </div>
