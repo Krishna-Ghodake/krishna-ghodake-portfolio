@@ -141,12 +141,12 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
   };
 
   return (
-    <section id="hero" className="relative pt-24 sm:pt-28 pb-0 overflow-hidden studio-light-bg">
-      <div className="container mx-auto px-5 sm:px-10 max-w-7xl py-8 sm:py-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+    <section id="hero" className="relative pt-20 sm:pt-24 pb-0 overflow-hidden studio-light-bg">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl py-6 sm:py-10 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
 
           {/* LEFT ARCHITECTURAL EDITORIAL SPLIT */}
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-8 text-left border-b lg:border-b-0 lg:border-r border-black/15 pb-8 lg:pb-0 lg:pr-10">
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-6 sm:space-y-8 text-left border-b lg:border-b-0 lg:border-r border-black/15 pb-6 lg:pb-0 lg:pr-10">
             <div className="space-y-5">
               <div className="flex items-center justify-between border-b border-black/15 pb-3">
                 <span className="index-tick text-[#090A0B]">000 // SYSTEM ARCHITECT</span>
@@ -157,7 +157,7 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
                 initial={{ opacity: 0, y: 16 }}
                 animate={preloaderComplete ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.45 }}
-                className="font-condensed text-[3.6rem] sm:text-[5rem] xl:text-[5.8rem] leading-[0.88] text-[#090A0B]"
+                className="font-condensed text-[2.8rem] xs:text-[3.4rem] sm:text-[4.5rem] xl:text-[5.8rem] leading-[0.88] text-[#090A0B]"
               >
                 FULL-STACK{' '}
                 <span className="text-[#CE0304]">AI</span>
@@ -189,7 +189,7 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
                 {PORTFOLIO_DATA.personal.tagline}
               </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-black/15">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/15">
                 <div className="flex items-center gap-3 pt-2">
                   {/* Monogram badge — no personal photo */}
                   <div className="relative flex-shrink-0">
@@ -239,7 +239,7 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
               ref={stageRef}
               onMouseMove={handleStageMouseMove}
               onMouseLeave={handleStageMouseLeave}
-              className="relative rounded-2xl bg-[#060405] text-white border border-black overflow-hidden min-h-[460px] p-5 sm:p-7 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] select-none"
+              className="relative rounded-2xl bg-[#060405] text-white border border-black overflow-hidden min-h-[360px] sm:min-h-[460px] p-4 sm:p-7 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] select-none"
             >
               {/* Volumetric Smoky Aura Blobs */}
               <div className="absolute -top-16 -left-16 w-72 h-72 rounded-full smoky-orb-crimson pointer-events-none" />

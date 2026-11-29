@@ -85,7 +85,7 @@ export default function Contact({ onNavigate }) {
 
   return (
     <section id="contact" className="pt-20 pb-8 studio-dark-bg text-white relative overflow-hidden">
-      <div className="container mx-auto px-5 sm:px-10 max-w-7xl space-y-16 relative z-10">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl space-y-12 sm:space-y-16 relative z-10">
 
         {/* CTA BANNER */}
         <div className="rounded-2xl bg-[#0C0C0F] border border-white/15 p-8 sm:p-14 text-center space-y-6 relative overflow-hidden">
@@ -93,7 +93,7 @@ export default function Contact({ onNavigate }) {
           <div className="absolute -bottom-24 right-1/4 w-72 h-72 rounded-full smoky-orb-cyan opacity-35 pointer-events-none" />
 
           <div className="relative z-10 index-tick text-slate-300 justify-center">006 // COLLABORATE</div>
-          <h2 className="relative z-10 font-condensed text-4xl sm:text-6xl md:text-7xl leading-[0.95] max-w-3xl mx-auto">
+          <h2 className="relative z-10 font-condensed text-3xl sm:text-6xl md:text-7xl leading-[0.95] max-w-3xl mx-auto">
             START YOUR NEXT ENGINEERING BUILD{' '}
             <span className="text-[#CE0304]">WITH ME</span>
           </h2>

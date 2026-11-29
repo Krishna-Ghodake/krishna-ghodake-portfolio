@@ -236,8 +236,7 @@ export default function HorizontalProjectSlider({ onModalStateChange }) {
                 key={project.id}
                 onClick={() => handleOpenModal(project)}
                 whileHover={{ y: -5 }}
-                className={`group bg-[#060608] border border-white/15 hover:border-[#CE0304] transition-all cursor-pointer flex flex-col justify-between text-left relative overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] rounded-xl ${isRightColumn ? 'md:mt-10' : ''
-                  }`}
+                className={`group bg-[#060608] border border-white/15 hover:border-[#CE0304] transition-all cursor-pointer flex flex-col justify-between text-left relative overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] rounded-xl ${isRightColumn ? 'md:mt-12' : ''}`}
               >
                 {/* Touch of Beach White Top Accent Edge */}
                 <div className="h-[2px] w-full bg-gradient-to-r from-[#F6F5F0]/75 via-[#CE0304] to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
@@ -309,7 +308,7 @@ export default function HorizontalProjectSlider({ onModalStateChange }) {
         {selectedProject && (
           <div
             onClick={handleCloseModal}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden bg-black/85 backdrop-blur-lg cursor-pointer"
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-4 lg:p-6 overflow-y-auto bg-black/85 backdrop-blur-lg cursor-pointer"
           >
             <motion.div
               onClick={(e) => e.stopPropagation()}
@@ -317,11 +316,11 @@ export default function HorizontalProjectSlider({ onModalStateChange }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 18 }}
               transition={{ duration: 0.25 }}
-              className="bg-[#0B0C10] text-slate-100 border border-white/20 rounded-2xl max-w-4xl w-full px-5 sm:px-8 pb-6 sm:pb-8 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] relative max-h-[90vh] overflow-y-auto overscroll-contain space-y-6 cursor-default text-left"
+              className="bg-[#0B0C10] text-slate-100 border border-white/20 rounded-2xl max-w-4xl w-full px-4 sm:px-8 pb-6 sm:pb-8 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] relative max-h-[92vh] overflow-y-auto overscroll-contain space-y-6 cursor-default text-left"
             >
               {/* Sticky Catchy Header with Beach White + Crimson Top Bar */}
-              <div className="sticky top-0 z-30 -mx-5 sm:-mx-8 px-5 sm:px-8 pt-4 pb-3 bg-[#0B0C10]/95 backdrop-blur-xl border-b border-white/10 space-y-2.5">
-                <div className="h-[2px] -mx-5 sm:-mx-8 -mt-4 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
+              <div className="sticky top-0 z-30 -mx-4 sm:-mx-8 px-4 sm:px-8 pt-4 pb-3 bg-[#0B0C10]/95 backdrop-blur-xl border-b border-white/10 space-y-2.5">
+                <div className="h-[2px] -mx-4 sm:-mx-8 -mt-4 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono-code text-xs font-bold px-3 py-1 rounded bg-[#CE0304] text-white shadow-[0_0_16px_rgba(206,3,4,0.45)]">

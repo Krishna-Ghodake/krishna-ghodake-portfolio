@@ -84,21 +84,21 @@ export default function Story({ onModalStateChange, onNavigate }) {
 
         {/* Interactive Asymmetric Bento Metrics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 text-left">
-          <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
             <motion.button
               type="button"
               whileHover={{ y: -4 }}
               onClick={() => setCurrentPage(1)}
-              className="bg-[#ECEAE3] hover:bg-white border border-black/10 hover:border-[#CE0304] rounded-xl p-6 flex flex-col justify-between min-h-[165px] text-left cursor-pointer transition-all group"
+              className="bg-[#ECEAE3] hover:bg-white border border-black/10 hover:border-[#CE0304] rounded-xl p-4 sm:p-6 flex flex-col justify-between min-h-[130px] sm:min-h-[165px] text-left cursor-pointer transition-all group"
             >
               <div className="flex items-center justify-between w-full">
-                <span className="font-mono-code text-[11px] uppercase font-semibold text-[#657074]">
+                <span className="font-mono-code text-[10px] sm:text-[11px] uppercase font-semibold text-[#657074]">
                   B.Sc. Computer Science
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#657074] group-hover:text-[#CE0304]" />
               </div>
               <div>
-                <div className="font-condensed text-5xl text-[#090A0B]">9.00</div>
+                <div className="font-condensed text-4xl sm:text-5xl text-[#090A0B]">9.00</div>
                 <div className="font-mono-code text-xs text-[#657074] pt-1">Cumulative SGPA • View Academics</div>
               </div>
             </motion.button>

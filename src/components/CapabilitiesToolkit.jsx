@@ -260,7 +260,7 @@ export default function CapabilitiesToolkit({ onModalStateChange, onNavigate }) 
 
               {/* Interactive 5-Step Lifecycle */}
               <div className="pt-4 border-t border-white/10 space-y-3">
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-2">
                   {processSteps.map((step) => {
                     const StepIcon = step.icon;
                     const isPhaseActive = activePhase === step.num;
