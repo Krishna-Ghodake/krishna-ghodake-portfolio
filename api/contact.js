@@ -8,8 +8,7 @@ export default async function handler(req, res) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
         return res.status(503).json({
-            fallback: true,
-            error: "Server email key not set; using direct relay.",
+            error: "Email service is not configured yet.",
         });
     }
 

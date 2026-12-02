@@ -55,74 +55,26 @@ export default function Contact({ onNavigate }) {
     setIsSubmitting(true);
 
     try {
-      const payload = {
-        name: formData.user_name.trim(),
-        email: formData.user_email.trim(),
-        message: formData.user_message.trim(),
-      };
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-      let delivered = false;
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.user_name.trim(),
+          email: formData.user_email.trim(),
+          message: formData.user_message.trim(),
+        }),
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
 
-      // 1. Try serverless /api/contact (Resend) with a short 2.5s timeout
-      try {
-        const apiController = new AbortController();
-        const apiTimeout = setTimeout(() => apiController.abort(), 2500);
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: apiController.signal,
-        });
-        clearTimeout(apiTimeout);
-        if (response.ok) {
-          delivered = true;
-        }
-      } catch {
-        // Fall through to direct FormSubmit email relay
-      }
-
-      // 2. Direct email relay via FormSubmit -> krishna.d.ghodake@gmail.com (15s timeout)
-      if (!delivered) {
-        const relayController = new AbortController();
-        const relayTimeout = setTimeout(() => relayController.abort(), 15000);
-        const relayRes = await fetch(
-          `https://formsubmit.co/ajax/${PORTFOLIO_DATA.personal.email}`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify({
-              name: payload.name,
-              email: payload.email,
-              message: payload.message,
-              _replyto: payload.email,
-              _subject: `Portfolio Inquiry from ${payload.name}`,
-              _template: 'table',
-              _captcha: 'false',
-            }),
-            signal: relayController.signal,
-          }
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || 'Could not send message right now. Please try again.'
         );
-        clearTimeout(relayTimeout);
-
-        const relayJson = await relayRes.json().catch(() => ({}));
-        const isSuccess =
-          relayRes.ok &&
-          (relayJson.success === true || relayJson.success === 'true');
-
-        if (!isSuccess) {
-          const msg = relayJson.message || '';
-          if (msg.toLowerCase().includes('activation')) {
-            throw new Error(
-              `One-time activation needed: open ${PORTFOLIO_DATA.personal.email} (Inbox or Spam) and click "Activate Form" in the email from FormSubmit.`
-            );
-          }
-          throw new Error(
-            msg || 'Could not deliver message right now. Please try again or use your email app.'
-          );
-        }
       }
 
       setIsSubmitting(false);
