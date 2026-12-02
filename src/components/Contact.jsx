@@ -6,11 +6,8 @@ import {
   SendHorizontal,
   CheckCircle2,
   ArrowUp,
-  ArrowUpRight,
   Mail,
-  MapPin,
-  Github,
-  Linkedin
+  MapPin
 } from 'lucide-react';
 
 export default function Contact({ onNavigate }) {
@@ -58,19 +55,61 @@ export default function Contact({ onNavigate }) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.user_name,
-          email: formData.user_email,
-          message: formData.user_message
-        })
-      });
+      const payload = {
+        name: formData.user_name.trim(),
+        email: formData.user_email.trim(),
+        message: formData.user_message.trim(),
+      };
 
-      if (!response.ok) {
-        const result = await response.json().catch(() => ({}));
-        throw new Error(result.error || 'Could not deliver via /api/contact right now.');
+      let delivered = false;
+
+      // 1. Try serverless /api/contact (Resend) when configured
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (response.ok) {
+          delivered = true;
+        }
+      } catch {
+        // Fall through to direct FormSubmit email relay
+      }
+
+      // 2. Direct email relay fallback via FormSubmit -> krishna.d.ghodake@gmail.com
+      if (!delivered) {
+        const relayRes = await fetch(
+          `https://formsubmit.co/ajax/${PORTFOLIO_DATA.personal.email}`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              name: payload.name,
+              email: payload.email,
+              message: payload.message,
+              _replyto: payload.email,
+              _subject: `Portfolio Inquiry from ${payload.name}`,
+              _template: 'table',
+              _captcha: 'false',
+            }),
+          }
+        );
+
+        const relayJson = await relayRes.json().catch(() => ({}));
+        const isSuccess =
+          relayRes.ok &&
+          (relayJson.success === true || relayJson.success === 'true');
+
+        if (!isSuccess) {
+          throw new Error(
+            relayJson.message ||
+              'Direct email relay requires first-time inbox activation or email client.'
+          );
+        }
       }
 
       setIsSubmitting(false);
@@ -79,7 +118,9 @@ export default function Contact({ onNavigate }) {
     } catch (error) {
       setIsSubmitting(false);
       setSubmitStatus('ERROR');
-      setSubmitError(error.message || 'Failed to send message. You can also send directly via email.');
+      setSubmitError(
+        error.message || 'Failed to send message. You can send directly via email.'
+      );
     }
   };
 
@@ -151,33 +192,6 @@ export default function Contact({ onNavigate }) {
                   {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                   <span>{copied ? 'COPIED' : 'COPY'}</span>
                 </button>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <a
-                  href={PORTFOLIO_DATA.personal.socials.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-architectural-dark justify-between text-xs py-2.5"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <Github className="w-3.5 h-3.5" />
-                    Krishna Ghodake
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={PORTFOLIO_DATA.personal.socials.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-architectural-dark justify-between text-xs py-2.5"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <Linkedin className="w-3.5 h-3.5 text-[#CE0304]" />
-                    Krishna Ghodake
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
               </div>
             </div>
           </div>
@@ -288,51 +302,33 @@ export default function Contact({ onNavigate }) {
         <footer className="rounded-3xl bg-[#09090B] border border-white/15 pt-10 pb-8 px-6 sm:px-10 text-left space-y-10 relative overflow-hidden">
           <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-96 h-56 rounded-full smoky-orb-crimson opacity-35 pointer-events-none" />
 
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            <div className="md:col-span-5 space-y-3">
-              <div className="font-mono-code text-xs text-[#CE0304] uppercase font-bold">FULL-STACK &amp; AI ENGINEER</div>
-              <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-                Engineering reliable web, mobile, WebSocket, and AI applications with clean relational schemas and verified production code.
-              </p>
-            </div>
-
-            <div className="md:col-span-3 space-y-2 font-mono-code text-xs">
-              <div className="text-slate-400 uppercase text-[10px]">Navigation</div>
-              <div className="flex flex-col items-start space-y-1.5 text-slate-200">
-                {[
-                  { id: 'home', label: 'Home' },
-                  { id: 'dossier', label: 'Dossier' },
-                  { id: 'projects', label: 'Projects' },
-                  { id: 'stack', label: 'Stack' },
-                  { id: 'research', label: 'Research' },
-                  { id: 'certs', label: 'Certifications' }
-                ].map((navItem) => (
-                  <button
-                    key={navItem.id}
-                    type="button"
-                    onClick={() => onNavigate?.(navItem.id)}
-                    className="hover:text-[#CE0304] transition-colors cursor-pointer bg-transparent border-none text-left p-0"
-                  >
-                    {navItem.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="md:col-span-4 flex flex-col items-start md:items-end justify-between gap-4 font-mono-code text-xs">
-              <div className="flex flex-wrap gap-2">
-                <a href={PORTFOLIO_DATA.personal.socials.github} target="_blank" rel="noreferrer" className="btn-architectural-dark py-2 px-3 text-xs">
-                  Krishna Ghodake ↗
-                </a>
-                <a href={PORTFOLIO_DATA.personal.socials.linkedin} target="_blank" rel="noreferrer" className="btn-architectural-dark py-2 px-3 text-xs">
-                  Krishna Ghodake ↗
-                </a>
-                <button onClick={scrollToTop} className="btn-crimson py-2 px-3 text-xs">
-                  <span>Top</span>
-                  <ArrowUp className="w-3.5 h-3.5" />
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 font-mono-code text-xs">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-slate-200">
+              {[
+                { id: 'home', label: 'Home' },
+                { id: 'dossier', label: 'Dossier' },
+                { id: 'projects', label: 'Projects' },
+                { id: 'stack', label: 'Stack' },
+                { id: 'research', label: 'Research' },
+                { id: 'certs', label: 'Certifications' }
+              ].map((navItem) => (
+                <button
+                  key={navItem.id}
+                  type="button"
+                  onClick={() => onNavigate?.(navItem.id)}
+                  className="hover:text-[#CE0304] transition-colors cursor-pointer bg-transparent border-none text-left p-0"
+                >
+                  {navItem.label}
                 </button>
-              </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
               <span className="text-slate-400 text-[11px]">© 2026 Krishna Deepak Ghodake</span>
+              <button onClick={scrollToTop} className="btn-crimson py-2 px-3 text-xs">
+                <span>Top</span>
+                <ArrowUp className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
 

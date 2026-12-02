@@ -10,8 +10,6 @@ import {
   Linkedin,
   Command,
   Search,
-  Copy,
-  Check,
   Sparkles,
   ExternalLink
 } from 'lucide-react';
@@ -23,10 +21,8 @@ export default function Navbar({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [istTime, setIstTime] = useState('');
-  const [statusOpen, setStatusOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
-  const [copied, setCopied] = useState(false);
 
   const navLinks = [
     { id: 'home', name: 'Home', href: '/' },
@@ -62,7 +58,6 @@ export default function Navbar({
         setPaletteOpen((prev) => !prev);
       } else if (e.key === 'Escape') {
         setPaletteOpen(false);
-        setStatusOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -81,16 +76,9 @@ export default function Navbar({
 
   const handleNavClick = (id) => {
     setMobileOpen(false);
-    setStatusOpen(false);
     if (onNavigate) {
       onNavigate(id);
     }
-  };
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   };
 
   const paletteItems = [
@@ -163,45 +151,6 @@ export default function Navbar({
                 </span>
               </div>
             </motion.button>
-
-            {/* Interactive Live Status Chip */}
-            <button
-              type="button"
-              onClick={() => setStatusOpen((prev) => !prev)}
-              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 font-mono-code text-[10px] text-[#F6F5F0] cursor-pointer transition-colors"
-              title="Click for live status & quick copy"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#CE0304] animate-ping" />
-              <span>SWE OPEN</span>
-            </button>
-
-            <AnimatePresence>
-              {statusOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                  className="absolute top-12 left-0 w-72 bg-[#0B0B0E] border border-white/20 rounded-xl p-4 shadow-2xl z-50 text-left space-y-3"
-                >
-                  <div className="flex items-center justify-between font-mono-code text-[10px] text-[#CE0304]">
-                    <span>● AVAILABLE FOR SWE &amp; AI</span>
-                    <button onClick={() => setStatusOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Full-Stack Developer &amp; B.Sc. CS (9.00 SGPA). Building full-stack web, mobile &amp; applied AI systems.
-                  </p>
-                  <button
-                    onClick={handleCopyEmail}
-                    className="w-full py-2 px-3 rounded bg-white/5 hover:bg-[#CE0304] border border-white/15 font-mono-code text-[11px] text-white flex items-center justify-between cursor-pointer transition-colors"
-                  >
-                    <span className="truncate">{PORTFOLIO_DATA.personal.email}</span>
-                    {copied ? <Check className="w-3.5 h-3.5 text-[#F6F5F0]" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
 
           {/* Center Frosted Glass Navigation Pill */}
@@ -312,7 +261,7 @@ export default function Navbar({
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden max-w-7xl mx-auto mt-2 bg-[#090A0B]/95 text-white rounded-2xl border border-white/15 shadow-2xl p-4 backdrop-blur-xl">
+          <div className="lg:hidden max-w-7xl mx-auto mt-2 bg-[#090A0B]/95 text-white rounded-2xl border border-white/15 shadow-2xl p-4 backdrop-blur-xl space-y-3">
             <div className="grid grid-cols-2 gap-1.5">
               {navLinks.map((link) => (
                 <button
@@ -327,6 +276,26 @@ export default function Navbar({
                   {link.name}
                 </button>
               ))}
+            </div>
+            <div className="flex items-center gap-2 pt-2 border-t border-white/10">
+              <a
+                href={PORTFOLIO_DATA.personal.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2 px-3 rounded-lg bg-white/5 border border-white/10 text-xs font-mono-code text-slate-200 hover:border-[#CE0304] flex items-center justify-center gap-2"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={PORTFOLIO_DATA.personal.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2 px-3 rounded-lg bg-white/5 border border-white/10 text-xs font-mono-code text-slate-200 hover:border-[#CE0304] flex items-center justify-center gap-2"
+              >
+                <Linkedin className="w-3.5 h-3.5 text-[#CE0304]" />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </div>
         )}
