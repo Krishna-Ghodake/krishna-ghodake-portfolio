@@ -121,10 +121,10 @@ export default function Navbar({
           isModalOpen ? '-translate-y-32 pointer-events-none' : 'translate-y-0'
         }`}
       >
-        <div className="max-w-7xl mx-auto bg-[#090A0B]/90 text-white rounded-full border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.45)] px-3 sm:px-5 py-2 flex items-center justify-between backdrop-blur-xl relative">
+        <div className="max-w-7xl mx-auto bg-[#090A0B]/90 text-white rounded-full border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.45)] px-2.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2 backdrop-blur-xl relative">
 
-          {/* Brand Wordmark + Interactive Availability Telemetry Popover */}
-          <div className="flex items-center gap-2.5 relative">
+          {/* Brand Wordmark */}
+          <div className="flex items-center gap-2 min-w-0 relative">
             <motion.button
               type="button"
               onClick={() => {
@@ -137,13 +137,13 @@ export default function Navbar({
               title="Reload Krishna Ghodake portfolio"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              className="flex items-center gap-2.5 pl-1 text-left cursor-pointer border-none bg-transparent group"
+              className="flex items-center gap-2 pl-0.5 sm:pl-1 text-left cursor-pointer border-none bg-transparent group min-w-0"
             >
-              <div className="w-8 h-8 rounded-full bg-[#CE0304] text-white flex items-center justify-center font-condensed text-base tracking-wider shadow-[0_0_16px_rgba(206,3,4,0.5)] group-hover:shadow-[0_0_24px_rgba(206,3,4,0.85)] transition-shadow">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#CE0304] text-white flex items-center justify-center font-condensed text-sm sm:text-base tracking-wider shadow-[0_0_16px_rgba(206,3,4,0.5)] group-hover:shadow-[0_0_24px_rgba(206,3,4,0.85)] transition-shadow flex-shrink-0">
                 KG
               </div>
-              <div className="flex flex-col leading-none">
-                <span className="font-display text-xs sm:text-sm font-bold tracking-tight text-white">
+              <div className="flex flex-col leading-none min-w-0">
+                <span className="font-display text-[11px] sm:text-sm font-bold tracking-tight text-white whitespace-nowrap truncate">
                   KRISHNA GHODAKE
                 </span>
                 <span className="font-mono-code text-[9px] text-slate-400 uppercase tracking-widest hidden sm:inline">
@@ -229,11 +229,11 @@ export default function Navbar({
           </div>
 
           {/* Mobile Actions */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-1.5 flex-shrink-0">
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="w-8 h-8 rounded-full bg-white/5 border border-white/15 text-slate-200 flex items-center justify-center cursor-pointer"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/5 border border-white/15 text-slate-200 flex items-center justify-center cursor-pointer"
               aria-label="Quick Palette"
             >
               <Search className="w-3.5 h-3.5" />
@@ -243,7 +243,7 @@ export default function Navbar({
               href={PORTFOLIO_DATA.personal.socials.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-code text-[10px] font-semibold uppercase px-3 py-1.5 rounded-full bg-[#CE0304] text-white flex items-center gap-1"
+              className="font-mono-code text-[10px] font-semibold uppercase px-2.5 sm:px-3 py-1.5 rounded-full bg-[#CE0304] text-white flex items-center gap-1 whitespace-nowrap"
             >
               <FileText className="w-3 h-3" />
               <span>Resume</span>
@@ -251,7 +251,7 @@ export default function Navbar({
 
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer border border-white/15"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer border border-white/15"
               aria-label="Toggle Navigation Menu"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}

@@ -36,9 +36,23 @@ const FOCUS_MODES = {
 export default function Hero({ preloaderComplete = true, onNavigate }) {
   const [activeMode, setActiveMode] = useState('fullstack');
   const [activeSatellite, setActiveSatellite] = useState('React 19');
+  const [canDragCard, setCanDragCard] = useState(false);
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
   const mouseRef = useRef({ x: -999, y: -999, active: false });
+
+  useEffect(() => {
+    const check = () => {
+      setCanDragCard(
+        window.innerWidth >= 1024 &&
+          window.matchMedia &&
+          window.matchMedia('(pointer: fine)').matches
+      );
+    };
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
 
   // 3D smooth spring tilt for interactive smoky centerpiece
   const rawX = useMotionValue(0);
@@ -141,15 +155,15 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
   };
 
   return (
-    <section id="hero" className="relative pt-20 sm:pt-24 pb-0 overflow-hidden studio-light-bg">
-      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl py-6 sm:py-10 relative z-10">
+    <section id="hero" className="relative pt-24 sm:pt-28 pb-0 overflow-hidden studio-light-bg">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl py-5 sm:py-10 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
 
           {/* LEFT ARCHITECTURAL EDITORIAL SPLIT */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6 sm:space-y-8 text-left border-b lg:border-b-0 lg:border-r border-black/15 pb-6 lg:pb-0 lg:pr-10">
-            <div className="space-y-5">
+            <div className="space-y-4 sm:space-y-5">
               <div className="flex items-center justify-between border-b border-black/15 pb-3">
-                <span className="index-tick text-[#090A0B]">000 // SYSTEM ARCHITECT</span>
+                <span className="index-tick text-[#090A0B] text-[11px] sm:text-xs">000 // SYSTEM ARCHITECT</span>
                 <span className="font-mono-code text-[11px] font-semibold text-[#CE0304]">2026</span>
               </div>
 
@@ -157,7 +171,7 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
                 initial={{ opacity: 0, y: 16 }}
                 animate={preloaderComplete ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.45 }}
-                className="font-condensed text-[2.8rem] xs:text-[3.4rem] sm:text-[4.5rem] xl:text-[5.8rem] leading-[0.88] text-[#090A0B]"
+                className="font-condensed text-[2.6rem] sm:text-[4.5rem] xl:text-[5.8rem] leading-[0.88] text-[#090A0B]"
               >
                 FULL-STACK{' '}
                 <span className="text-[#CE0304]">AI</span>
@@ -251,17 +265,17 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
                 </span>
               </div>
 
-              {/* Center 3D Tilt + Draggable Engineering Core Card */}
+              {/* Center 3D Tilt + Desktop Draggable Engineering Core Card */}
               <div className="relative z-10 my-auto py-4 flex items-center justify-center [perspective:1000px]">
                 <motion.div
-                  drag
+                  drag={canDragCard}
                   dragSnapToOrigin={true}
                   dragElastic={0.35}
                   dragTransition={{ bounceStiffness: 350, bounceDamping: 22 }}
-                  style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-                  whileHover={{ scale: 1.02 }}
-                  whileDrag={{ scale: 1.05, cursor: 'grabbing' }}
-                  className="w-full max-w-md bg-[#0C0B0F]/90 backdrop-blur-xl border border-white/20 rounded-2xl p-5 sm:p-6 shadow-[0_25px_50px_rgba(0,0,0,0.75)] cursor-grab active:cursor-grabbing relative overflow-hidden"
+                  style={canDragCard ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
+                  whileHover={canDragCard ? { scale: 1.02 } : undefined}
+                  whileDrag={canDragCard ? { scale: 1.05, cursor: 'grabbing' } : undefined}
+                  className={`w-full max-w-md bg-[#0C0B0F]/90 backdrop-blur-xl border border-white/20 rounded-2xl p-4 sm:p-6 shadow-[0_25px_50px_rgba(0,0,0,0.75)] relative overflow-hidden ${canDragCard ? 'cursor-grab active:cursor-grabbing' : ''}`}
                 >
                   {/* Smoky Inner Rim Highlight (Red & Beach White) */}
                   <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-[#CE0304]/30 via-transparent to-[#F6F5F0]/15 pointer-events-none" />
@@ -325,10 +339,10 @@ export default function Hero({ preloaderComplete = true, onNavigate }) {
               </div>
 
               {/* Footer Engineering Status Strip */}
-              <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between font-mono-code text-[10px] text-slate-400">
+              <div className="relative z-10 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono-code text-[10px] text-slate-400">
                 <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#CE0304]" />
-                  NASHIK, INDIA • PRODUCTION SYSTEMS 2026
+                  <Sparkles className="w-3.5 h-3.5 text-[#CE0304] flex-shrink-0" />
+                  <span>NASHIK, INDIA • SYSTEMS 2026</span>
                 </span>
                 <button
                   type="button"

@@ -49,8 +49,8 @@ export default function Certificates({ onModalStateChange }) {
   }, [previewCert]);
 
   return (
-    <section id="certs" className="py-20 sm:py-24 studio-dark-bg text-white relative border-b border-white/10 overflow-hidden">
-      <div className="container mx-auto px-5 sm:px-10 max-w-7xl space-y-12 relative z-10">
+    <section id="certs" className="py-12 sm:py-24 studio-dark-bg text-white relative border-b border-white/10 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl space-y-8 sm:space-y-12 relative z-10">
 
         {/* Clean Architectural Header (No Filter Buttons) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-white/15 pb-8">
@@ -75,7 +75,7 @@ export default function Certificates({ onModalStateChange }) {
               key={`${cert.id}-${idx}`}
               whileHover={{ y: -5 }}
               transition={{ duration: 0.22 }}
-              className="bg-[#0B0B0E] border border-white/15 hover:border-[#CE0304] p-6 flex flex-col justify-between space-y-5 text-left group transition-colors relative overflow-hidden rounded-xl"
+              className="bg-[#0B0B0E] border border-white/15 hover:border-[#CE0304] p-4 sm:p-6 flex flex-col justify-between space-y-4 sm:space-y-5 text-left group transition-colors relative overflow-hidden rounded-xl"
             >
               {/* Smoky Hover Aura */}
               <div className="absolute -top-14 -right-14 w-40 h-40 rounded-full smoky-orb-crimson opacity-0 group-hover:opacity-65 transition-opacity duration-500 pointer-events-none" />
@@ -181,14 +181,14 @@ export default function Certificates({ onModalStateChange }) {
         {previewCert && (
           <div
             onClick={handleClosePreview}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden bg-black/90 backdrop-blur-md cursor-pointer"
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto bg-black/90 backdrop-blur-md cursor-pointer"
           >
             <motion.div
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
-              className="bg-[#0B0C10] relative max-w-4xl w-full max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl border border-white/20 px-4 sm:px-6 pb-6 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] space-y-4 cursor-default text-left"
+              className="bg-[#0B0C10] relative max-w-4xl w-full max-h-[92vh] overflow-y-auto overscroll-contain rounded-2xl border border-white/20 px-4 sm:px-6 pb-6 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] space-y-4 cursor-default text-left my-auto"
             >
               <div className="sticky top-0 z-30 bg-[#0B0C10]/95 backdrop-blur-xl -mx-4 sm:-mx-6 px-4 sm:px-6 pt-4 pb-3 border-b border-white/10 space-y-2.5">
                 <div className="h-[2px] -mx-4 sm:-mx-6 -mt-4 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
@@ -204,7 +204,7 @@ export default function Certificates({ onModalStateChange }) {
                       className="font-mono-code text-xs text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 px-2.5 py-1 rounded flex items-center gap-1.5 cursor-pointer"
                       title="Copy Credential ID"
                     >
-                      <span>ID: {previewCert.id}</span>
+                      <span>ID: <span className="inline-block align-bottom truncate max-w-[120px] sm:max-w-none">{previewCert.id}</span></span>
                       {copiedId === previewCert.id ? <Check className="w-3 h-3 text-[#CE0304]" /> : <Copy className="w-3 h-3 text-[#F6F5F0]" />}
                     </button>
                     <span className="font-mono-code text-[11px] text-[#F6F5F0] hidden sm:inline">

@@ -166,7 +166,7 @@ export default function CapabilitiesToolkit({ onModalStateChange, onNavigate }) 
         </div>
 
         {/* INTERACTIVE 5-LAYER STACK MATRIX (THREE-COLOR ARCHITECTURAL MIXER) */}
-        <div className="bg-[#060405] text-[#F6F5F0] rounded-2xl border border-black p-6 sm:p-8 space-y-6 text-left shadow-xl relative overflow-hidden">
+        <div className="bg-[#060405] text-[#F6F5F0] rounded-2xl border border-black p-4 sm:p-8 space-y-5 sm:space-y-6 text-left shadow-xl relative overflow-hidden">
           <div className="absolute -top-20 -right-16 w-64 h-64 rounded-full smoky-orb-crimson pointer-events-none" />
           <div className="absolute -bottom-24 -left-16 w-72 h-72 rounded-full smoky-orb-cyan pointer-events-none" />
 
@@ -260,8 +260,8 @@ export default function CapabilitiesToolkit({ onModalStateChange, onNavigate }) 
 
               {/* Interactive 5-Step Lifecycle */}
               <div className="pt-4 border-t border-white/10 space-y-3">
-                <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-2">
-                  {processSteps.map((step) => {
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  {processSteps.map((step, sIdx) => {
                     const StepIcon = step.icon;
                     const isPhaseActive = activePhase === step.num;
                     return (
@@ -270,6 +270,8 @@ export default function CapabilitiesToolkit({ onModalStateChange, onNavigate }) 
                         type="button"
                         onClick={() => setActivePhase(step.num)}
                         className={`p-2.5 rounded-lg border text-left cursor-pointer transition-all space-y-1 ${
+                          sIdx === processSteps.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                        } ${
                           isPhaseActive
                             ? 'bg-[#CE0304] border-[#CE0304] text-white shadow-[0_0_16px_rgba(206,3,4,0.45)]'
                             : 'bg-black/70 border-white/10 text-slate-300 hover:border-[#F6F5F0]/40'
@@ -299,7 +301,7 @@ export default function CapabilitiesToolkit({ onModalStateChange, onNavigate }) 
       <AnimatePresence>
         {selectedCap && (
           <div
-            className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden cursor-pointer"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto cursor-pointer"
             onClick={handleCloseModal}
           >
             <motion.div
@@ -307,10 +309,10 @@ export default function CapabilitiesToolkit({ onModalStateChange, onNavigate }) 
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.94, opacity: 0, y: 16 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#0B0C10] w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl border border-white/20 px-6 sm:px-8 pb-6 sm:pb-8 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] relative text-left space-y-5 text-slate-100 cursor-default"
+              className="bg-[#0B0C10] w-full max-w-2xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-2xl border border-white/20 px-4 sm:px-8 pb-6 sm:pb-8 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] relative text-left space-y-5 text-slate-100 cursor-default my-auto"
             >
-              <div className="sticky top-0 z-30 bg-[#0B0C10]/95 backdrop-blur-xl -mx-6 sm:-mx-8 px-6 sm:px-8 pt-4 sm:pt-5 pb-3 border-b border-white/10 space-y-2">
-                <div className="h-[2px] -mx-6 sm:-mx-8 -mt-4 sm:-mt-5 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
+              <div className="sticky top-0 z-30 bg-[#0B0C10]/95 backdrop-blur-xl -mx-4 sm:-mx-8 px-4 sm:px-8 pt-4 sm:pt-5 pb-3 border-b border-white/10 space-y-2">
+                <div className="h-[2px] -mx-4 sm:-mx-8 -mt-4 sm:-mt-5 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono-code text-xs font-bold text-white bg-[#CE0304] px-3 py-1 rounded uppercase shadow-[0_0_16px_rgba(206,3,4,0.45)]">
                     CAPABILITY {selectedCap.number} • {selectedCap.category}

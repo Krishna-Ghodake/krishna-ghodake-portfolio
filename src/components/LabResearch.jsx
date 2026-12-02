@@ -54,8 +54,8 @@ export default function LabResearch({ onModalStateChange }) {
   }, [selectedResearchModal, certificateModalInfo]);
 
   return (
-    <section id="lab" className="py-20 sm:py-24 studio-light-bg text-[#090A0B] relative border-b border-black/15 overflow-hidden">
-      <div className="container mx-auto px-5 sm:px-10 max-w-7xl space-y-10 relative z-10">
+    <section id="lab" className="py-12 sm:py-24 studio-light-bg text-[#090A0B] relative border-b border-black/15 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl space-y-8 sm:space-y-10 relative z-10">
 
         {/* Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-black/15 pb-8">
@@ -116,7 +116,7 @@ export default function LabResearch({ onModalStateChange }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.22 }}
-                className="bg-white border border-black/15 rounded-xl p-6 sm:p-8 space-y-6 text-left shadow-sm"
+                className="bg-white border border-black/15 rounded-xl p-4 sm:p-8 space-y-5 sm:space-y-6 text-left shadow-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-3.5">
                   <div className="flex items-center gap-2">
@@ -259,18 +259,18 @@ export default function LabResearch({ onModalStateChange }) {
         {selectedResearchModal && (
           <div
             onClick={handleCloseModal}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden bg-black/85 backdrop-blur-lg cursor-pointer"
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto bg-black/85 backdrop-blur-lg cursor-pointer"
           >
             <motion.div
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
-              className="bg-[#0B0C10] text-slate-100 border border-white/20 rounded-2xl max-w-4xl w-full px-6 sm:px-8 pb-6 sm:pb-8 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] relative max-h-[90vh] overflow-y-auto overscroll-contain space-y-5 cursor-default text-left"
+              className="bg-[#0B0C10] text-slate-100 border border-white/20 rounded-2xl max-w-4xl w-full px-4 sm:px-8 pb-6 sm:pb-8 pt-0 shadow-[0_30px_90px_rgba(0,0,0,0.9)] relative max-h-[92vh] overflow-y-auto overscroll-contain space-y-5 cursor-default text-left my-auto"
             >
-              <div className="sticky top-0 z-30 bg-[#0B0C10]/95 backdrop-blur-xl -mx-6 sm:-mx-8 px-6 sm:px-8 pt-4 sm:pt-5 pb-3 border-b border-white/10 space-y-2">
-                <div className="h-[2px] -mx-6 sm:-mx-8 -mt-4 sm:-mt-5 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
-                <div className="flex items-center justify-between gap-3">
+              <div className="sticky top-0 z-30 bg-[#0B0C10]/95 backdrop-blur-xl -mx-4 sm:-mx-8 px-4 sm:px-8 pt-4 sm:pt-5 pb-3 border-b border-white/10 space-y-2">
+                <div className="h-[2px] -mx-4 sm:-mx-8 -mt-4 sm:-mt-5 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono-code text-xs font-bold px-3 py-1 rounded bg-[#CE0304] text-white shadow-[0_0_16px_rgba(206,3,4,0.45)]">
                       {selectedResearchModal.category}
@@ -386,14 +386,14 @@ export default function LabResearch({ onModalStateChange }) {
         {certificateModalInfo && (
           <div
             onClick={handleCloseCertificate}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden bg-black/90 backdrop-blur-md cursor-pointer"
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto bg-black/90 backdrop-blur-md cursor-pointer"
           >
             <motion.div
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
-              className="bg-[#0B0B0E] relative max-w-4xl w-full max-h-[90vh] overflow-y-auto overscroll-contain rounded-xl border border-white/20 p-4 sm:p-6 space-y-4 text-left text-white cursor-default"
+              className="bg-[#0B0B0E] relative max-w-4xl w-full max-h-[92vh] overflow-y-auto overscroll-contain rounded-xl border border-white/20 p-4 sm:p-6 space-y-4 text-left text-white cursor-default my-auto"
             >
               <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
                 <div>

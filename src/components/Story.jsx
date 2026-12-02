@@ -62,8 +62,8 @@ export default function Story({ onModalStateChange, onNavigate }) {
   };
 
   return (
-    <section id="story" className="relative studio-light-bg text-[#090A0B] border-b border-black/15 overflow-hidden py-20 sm:py-24">
-      <div className="container mx-auto px-5 sm:px-10 max-w-7xl space-y-14 relative z-10">
+    <section id="story" className="relative studio-light-bg text-[#090A0B] border-b border-black/15 overflow-hidden py-12 sm:py-24">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl space-y-10 sm:space-y-14 relative z-10">
 
         {/* Editorial Split Two-Tone Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-black/15 pb-8">
@@ -125,22 +125,22 @@ export default function Story({ onModalStateChange, onNavigate }) {
               type="button"
               whileHover={{ y: -4 }}
               onClick={() => jumpToSection('#work')}
-              className="bg-[#ECEAE3] hover:bg-white border border-black/10 hover:border-[#CE0304] rounded-xl p-6 flex flex-col justify-between min-h-[165px] text-left cursor-pointer transition-all group"
+              className="col-span-2 sm:col-span-1 bg-[#ECEAE3] hover:bg-white border border-black/10 hover:border-[#CE0304] rounded-xl p-4 sm:p-6 flex flex-col justify-between min-h-[120px] sm:min-h-[165px] text-left cursor-pointer transition-all group"
             >
               <div className="flex items-center justify-between w-full">
-                <span className="font-mono-code text-[11px] uppercase font-semibold text-[#657074]">
+                <span className="font-mono-code text-[10px] sm:text-[11px] uppercase font-semibold text-[#657074]">
                   Gemini 2.5 OCR Speed
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#657074] group-hover:text-[#CE0304]" />
               </div>
               <div>
-                <div className="font-condensed text-5xl text-[#090A0B]">~2.5s</div>
+                <div className="font-condensed text-4xl sm:text-5xl text-[#090A0B]">~2.5s</div>
                 <div className="font-mono-code text-xs text-[#657074] pt-1">15+ GST Fields in AutoCA</div>
               </div>
             </motion.button>
 
             {/* Interactive Smoky Skill Badges Strip */}
-            <div className="sm:col-span-3 bg-[#090A0B] text-white rounded-xl p-5 sm:p-6 border border-black relative overflow-hidden">
+            <div className="col-span-2 sm:col-span-3 bg-[#090A0B] text-white rounded-xl p-4 sm:p-6 border border-black relative overflow-hidden">
               <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full smoky-orb-crimson pointer-events-none" />
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
                 <span className="font-mono-code text-[11px] uppercase tracking-wider text-slate-300">
@@ -242,7 +242,7 @@ export default function Story({ onModalStateChange, onNavigate }) {
                 <button
                   key={chap.id}
                   onClick={() => setCurrentPage(idx)}
-                  className={`px-4 py-2 rounded-lg font-mono-code text-xs font-semibold transition-all border cursor-pointer flex items-center gap-2 ${isActive
+                  className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg font-mono-code text-[11px] sm:text-xs font-semibold transition-all border cursor-pointer flex items-center gap-1.5 sm:gap-2 ${isActive
                     ? 'bg-[#090A0B] text-white border-[#090A0B]'
                     : 'bg-white/80 text-[#090A0B] border-black/15 hover:border-[#CE0304]'
                     }`}
@@ -261,7 +261,7 @@ export default function Story({ onModalStateChange, onNavigate }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22 }}
-              className="bg-white border border-black/15 rounded-xl p-6 sm:p-9 space-y-6 text-left shadow-sm"
+              className="bg-white border border-black/15 rounded-xl p-4 sm:p-9 space-y-5 sm:space-y-6 text-left shadow-sm"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-4">
                 <div className="flex items-center gap-2.5">
@@ -384,10 +384,10 @@ export default function Story({ onModalStateChange, onNavigate }) {
                         </p>
                         <button
                           onClick={() => handleToggleModal(true)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#090A0B] text-white hover:bg-[#CE0304] font-mono-code text-xs font-semibold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#090A0B] text-white hover:bg-[#CE0304] font-mono-code text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer text-left max-w-full"
                         >
-                          <Award className="w-3.5 h-3.5" />
-                          <span>INSPECT CORIZO CERTIFICATES (CRZ153975 / CRZ058253)</span>
+                          <Award className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span className="truncate">INSPECT CORIZO CERTIFICATES</span>
                         </button>
                       </div>
 
@@ -487,7 +487,7 @@ export default function Story({ onModalStateChange, onNavigate }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/85 backdrop-blur-md z-[9999] flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md z-[9999] flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto"
             onClick={() => handleToggleModal(false)}
           >
             <motion.div
@@ -495,10 +495,10 @@ export default function Story({ onModalStateChange, onNavigate }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 14 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain bg-[#0B0C10] rounded-2xl border border-white/20 px-5 sm:px-7 pb-6 pt-0 space-y-4 text-left text-white shadow-[0_30px_90px_rgba(0,0,0,0.9)]"
+              className="w-full max-w-3xl max-h-[92vh] overflow-y-auto overscroll-contain bg-[#0B0C10] rounded-2xl border border-white/20 px-4 sm:px-7 pb-6 pt-0 space-y-4 text-left text-white shadow-[0_30px_90px_rgba(0,0,0,0.9)] my-auto"
             >
-              <div className="sticky top-0 z-30 bg-[#0B0C10]/95 backdrop-blur-xl -mx-5 sm:-mx-7 px-5 sm:px-7 pt-4 pb-3 border-b border-white/10 space-y-2">
-                <div className="h-[2px] -mx-5 sm:-mx-7 -mt-4 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
+              <div className="sticky top-0 z-30 bg-[#0B0C10]/95 backdrop-blur-xl -mx-4 sm:-mx-7 px-4 sm:px-7 pt-4 pb-3 border-b border-white/10 space-y-2">
+                <div className="h-[2px] -mx-4 sm:-mx-7 -mt-4 mb-2 bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent" />
                 <div className="flex items-center justify-between">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">

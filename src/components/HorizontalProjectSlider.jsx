@@ -131,7 +131,7 @@ export default function HorizontalProjectSlider({ onModalStateChange }) {
   const renderProjectStage = (project) => {
     if (project.isMobileApp && project.screens?.length >= 3) {
       return (
-        <div className="relative aspect-[16/10] bg-[#0D0D11] border-b border-white/10 p-5 flex items-center justify-center gap-3 overflow-hidden">
+        <div className="relative aspect-[16/10] bg-[#0D0D11] border-b border-white/10 p-3 sm:p-5 flex items-center justify-center gap-2 sm:gap-3 overflow-hidden">
           <div className="w-[26%] h-[88%] rounded-lg overflow-hidden border border-white/20 bg-white -rotate-6 translate-y-2 transition-transform duration-500 group-hover:-rotate-3">
             <img src={project.screens[0]} alt="AutoCA Screen 1" className="w-full h-full object-cover object-top" />
           </div>
@@ -142,8 +142,8 @@ export default function HorizontalProjectSlider({ onModalStateChange }) {
             <img src={project.screens[10]} alt="AutoCA Sync Complete" className="w-full h-full object-cover object-top" />
           </div>
 
-          <div className="absolute top-3 left-3 font-mono-code text-[10px] font-semibold bg-black/80 text-white px-2.5 py-1 border border-white/15">
-            13 SCREENS + ANDROID APK
+          <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 font-mono-code text-[9px] sm:text-[10px] font-semibold bg-black/85 text-white px-2 py-0.5 sm:px-2.5 sm:py-1 border border-white/15">
+            13 SCREENS + APK
           </div>
         </div>
       );
@@ -151,29 +151,29 @@ export default function HorizontalProjectSlider({ onModalStateChange }) {
 
     if (project.previewType === 'realtime-chat') {
       return (
-        <div className="relative aspect-[16/10] bg-[#040406] border-b border-white/10 p-5 flex flex-col justify-between text-left overflow-hidden">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-            <span className="font-mono-code text-[11px] font-semibold text-[#F6F5F0] flex items-center gap-1.5">
-              <Wifi className="w-3.5 h-3.5 text-[#CE0304] animate-pulse" />
-              ws://socket.io • #DEV-CHAT
+        <div className="relative min-h-[225px] sm:min-h-0 sm:aspect-[16/10] bg-[#040406] border-b border-white/10 p-3.5 sm:p-5 flex flex-col justify-between gap-2 text-left overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 pb-2">
+            <span className="font-mono-code text-[10px] sm:text-[11px] font-semibold text-[#F6F5F0] flex items-center gap-1.5">
+              <Wifi className="w-3.5 h-3.5 text-[#CE0304] animate-pulse flex-shrink-0" />
+              <span>ws://socket.io • #DEV-CHAT</span>
             </span>
-            <span className="font-mono-code text-[10px] font-bold bg-[#F6F5F0] text-[#060405] px-2 py-0.5 rounded">
-              SQLite PERSISTENCE
+            <span className="font-mono-code text-[9px] sm:text-[10px] font-bold bg-[#F6F5F0] text-[#060405] px-2 py-0.5 rounded">
+              SQLite
             </span>
           </div>
 
-          <div className="space-y-2 py-2 font-mono-code text-[11px]">
-            <div className="bg-white/5 text-[#F6F5F0] px-3 py-2 border border-white/15 w-[85%]">
+          <div className="space-y-2 py-1 font-mono-code text-[10px] sm:text-[11px]">
+            <div className="bg-white/5 text-[#F6F5F0] px-2.5 py-1.5 sm:px-3 sm:py-2 border border-white/15 w-[90%] sm:w-[85%]">
               <span className="text-[#F6F5F0] font-bold">peer:</span> WebSocket room joined ✓
             </div>
-            <div className="bg-[#CE0304]/25 text-white px-3 py-2 border border-[#CE0304]/55 w-[85%] ml-auto">
-              <span className="text-[#CE0304] font-bold">you:</span> Express REST + SQLite keeps history across reloads!
+            <div className="bg-[#CE0304]/25 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 border border-[#CE0304]/55 w-[90%] sm:w-[85%] ml-auto">
+              <span className="text-[#CE0304] font-bold">you:</span> Express + SQLite persists across reloads!
             </div>
           </div>
 
-          <div className="flex items-center justify-between font-mono-code text-[10px] text-slate-400 border-t border-white/10 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-1 font-mono-code text-[9px] sm:text-[10px] text-slate-400 border-t border-white/10 pt-2">
             <span>typing_indicator: active</span>
-            <span className="text-[#F6F5F0] font-semibold">CLICK TO TEST LIVE SIMULATOR →</span>
+            <span className="text-[#F6F5F0] font-semibold">CLICK FOR LIVE SIMULATOR →</span>
           </div>
         </div>
       );
@@ -192,9 +192,9 @@ export default function HorizontalProjectSlider({ onModalStateChange }) {
   };
 
   return (
-    <section id="work" className="relative bg-[#030304] text-[#F6F5F0] border-b border-white/10 overflow-hidden py-20 sm:py-24">
+    <section id="work" className="relative bg-[#030304] text-[#F6F5F0] border-b border-white/10 overflow-hidden py-12 sm:py-24">
       <div className="absolute -top-20 right-1/4 w-96 h-96 rounded-full smoky-orb-crimson opacity-30 pointer-events-none" />
-      <div className="container mx-auto px-5 sm:px-10 max-w-7xl space-y-12 relative z-10">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl space-y-8 sm:space-y-12 relative z-10">
 
         {/* Darker Gallery Header with Beach White + Crimson Accents */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-white/15 pb-8">
@@ -612,11 +612,11 @@ export default function HorizontalProjectSlider({ onModalStateChange }) {
                             value={chatInput}
                             onChange={(e) => setChatInput(e.target.value)}
                             placeholder={`Message ${activeRoom} (saves to SQLite)...`}
-                            className="flex-1 bg-[#0E0E11] border border-white/20 focus:border-[#CE0304] rounded px-3.5 py-2 font-mono-code text-xs text-white outline-none"
+                            className="flex-1 min-w-0 bg-[#0E0E11] border border-white/20 focus:border-[#CE0304] rounded px-3 py-2 font-mono-code text-xs text-white outline-none"
                           />
                           <button
                             type="submit"
-                            className="btn-crimson py-2 px-4 text-xs"
+                            className="btn-crimson py-2 px-3.5 sm:px-4 text-xs flex-shrink-0"
                           >
                             <span>Send</span>
                             <Send className="w-3.5 h-3.5" />

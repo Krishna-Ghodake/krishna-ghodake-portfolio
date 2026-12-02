@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import {
   Copy,
   Check,
   SendHorizontal,
-  CheckCircle2,
   ArrowUp,
   Mail,
-  MapPin
+  MapPin,
+  X
 } from 'lucide-react';
 
 export default function Contact({ onNavigate }) {
@@ -16,7 +17,18 @@ export default function Contact({ onNavigate }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('IDLE');
   const [submitError, setSubmitError] = useState('');
+  const [lastReceipt, setLastReceipt] = useState(null);
   const [formData, setFormData] = useState({ user_name: '', user_email: '', user_message: '' });
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && submitStatus === 'SUCCESS') {
+        setSubmitStatus('IDLE');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [submitStatus]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -58,13 +70,17 @@ export default function Contact({ onNavigate }) {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 10000);
 
+      const trimmedName = formData.user_name.trim();
+      const trimmedEmail = formData.user_email.trim();
+      const trimmedMsg = formData.user_message.trim();
+
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.user_name.trim(),
-          email: formData.user_email.trim(),
-          message: formData.user_message.trim(),
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMsg,
         }),
         signal: controller.signal,
       });
@@ -78,6 +94,15 @@ export default function Contact({ onNavigate }) {
       }
 
       setIsSubmitting(false);
+      setLastReceipt({
+        name: trimmedName,
+        email: trimmedEmail,
+        sentAt: new Date().toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }),
+      });
       setSubmitStatus('SUCCESS');
       setFormData({ user_name: '', user_email: '', user_message: '' });
     } catch (error) {
@@ -93,11 +118,11 @@ export default function Contact({ onNavigate }) {
   };
 
   return (
-    <section id="contact" className="pt-20 pb-8 studio-dark-bg text-white relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl space-y-12 sm:space-y-16 relative z-10">
+    <section id="contact" className="pt-12 sm:pt-20 pb-6 sm:pb-8 studio-dark-bg text-white relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl space-y-10 sm:space-y-16 relative z-10">
 
         {/* CTA BANNER */}
-        <div className="rounded-2xl bg-[#0C0C0F] border border-white/15 p-8 sm:p-14 text-center space-y-6 relative overflow-hidden">
+        <div className="rounded-2xl bg-[#0C0C0F] border border-white/15 p-6 sm:p-14 text-center space-y-5 sm:space-y-6 relative overflow-hidden">
           <div className="absolute -top-20 left-1/4 w-72 h-72 rounded-full smoky-orb-crimson opacity-50 pointer-events-none" />
           <div className="absolute -bottom-24 right-1/4 w-72 h-72 rounded-full smoky-orb-cyan opacity-35 pointer-events-none" />
 
@@ -121,18 +146,18 @@ export default function Contact({ onNavigate }) {
         <div id="contact-form" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch text-left">
 
           {/* Left Column: Sleek Contact & Availability Card */}
-          <div className="lg:col-span-5 bg-[#09090B] border border-white/15 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 relative overflow-hidden">
+          <div className="lg:col-span-5 bg-[#09090B] border border-white/15 rounded-2xl p-5 sm:p-8 flex flex-col justify-between space-y-5 sm:space-y-6 relative overflow-hidden">
             <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full smoky-orb-crimson opacity-40 pointer-events-none" />
 
-            <div className="relative z-10 space-y-4">
+            <div className="relative z-10 space-y-3 sm:space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono-code text-[11px] uppercase tracking-wider text-[#F6F5F0] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#CE0304] animate-ping" />
+                <span className="font-mono-code text-[10px] sm:text-[11px] uppercase tracking-wider text-[#F6F5F0] flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#CE0304] animate-ping flex-shrink-0" />
                   AVAILABLE FOR ROLES &amp; COLLABORATION
                 </span>
               </div>
 
-              <h3 className="font-condensed text-5xl sm:text-6xl text-[#F6F5F0]">Contact me</h3>
+              <h3 className="font-condensed text-4xl sm:text-6xl text-[#F6F5F0]">Contact me</h3>
 
               <p className="text-sm text-slate-300 leading-relaxed">
                 Looking for a Full-Stack Developer or AI systems collaborator? Send a direct message using the form and it arrives straight in my inbox.
@@ -165,24 +190,9 @@ export default function Contact({ onNavigate }) {
           </div>
 
           {/* Right Column: High-Contrast Dark Name, Email, Message Card */}
-          <div className="lg:col-span-7 bg-[#111319] border border-white/20 rounded-2xl p-6 sm:p-8 flex flex-col justify-center shadow-[0_24px_60px_rgba(0,0,0,0.65)] relative overflow-hidden">
+          <div className="lg:col-span-7 bg-[#111319] border border-white/20 rounded-2xl p-5 sm:p-8 flex flex-col justify-center shadow-[0_24px_60px_rgba(0,0,0,0.65)] relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent opacity-80" />
-            {submitStatus === 'SUCCESS' ? (
-              <div className="p-8 text-center space-y-4">
-                <CheckCircle2 className="w-11 h-11 text-[#CE0304] mx-auto" />
-                <h4 className="font-condensed text-3xl text-white">MESSAGE SENT DIRECTLY TO KRISHNA</h4>
-                <p className="text-sm text-slate-300">
-                  Delivered to {PORTFOLIO_DATA.personal.email}. I&apos;ll reply as soon as possible.
-                </p>
-                <button
-                  onClick={() => setSubmitStatus('IDLE')}
-                  className="btn-architectural-dark text-xs mx-auto"
-                >
-                  SEND ANOTHER MESSAGE
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleFormSubmit} className="space-y-5 relative z-10">
+            <form onSubmit={handleFormSubmit} className="space-y-4 sm:space-y-5 relative z-10">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label htmlFor="contact-name" className="font-mono-code text-xs font-bold uppercase tracking-wider text-white block mb-2">
@@ -251,23 +261,22 @@ export default function Contact({ onNavigate }) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-crimson rounded-full px-7 py-3 disabled:opacity-60"
+                    className="btn-crimson w-full sm:w-auto justify-center rounded-full px-7 py-3 disabled:opacity-60"
                   >
                     <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                     <SendHorizontal className="w-4 h-4" />
                   </button>
                 </div>
               </form>
-            )}
           </div>
         </div>
 
         {/* ARCHITECTURAL FOOTER WITH FULLY VISIBLE (UNCUT) WORDMARK */}
-        <footer className="rounded-3xl bg-[#09090B] border border-white/15 pt-10 pb-8 px-6 sm:px-10 text-left space-y-10 relative overflow-hidden">
+        <footer className="rounded-3xl bg-[#09090B] border border-white/15 p-5 sm:pt-10 sm:pb-8 sm:px-10 text-left space-y-6 sm:space-y-10 relative overflow-hidden">
           <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-96 h-56 rounded-full smoky-orb-crimson opacity-35 pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 font-mono-code text-xs">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-slate-200">
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6 font-mono-code text-xs">
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-slate-200">
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'dossier', label: 'Dossier' },
@@ -287,7 +296,7 @@ export default function Contact({ onNavigate }) {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-4">
               <span className="text-slate-400 text-[11px]">© 2026 Krishna Deepak Ghodake</span>
               <button onClick={scrollToTop} className="btn-crimson py-2 px-3 text-xs">
                 <span>Top</span>
@@ -297,14 +306,171 @@ export default function Contact({ onNavigate }) {
           </div>
 
           {/* Complete Uncropped Bottom Wordmark */}
-          <div className="relative z-10 pt-4 pb-2 border-t border-white/10 select-none text-center">
-            <div className="font-condensed text-[clamp(2.4rem,8.4vw,8.2rem)] leading-none tracking-tight text-white/95 whitespace-nowrap">
+          <div className="relative z-10 pt-4 pb-1 sm:pb-2 border-t border-white/10 select-none text-center overflow-hidden">
+            <div className="font-condensed text-[clamp(1.65rem,8.2vw,8.2rem)] leading-none tracking-tight text-white/95 whitespace-nowrap">
               KRISHNA GHODAKE
             </div>
           </div>
         </footer>
 
       </div>
+
+      {/* GPAY / PHONEPE STYLE ANIMATED MESSAGE DELIVERED POPUP SCREEN */}
+      <AnimatePresence>
+        {submitStatus === 'SUCCESS' && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => setSubmitStatus('IDLE')}
+            className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-lg flex items-center justify-center p-4 overflow-y-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.78, y: 28 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.88, y: 16 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-sm rounded-3xl bg-[#0B0D10] border border-emerald-500/35 p-6 sm:p-8 text-center shadow-[0_28px_90px_rgba(16,185,129,0.28)] overflow-hidden space-y-6"
+            >
+              <button
+                type="button"
+                onClick={() => setSubmitStatus('IDLE')}
+                aria-label="Close confirmation"
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              {/* Soft Emerald Top Aura */}
+              <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
+
+              {/* Concentric GPay/PhonePe Ripple + Animated Checkmark */}
+              <div className="relative mx-auto w-28 h-28 flex items-center justify-center pt-2">
+                {/* Ripple Ring 1 */}
+                <motion.span
+                  initial={{ scale: 0.55, opacity: 0.7 }}
+                  animate={{ scale: 1.75, opacity: 0 }}
+                  transition={{ duration: 1.35, repeat: Infinity, ease: 'easeOut' }}
+                  className="absolute w-24 h-24 rounded-full border-2 border-emerald-400/70 pointer-events-none"
+                />
+                {/* Ripple Ring 2 */}
+                <motion.span
+                  initial={{ scale: 0.55, opacity: 0.55 }}
+                  animate={{ scale: 1.55, opacity: 0 }}
+                  transition={{ duration: 1.35, delay: 0.45, repeat: Infinity, ease: 'easeOut' }}
+                  className="absolute w-24 h-24 rounded-full border border-emerald-300/60 pointer-events-none"
+                />
+
+                {/* Radial Spark Dots */}
+                {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+                  const rad = (deg * Math.PI) / 180;
+                  return (
+                    <motion.span
+                      key={deg}
+                      initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
+                      animate={{
+                        x: Math.cos(rad) * 58,
+                        y: Math.sin(rad) * 58,
+                        scale: [0, 1.2, 0],
+                        opacity: [0, 1, 0],
+                      }}
+                      transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
+                      className="absolute w-1.5 h-1.5 rounded-full bg-emerald-400 pointer-events-none"
+                    />
+                  );
+                })}
+
+                {/* Main Bouncy Emerald Circle + SVG Stroke Draw */}
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: [0, 1.14, 1] }}
+                  transition={{ duration: 0.45, times: [0, 0.7, 1], ease: [0.16, 1, 0.3, 1] }}
+                  className="relative w-20 h-20 rounded-full bg-emerald-500 flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.6)]"
+                >
+                  <svg viewBox="0 0 64 64" className="w-16 h-16">
+                    <motion.circle
+                      cx="32"
+                      cy="32"
+                      r="28"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.45)"
+                      strokeWidth="2.5"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.45, ease: 'easeOut' }}
+                    />
+                    <motion.path
+                      d="M19 33.5 L28 42.5 L45 23.5"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.38, delay: 0.22, ease: 'easeOut' }}
+                    />
+                  </svg>
+                </motion.div>
+              </div>
+
+              {/* Delivery Confirmation Text */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.35 }}
+                className="space-y-1.5 relative z-10"
+              >
+                <div className="font-mono-code text-[10px] font-bold tracking-[0.22em] uppercase text-emerald-400">
+                  DISPATCH CONFIRMED
+                </div>
+                <h4 className="font-condensed text-3xl sm:text-4xl text-white tracking-wide">
+                  MESSAGE SENT
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Delivered straight to Krishna&apos;s inbox.
+                </p>
+              </motion.div>
+
+              {/* Compact Transaction-Style Receipt Card */}
+              {lastReceipt && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4, duration: 0.3 }}
+                  className="rounded-2xl bg-black/70 border border-white/10 p-3.5 font-mono-code text-[11px] text-left space-y-1.5 relative z-10"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-400">FROM</span>
+                    <span className="text-white font-semibold truncate">{lastReceipt.name}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-400">REPLY TO</span>
+                    <span className="text-emerald-400 truncate">{lastReceipt.email}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
+                    <span className="text-slate-400">TIME</span>
+                    <span className="text-slate-300">{lastReceipt.sentAt}</span>
+                  </div>
+                </motion.div>
+              )}
+
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45, duration: 0.25 }}
+                onClick={() => setSubmitStatus('IDLE')}
+                className="w-full py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#060405] font-mono-code text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-[0_8px_24px_rgba(16,185,129,0.35)] relative z-10"
+              >
+                Done
+              </motion.button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

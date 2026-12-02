@@ -23,6 +23,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -30,8 +31,7 @@ body {
   background-color: var(--bg-dark);
   color: var(--ink-light);
   line-height: 1.6;
-  overflow-x: hidden;
-  /* Prevents horizontal scroll on all screen sizes */
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -245,12 +245,7 @@ body {
   box-sizing: border-box;
 }
 
-/* Minimum 44px touch targets for accessibility on mobile */
-button, [role="button"], a {
-  min-height: 36px;
-}
-
-/* Buttons: smaller padding on mobile */
+/* Buttons: comfortable padding on mobile without distorting tiny links */
 @media (max-width: 640px) {
   .btn-crimson,
   .btn-architectural-light,

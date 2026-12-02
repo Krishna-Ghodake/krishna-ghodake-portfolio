@@ -380,12 +380,12 @@ export default function CinematicPreloader({ onComplete }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="relative z-20 text-center space-y-1.5 px-6"
+          className="relative z-20 text-center space-y-1.5 px-4 sm:px-6"
         >
-          <h1 className="font-condensed text-4xl sm:text-6xl leading-none tracking-tight text-[#F6F5F0]">
+          <h1 className="font-condensed text-3xl sm:text-6xl leading-none tracking-tight text-[#F6F5F0]">
             KRISHNA <span className="text-[#CE0304]">GHODAKE</span>
           </h1>
-          <div className="font-mono-code text-[10px] tracking-[0.28em] uppercase text-slate-400">
+          <div className="font-mono-code text-[9px] sm:text-[10px] tracking-[0.22em] sm:tracking-[0.28em] uppercase text-slate-400">
             FULL-STACK ENGINEER • {Math.round(progress)}%
           </div>
         </motion.div>

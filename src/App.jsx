@@ -131,8 +131,8 @@ export default function App() {
                 <Hero preloaderComplete={!loading} onNavigate={navigateTo} />
 
                 {/* Interactive Page Index Portal on Home */}
-                <section className="py-16 sm:py-20 studio-dark-bg border-b border-white/10">
-                  <div className="container mx-auto px-5 sm:px-10 max-w-7xl space-y-8 text-left">
+                <section className="py-12 sm:py-20 studio-dark-bg border-b border-white/10">
+                  <div className="container mx-auto px-4 sm:px-8 lg:px-10 max-w-7xl space-y-6 sm:space-y-8 text-left">
                     <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-6">
                       <div className="space-y-2">
                         <div className="index-tick text-slate-300">MULTI-PAGE ARCHITECTURE</div>
@@ -214,39 +214,39 @@ export default function App() {
 
             {/* Page-to-Page Sequential Navigator Bar on Subpages */}
             {activePage !== 'home' && (
-              <div className="bg-[#060405] border-t border-white/15 py-8 px-5 sm:px-10">
-                <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-[#060405] border-t border-white/15 py-6 sm:py-8 px-4 sm:px-10">
+                <div className="max-w-7xl mx-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-3 sm:gap-4">
                   {prevRoute ? (
                     <button
                       type="button"
                       onClick={() => navigateTo(prevRoute.id)}
-                      className="btn-architectural-dark text-xs"
+                      className="btn-architectural-dark text-xs justify-center sm:justify-start"
                     >
-                      <ArrowLeft className="w-4 h-4" />
-                      <span>Previous: {prevRoute.label}</span>
+                      <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                      <span className="truncate">Prev: {prevRoute.label}</span>
                     </button>
                   ) : (
-                    <div />
+                    <div className="hidden sm:block" />
                   )}
-
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('home')}
-                    className="font-mono-code text-[11px] font-bold uppercase tracking-wider px-4 py-2 rounded-full bg-[#F6F5F0] text-[#060405] hover:bg-[#CE0304] hover:text-white transition-colors cursor-pointer"
-                  >
-                    Overview Home
-                  </button>
 
                   {nextRoute && (
                     <button
                       type="button"
                       onClick={() => navigateTo(nextRoute.id)}
-                      className="btn-crimson text-xs"
+                      className={`btn-crimson text-xs justify-center sm:order-3 ${!prevRoute ? 'col-span-2 sm:col-span-1' : ''}`}
                     >
-                      <span>Next Page: {nextRoute.label}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span className="truncate">Next: {nextRoute.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                     </button>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('home')}
+                    className="col-span-2 sm:col-span-1 sm:order-2 font-mono-code text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 sm:py-2 rounded-full bg-[#F6F5F0] text-[#060405] hover:bg-[#CE0304] hover:text-white transition-colors cursor-pointer text-center"
+                  >
+                    Overview Home
+                  </button>
                 </div>
               </div>
             )}
