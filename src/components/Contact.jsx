@@ -63,13 +63,17 @@ export default function Contact({ onNavigate }) {
 
       let delivered = false;
 
-      // 1. Try serverless /api/contact (Resend) when configured
+      // 1. Try serverless /api/contact (Resend) with a short 2.5s timeout
       try {
+        const apiController = new AbortController();
+        const apiTimeout = setTimeout(() => apiController.abort(), 2500);
         const response = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
+          signal: apiController.signal,
         });
+        clearTimeout(apiTimeout);
         if (response.ok) {
           delivered = true;
         }
@@ -77,8 +81,10 @@ export default function Contact({ onNavigate }) {
         // Fall through to direct FormSubmit email relay
       }
 
-      // 2. Direct email relay fallback via FormSubmit -> krishna.d.ghodake@gmail.com
+      // 2. Direct email relay via FormSubmit -> krishna.d.ghodake@gmail.com (15s timeout)
       if (!delivered) {
+        const relayController = new AbortController();
+        const relayTimeout = setTimeout(() => relayController.abort(), 15000);
         const relayRes = await fetch(
           `https://formsubmit.co/ajax/${PORTFOLIO_DATA.personal.email}`,
           {
@@ -96,8 +102,10 @@ export default function Contact({ onNavigate }) {
               _template: 'table',
               _captcha: 'false',
             }),
+            signal: relayController.signal,
           }
         );
+        clearTimeout(relayTimeout);
 
         const relayJson = await relayRes.json().catch(() => ({}));
         const isSuccess =
@@ -105,9 +113,14 @@ export default function Contact({ onNavigate }) {
           (relayJson.success === true || relayJson.success === 'true');
 
         if (!isSuccess) {
+          const msg = relayJson.message || '';
+          if (msg.toLowerCase().includes('activation')) {
+            throw new Error(
+              `One-time activation needed: open ${PORTFOLIO_DATA.personal.email} (Inbox or Spam) and click "Activate Form" in the email from FormSubmit.`
+            );
+          }
           throw new Error(
-            relayJson.message ||
-              'Direct email relay requires first-time inbox activation or email client.'
+            msg || 'Could not deliver message right now. Please try again or use your email app.'
           );
         }
       }
@@ -118,8 +131,11 @@ export default function Contact({ onNavigate }) {
     } catch (error) {
       setIsSubmitting(false);
       setSubmitStatus('ERROR');
+      const isTimeout = error.name === 'AbortError';
       setSubmitError(
-        error.message || 'Failed to send message. You can send directly via email.'
+        isTimeout
+          ? 'Request timed out. Please try again or send directly via your email app.'
+          : error.message || 'Failed to send message. You can send directly via email.'
       );
     }
   };
@@ -279,7 +295,7 @@ export default function Contact({ onNavigate }) {
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -288,10 +304,6 @@ export default function Contact({ onNavigate }) {
                     <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                     <SendHorizontal className="w-4 h-4" />
                   </button>
-
-                  <span className="font-mono-code text-xs text-slate-400">
-                    Connects directly to {PORTFOLIO_DATA.personal.email}
-                  </span>
                 </div>
               </form>
             )}
