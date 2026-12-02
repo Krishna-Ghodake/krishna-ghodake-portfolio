@@ -7,8 +7,7 @@ import {
   SendHorizontal,
   ArrowUp,
   Mail,
-  MapPin,
-  X
+  MapPin
 } from 'lucide-react';
 
 export default function Contact({ onNavigate }) {
@@ -19,16 +18,6 @@ export default function Contact({ onNavigate }) {
   const [submitError, setSubmitError] = useState('');
   const [lastReceipt, setLastReceipt] = useState(null);
   const [formData, setFormData] = useState({ user_name: '', user_email: '', user_message: '' });
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape' && submitStatus === 'SUCCESS') {
-        setSubmitStatus('IDLE');
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [submitStatus]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -192,82 +181,232 @@ export default function Contact({ onNavigate }) {
           {/* Right Column: High-Contrast Dark Name, Email, Message Card */}
           <div className="lg:col-span-7 bg-[#111319] border border-white/20 rounded-2xl p-5 sm:p-8 flex flex-col justify-center shadow-[0_24px_60px_rgba(0,0,0,0.65)] relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#CE0304] via-[#F6F5F0] to-transparent opacity-80" />
-            <form onSubmit={handleFormSubmit} className="space-y-4 sm:space-y-5 relative z-10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label htmlFor="contact-name" className="font-mono-code text-xs font-bold uppercase tracking-wider text-white block mb-2">
-                      NAME <span className="text-[#CE0304]">*</span>
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      required
-                      value={formData.user_name}
-                      onChange={(e) => setFormData({ ...formData, user_name: e.target.value })}
-                      placeholder="Your full name"
-                      className="w-full px-4 py-3 rounded-lg bg-[#030305] border border-white/25 hover:border-white/40 focus:border-[#CE0304] focus:ring-2 focus:ring-[#CE0304]/30 text-sm text-white placeholder:text-slate-400 outline-none transition-all shadow-inner"
+            <AnimatePresence mode="wait">
+              {submitStatus === 'SUCCESS' ? (
+                <motion.div
+                  key="dispatch-success"
+                  initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: -10 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                  className="py-4 sm:py-6 text-center relative z-10 space-y-5"
+                >
+                  {/* Soft Crimson + Beach White Aura Inside Box */}
+                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-[#CE0304]/20 blur-3xl pointer-events-none" />
+
+                  {/* GPay / PhonePe Style Concentric Ripples + Animated Checkmark Tick */}
+                  <div className="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                    <motion.span
+                      initial={{ scale: 0.55, opacity: 0.75 }}
+                      animate={{ scale: 1.75, opacity: 0 }}
+                      transition={{ duration: 1.35, repeat: Infinity, ease: 'easeOut' }}
+                      className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#CE0304]/75 pointer-events-none"
                     />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-email" className="font-mono-code text-xs font-bold uppercase tracking-wider text-white block mb-2">
-                      EMAIL <span className="text-[#CE0304]">*</span>
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      value={formData.user_email}
-                      onChange={(e) => setFormData({ ...formData, user_email: e.target.value })}
-                      placeholder="you@domain.com"
-                      className="w-full px-4 py-3 rounded-lg bg-[#030305] border border-white/25 hover:border-white/40 focus:border-[#CE0304] focus:ring-2 focus:ring-[#CE0304]/30 text-sm text-white placeholder:text-slate-400 outline-none transition-all shadow-inner"
+                    <motion.span
+                      initial={{ scale: 0.55, opacity: 0.6 }}
+                      animate={{ scale: 1.55, opacity: 0 }}
+                      transition={{ duration: 1.35, delay: 0.45, repeat: Infinity, ease: 'easeOut' }}
+                      className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-[#F6F5F0]/55 pointer-events-none"
                     />
-                  </div>
-                </div>
 
-                <div>
-                  <label htmlFor="contact-message" className="font-mono-code text-xs font-bold uppercase tracking-wider text-white block mb-2">
-                    YOUR MESSAGE <span className="text-[#CE0304]">*</span>
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={5}
-                    required
-                    value={formData.user_message}
-                    onChange={(e) => setFormData({ ...formData, user_message: e.target.value })}
-                    placeholder="Write your message here..."
-                    className="w-full px-4 py-3 rounded-lg bg-[#030305] border border-white/25 hover:border-white/40 focus:border-[#CE0304] focus:ring-2 focus:ring-[#CE0304]/30 text-sm text-white placeholder:text-slate-400 outline-none resize-none transition-all shadow-inner"
-                  />
-                </div>
+                    {/* Radial Spark Dots */}
+                    {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => {
+                      const rad = (deg * Math.PI) / 180;
+                      return (
+                        <motion.span
+                          key={deg}
+                          initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
+                          animate={{
+                            x: Math.cos(rad) * 54,
+                            y: Math.sin(rad) * 54,
+                            scale: [0, 1.25, 0],
+                            opacity: [0, 1, 0],
+                          }}
+                          transition={{ duration: 0.75, delay: 0.24, ease: 'easeOut' }}
+                          className={`absolute w-1.5 h-1.5 rounded-full pointer-events-none ${
+                            idx % 2 === 0 ? 'bg-[#CE0304]' : 'bg-[#F6F5F0]'
+                          }`}
+                        />
+                      );
+                    })}
 
-                {submitStatus === 'ERROR' && submitError && (
-                  <div className="p-3 rounded bg-rose-500/10 border border-rose-500/35 font-mono-code text-xs text-rose-300 flex flex-wrap items-center justify-between gap-2">
-                    <span>{submitError}</span>
-                    <a
-                      href={`mailto:${PORTFOLIO_DATA.personal.email}?subject=${encodeURIComponent(`Message from ${formData.user_name || 'Portfolio Visitor'}`)}&body=${encodeURIComponent(formData.user_message)}`}
-                      className="text-[#F6F5F0] underline font-bold hover:text-[#CE0304]"
+                    {/* Bouncy Crimson Circle + Beach White SVG Ring & Tick Draw */}
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: [0, 1.14, 1] }}
+                      transition={{ duration: 0.45, times: [0, 0.7, 1], ease: [0.16, 1, 0.3, 1] }}
+                      className="relative w-20 h-20 rounded-full bg-[#CE0304] border-2 border-[#F6F5F0]/40 flex items-center justify-center shadow-[0_0_40px_rgba(206,3,4,0.6)]"
                     >
-                      Open in Email App ↗
-                    </a>
+                      <svg viewBox="0 0 64 64" className="w-16 h-16">
+                        <motion.circle
+                          cx="32"
+                          cy="32"
+                          r="27"
+                          fill="none"
+                          stroke="rgba(246,245,240,0.45)"
+                          strokeWidth="2.5"
+                          initial={{ pathLength: 0 }}
+                          animate={{ pathLength: 1 }}
+                          transition={{ duration: 0.45, ease: 'easeOut' }}
+                        />
+                        <motion.path
+                          d="M19 33.5 L28 42.5 L45 23.5"
+                          fill="none"
+                          stroke="#F6F5F0"
+                          strokeWidth="4.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          initial={{ pathLength: 0 }}
+                          animate={{ pathLength: 1 }}
+                          transition={{ duration: 0.38, delay: 0.22, ease: 'easeOut' }}
+                        />
+                      </svg>
+                    </motion.div>
                   </div>
-                )}
 
-                <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="btn-crimson w-full sm:w-auto justify-center rounded-full px-7 py-3 disabled:opacity-60"
+                  {/* Delivery Headline & Message */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.28, duration: 0.32 }}
+                    className="space-y-1.5 relative z-10"
                   >
-                    <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
-                    <SendHorizontal className="w-4 h-4" />
-                  </button>
-                </div>
-              </form>
+                    <div className="font-mono-code text-[10px] font-bold tracking-[0.22em] uppercase text-[#CE0304]">
+                      DISPATCH CONFIRMED
+                    </div>
+                    <h4 className="font-condensed text-3xl sm:text-4xl text-[#F6F5F0] tracking-wide">
+                      MESSAGE SENT
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+                      Your message was delivered directly to {PORTFOLIO_DATA.personal.email}.
+                    </p>
+                  </motion.div>
+
+                  {/* Transaction-Style Receipt Inside the Box */}
+                  {lastReceipt && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.38, duration: 0.28 }}
+                      className="max-w-md mx-auto rounded-xl bg-[#060405] border border-white/15 p-3.5 sm:p-4 font-mono-code text-[11px] text-left space-y-2 relative z-10"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-400">FROM</span>
+                        <span className="text-[#F6F5F0] font-semibold truncate">{lastReceipt.name}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-400">REPLY TO</span>
+                        <span className="text-[#CE0304] font-semibold truncate">{lastReceipt.email}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-2">
+                        <span className="text-slate-400">SENT AT</span>
+                        <span className="text-[#F6F5F0]">{lastReceipt.sentAt}</span>
+                      </div>
+                    </motion.div>
+                  )}
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.44, duration: 0.25 }}
+                    className="pt-1 relative z-10"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSubmitStatus('IDLE')}
+                      className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#F6F5F0] hover:bg-[#CE0304] text-[#060405] hover:text-white font-mono-code text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-lg"
+                    >
+                      Send Another Message
+                    </button>
+                  </motion.div>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="contact-form-fields"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  onSubmit={handleFormSubmit}
+                  className="space-y-4 sm:space-y-5 relative z-10"
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label htmlFor="contact-name" className="font-mono-code text-xs font-bold uppercase tracking-wider text-white block mb-2">
+                        NAME <span className="text-[#CE0304]">*</span>
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        required
+                        value={formData.user_name}
+                        onChange={(e) => setFormData({ ...formData, user_name: e.target.value })}
+                        placeholder="Your full name"
+                        className="w-full px-4 py-3 rounded-lg bg-[#030305] border border-white/25 hover:border-white/40 focus:border-[#CE0304] focus:ring-2 focus:ring-[#CE0304]/30 text-sm text-white placeholder:text-slate-400 outline-none transition-all shadow-inner"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-email" className="font-mono-code text-xs font-bold uppercase tracking-wider text-white block mb-2">
+                        EMAIL <span className="text-[#CE0304]">*</span>
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        value={formData.user_email}
+                        onChange={(e) => setFormData({ ...formData, user_email: e.target.value })}
+                        placeholder="you@domain.com"
+                        className="w-full px-4 py-3 rounded-lg bg-[#030305] border border-white/25 hover:border-white/40 focus:border-[#CE0304] focus:ring-2 focus:ring-[#CE0304]/30 text-sm text-white placeholder:text-slate-400 outline-none transition-all shadow-inner"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-message" className="font-mono-code text-xs font-bold uppercase tracking-wider text-white block mb-2">
+                      YOUR MESSAGE <span className="text-[#CE0304]">*</span>
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows={5}
+                      required
+                      value={formData.user_message}
+                      onChange={(e) => setFormData({ ...formData, user_message: e.target.value })}
+                      placeholder="Write your message here..."
+                      className="w-full px-4 py-3 rounded-lg bg-[#030305] border border-white/25 hover:border-white/40 focus:border-[#CE0304] focus:ring-2 focus:ring-[#CE0304]/30 text-sm text-white placeholder:text-slate-400 outline-none resize-none transition-all shadow-inner"
+                    />
+                  </div>
+
+                  {submitStatus === 'ERROR' && submitError && (
+                    <div className="p-3 rounded bg-rose-500/10 border border-rose-500/35 font-mono-code text-xs text-rose-300 flex flex-wrap items-center justify-between gap-2">
+                      <span>{submitError}</span>
+                      <a
+                        href={`mailto:${PORTFOLIO_DATA.personal.email}?subject=${encodeURIComponent(`Message from ${formData.user_name || 'Portfolio Visitor'}`)}&body=${encodeURIComponent(formData.user_message)}`}
+                        className="text-[#F6F5F0] underline font-bold hover:text-[#CE0304]"
+                      >
+                        Open in Email App ↗
+                      </a>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="btn-crimson w-full sm:w-auto justify-center rounded-full px-7 py-3 disabled:opacity-60"
+                    >
+                      <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                      <SendHorizontal className="w-4 h-4" />
+                    </button>
+                  </div>
+                </motion.form>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
@@ -314,163 +453,6 @@ export default function Contact({ onNavigate }) {
         </footer>
 
       </div>
-
-      {/* GPAY / PHONEPE STYLE ANIMATED MESSAGE DELIVERED POPUP SCREEN */}
-      <AnimatePresence>
-        {submitStatus === 'SUCCESS' && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            onClick={() => setSubmitStatus('IDLE')}
-            className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-lg flex items-center justify-center p-4 overflow-y-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.78, y: 28 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.88, y: 16 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-sm rounded-3xl bg-[#0B0D10] border border-emerald-500/35 p-6 sm:p-8 text-center shadow-[0_28px_90px_rgba(16,185,129,0.28)] overflow-hidden space-y-6"
-            >
-              <button
-                type="button"
-                onClick={() => setSubmitStatus('IDLE')}
-                aria-label="Close confirmation"
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              {/* Soft Emerald Top Aura */}
-              <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
-
-              {/* Concentric GPay/PhonePe Ripple + Animated Checkmark */}
-              <div className="relative mx-auto w-28 h-28 flex items-center justify-center pt-2">
-                {/* Ripple Ring 1 */}
-                <motion.span
-                  initial={{ scale: 0.55, opacity: 0.7 }}
-                  animate={{ scale: 1.75, opacity: 0 }}
-                  transition={{ duration: 1.35, repeat: Infinity, ease: 'easeOut' }}
-                  className="absolute w-24 h-24 rounded-full border-2 border-emerald-400/70 pointer-events-none"
-                />
-                {/* Ripple Ring 2 */}
-                <motion.span
-                  initial={{ scale: 0.55, opacity: 0.55 }}
-                  animate={{ scale: 1.55, opacity: 0 }}
-                  transition={{ duration: 1.35, delay: 0.45, repeat: Infinity, ease: 'easeOut' }}
-                  className="absolute w-24 h-24 rounded-full border border-emerald-300/60 pointer-events-none"
-                />
-
-                {/* Radial Spark Dots */}
-                {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
-                  const rad = (deg * Math.PI) / 180;
-                  return (
-                    <motion.span
-                      key={deg}
-                      initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
-                      animate={{
-                        x: Math.cos(rad) * 58,
-                        y: Math.sin(rad) * 58,
-                        scale: [0, 1.2, 0],
-                        opacity: [0, 1, 0],
-                      }}
-                      transition={{ duration: 0.75, delay: 0.25, ease: 'easeOut' }}
-                      className="absolute w-1.5 h-1.5 rounded-full bg-emerald-400 pointer-events-none"
-                    />
-                  );
-                })}
-
-                {/* Main Bouncy Emerald Circle + SVG Stroke Draw */}
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: [0, 1.14, 1] }}
-                  transition={{ duration: 0.45, times: [0, 0.7, 1], ease: [0.16, 1, 0.3, 1] }}
-                  className="relative w-20 h-20 rounded-full bg-emerald-500 flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.6)]"
-                >
-                  <svg viewBox="0 0 64 64" className="w-16 h-16">
-                    <motion.circle
-                      cx="32"
-                      cy="32"
-                      r="28"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.45)"
-                      strokeWidth="2.5"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.45, ease: 'easeOut' }}
-                    />
-                    <motion.path
-                      d="M19 33.5 L28 42.5 L45 23.5"
-                      fill="none"
-                      stroke="#FFFFFF"
-                      strokeWidth="4.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.38, delay: 0.22, ease: 'easeOut' }}
-                    />
-                  </svg>
-                </motion.div>
-              </div>
-
-              {/* Delivery Confirmation Text */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.35 }}
-                className="space-y-1.5 relative z-10"
-              >
-                <div className="font-mono-code text-[10px] font-bold tracking-[0.22em] uppercase text-emerald-400">
-                  DISPATCH CONFIRMED
-                </div>
-                <h4 className="font-condensed text-3xl sm:text-4xl text-white tracking-wide">
-                  MESSAGE SENT
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Delivered straight to Krishna&apos;s inbox.
-                </p>
-              </motion.div>
-
-              {/* Compact Transaction-Style Receipt Card */}
-              {lastReceipt && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.3 }}
-                  className="rounded-2xl bg-black/70 border border-white/10 p-3.5 font-mono-code text-[11px] text-left space-y-1.5 relative z-10"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-400">FROM</span>
-                    <span className="text-white font-semibold truncate">{lastReceipt.name}</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-400">REPLY TO</span>
-                    <span className="text-emerald-400 truncate">{lastReceipt.email}</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
-                    <span className="text-slate-400">TIME</span>
-                    <span className="text-slate-300">{lastReceipt.sentAt}</span>
-                  </div>
-                </motion.div>
-              )}
-
-              <motion.button
-                type="button"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45, duration: 0.25 }}
-                onClick={() => setSubmitStatus('IDLE')}
-                className="w-full py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#060405] font-mono-code text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-[0_8px_24px_rgba(16,185,129,0.35)] relative z-10"
-              >
-                Done
-              </motion.button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
