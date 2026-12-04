@@ -17,7 +17,12 @@ export default function Contact({ onNavigate }) {
   const [submitStatus, setSubmitStatus] = useState('IDLE');
   const [submitError, setSubmitError] = useState('');
   const [lastReceipt, setLastReceipt] = useState(null);
-  const [formData, setFormData] = useState({ user_name: '', user_email: '', user_message: '' });
+  const [formData, setFormData] = useState({
+    user_name: '',
+    user_email: '',
+    user_message: '',
+    website: '',
+  });
 
   useEffect(() => {
     const updateTime = () => {
@@ -70,6 +75,7 @@ export default function Contact({ onNavigate }) {
           name: trimmedName,
           email: trimmedEmail,
           message: trimmedMsg,
+          website: formData.website,
         }),
         signal: controller.signal,
       });
@@ -93,7 +99,7 @@ export default function Contact({ onNavigate }) {
         }),
       });
       setSubmitStatus('SUCCESS');
-      setFormData({ user_name: '', user_email: '', user_message: '' });
+      setFormData({ user_name: '', user_email: '', user_message: '', website: '' });
     } catch (error) {
       setIsSubmitting(false);
       setSubmitStatus('ERROR');
@@ -330,6 +336,31 @@ export default function Contact({ onNavigate }) {
                   onSubmit={handleFormSubmit}
                   className="space-y-4 sm:space-y-5 relative z-10"
                 >
+                  {/* Honeypot field for automated spam bot filtering */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      left: '-9999px',
+                      width: '1px',
+                      height: '1px',
+                      overflow: 'hidden',
+                      opacity: 0,
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    <label htmlFor="contact-website">Website</label>
+                    <input
+                      id="contact-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="contact-name" className="font-mono-code text-xs font-bold uppercase tracking-wider text-white block mb-2">
